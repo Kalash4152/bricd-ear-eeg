@@ -34,4 +34,8 @@ Verify the saved runs with `python -m src.verify_results`. It compares regenerat
 
 [Stage 4 preflight](docs/stage4_preflight.md) records the corrected stationary-noise predictions, cutoff sensitivity and conditional ADC headroom. Run `python -m src.drawback_preflight` for the cutoff and converter checks, or add `--skip-recorded` if the local EEG data are unavailable.
 
+## Reproduce Stage 4
+
+Run `python -m src.error_budget` for the seeded synthetic attribution. With the local EESM19 slices and scorer metadata staged, run `python -m src.eesm19_frequency`, then `python -m src.stage4_decision`. Run `python -m src.verify_stage 4` for numerical regeneration in scratch. The [frequency and improvement decision](docs/stage4_decision.md) links the input evidence, limits, and retained 25 Hz baseline. The [review lessons](docs/review_lessons.md) record the corrections carried forward from Stages 1–3.
+
 [The Stage 1 dataset record](docs/eesm19.md) explains how `python -m src.stage_eesm19` retrieves and checks the five native EEG windows. Raw EEG and original assignment materials remain local and are Git-ignored. [The LaTeX report scaffold](report/README.md) is for review. [The pinned Icarus version](rtl/README.md) will be used at Stage 8.

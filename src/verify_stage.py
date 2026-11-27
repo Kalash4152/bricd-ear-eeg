@@ -1,0 +1,95 @@
+"""Re-run Stage 4 or 5 into scratch folders and check saved tables numerically."""
+
+import argparse
+import csv
+import itertools
+import math
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+from src.impedance import ROOT
+from src.verify_results import ABSOLUTE_TOLERANCES, EXACT_COLUMNS, RELATIVE_TOLERANCE
+
+
+RUNS = {
+    4: (
+        ("error_budget", ("stationary_error_budget.csv", "motion_error_budget.csv", "eeg_preservation_check.csv"), ()),
+        ("eesm19_frequency", ("eesm19_psd.csv", "eesm19_psd_validation.csv", "eesm19_frequency_scan.csv", "eesm19_frequency_folds.csv"),
+         ("eesm19_frequency_scan.svg",)),
+        ("stage4_decision", ("stage4_decision.csv",), ()),
+    ),
+}
+
+EXACT_STAGE_COLUMNS = EXACT_COLUMNS | {"offset_scenario", "dc_offset_v", "current_factor", "source", "condition", "duration_seconds"}
+ABS_TOL = {**ABSOLUTE_TOLERANCES, "_uv2_per_hz": 1e-9, "_uv2": 1e-8, "_mv": 1e-8, "_na": 1e-7}
+INTEGER = re.compile(r"[+-]?\d+")
+
+
+def matches(column, saved, fresh):
+    try:
+        old, new = float(saved), float(fresh)
+    except ValueError:
+        return saved == fresh
+    if not (math.isfinite(old) and math.isfinite(new)):
+        return False
+    if column in EXACT_STAGE_COLUMNS or (INTEGER.fullmatch(saved) and INTEGER.fullmatch(fresh)):
+        return saved == fresh
+    floor = next((value for suffix, value in ABS_TOL.items() if column.lower().endswith(suffix)), 1e-10)
+    if column.endswith("_deg") and abs(old) <= 180 and abs(new) <= 180:
+        return abs(math.remainder(new - old, 360)) <= floor
+    return math.isclose(old, new, rel_tol=RELATIVE_TOLERANCE, abs_tol=floor)
+
+
+def compare(saved, fresh):
+    with saved.open(encoding="utf-8", newline="") as a, fresh.open(encoding="utf-8", newline="") as b:
+        old, new = csv.reader(a), csv.reader(b)
+        names = next(old)
+        if next(new) != names:
+            raise ValueError(f"Column headers changed in {saved.name}")
+        count = 0
+        for count, (expected, actual) in enumerate(itertools.zip_longest(old, new), 1):
+            if expected is None or actual is None or len(expected) != len(names) or len(actual) != len(names):
+                raise ValueError(f"Row count or width changed in {saved.name}, data row {count}")
+            for column, value, observed in zip(names, expected, actual):
+                if not matches(column, value, observed):
+                    raise ValueError(f"{saved.name}, row {count} {column}: {value!r} versus {observed!r}")
+        if not count:
+            raise ValueError(f"No data in {saved.name}")
+    return count
+
+
+def verify(stage):
+    with tempfile.TemporaryDirectory(prefix=f"bric-stage-{stage}-") as scratch:
+        work = Path(scratch)
+        for module, tables, figures in RUNS[stage]:
+            command = [sys.executable, "-X", "utf8", "-m", f"src.{module}", "--output-dir", str(work)]
+            if figures:
+                command.extend(("--figure-dir", str(work)))
+            if module == "stage4_decision":
+                command.extend(("--scan", str(work / "eesm19_frequency_scan.csv")))
+            subprocess.run(command, cwd=ROOT, check=True)
+            for name in tables:
+                count = compare(ROOT / "results" / name, work / name)
+                print(f"PASS {name} ({count:,} rows)", flush=True)
+            for name in figures:
+                saved_figure = ET.parse(ROOT / "figures" / name).getroot()
+                regenerated = ET.parse(work / name).getroot()
+                if (saved_figure.get("viewBox") != regenerated.get("viewBox")
+                        or [node.tag for node in saved_figure.iter()] != [node.tag for node in regenerated.iter()]):
+                    raise ValueError(f"Figure structure changed in {name}")
+                print(f"PASS {name} (SVG structure)", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", type=int, choices=RUNS)
+    args = parser.parse_args()
+    verify(args.stage)
+
+
+if __name__ == "__main__":
+    main()

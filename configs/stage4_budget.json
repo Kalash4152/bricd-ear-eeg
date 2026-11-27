@@ -1,0 +1,18 @@
+{
+  "independent_records": 24,
+  "record_seconds": 30,
+  "settling_seconds": 1,
+  "statistical_power_tolerance_sigma": 4,
+  "eeg_grid_power_relative_tolerance": 0.002,
+  "hum_peak_sensitivity_v": [0.001, 0.01],
+  "rail_stress_offset_v": 0.1999,
+  "cutoff_tolerance_fraction": 0.05,
+  "step_time_seconds": 10,
+  "step_parallel_ohm": 600000,
+  "movement_pulse_sd_seconds": 0.08,
+  "motion_scoring_half_width_seconds": 1,
+  "motion_cross_check_probe_hz": 90,
+  "preservation_duration_seconds": 10,
+  "preservation_relative_tone_hz": [-1, 0, 1, 15],
+  "preservation_input_phase_deg": [0, 45, 90, 135]
+}

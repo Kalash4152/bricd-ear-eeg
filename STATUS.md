@@ -1,5 +1,20 @@
 # BRICD ear-EEG status
 
+## Stage 4 verified, Stage 5 in progress — 27 November 2026 IST
+
+- The user authorized Stages 4 and 5 and requested independent checks before each local commit. The audit and prevention notes are in `docs/review_lessons.md` and the chat. The corrected input-referred noise configuration starts from `c06dc56`.
+- Stage 4 work uses independent synthetic attribution and recorded development analysis. Before selecting a frequency, the project screen is whole-cycle on the 5 Hz grid, away from both 50 and 60 Hz mains scenarios, with at most 0.5 dB absolute change in each of the 8–12 and 13–30 Hz EEG bands in each development recording after cleanup. This is an engineering screen. Rank qualifying frequencies by the equal-participant mean of squared predicted relative errors, and preserve the measured 25 Hz comparison. The three held-out waveforms are reserved for later evaluation.
+- Stage 5 work covers separate reference/ADC clock perturbations, harmonics and hum, amplifier flicker, conditional current limits, and ADC/EEG distortion under overrange. IEC claims are tied to the clause and class scenarios. Live checkpoints and output filenames go here as each run finishes.
+
+### Stage 4 checkpoint
+
+| Tasks | Command | Result |
+|---|---|---|
+| 4.1–4.2 | `python -m src.error_budget` | 24 independent synthetic records. Corrected amplifier PSD 6.230 µV versus observed 6.194 µV. Combined 25 Hz error 7.624 µV RMS (1.907%), with 21.792 µV max and no nominal clipping. The movement step reaches half response in 108 ms at both 25 and 90 Hz. `docs/error_budget.md` records settings and three results. |
+| 4.3–4.4 | `python -m src.eesm19_frequency` | 86 PSD frequencies, 18 coherent candidates with 108 disjoint block comparisons, all Wake development data. Parseval maximum relative error about 2.12 × 10⁻¹⁶. At 25/90 Hz, predicted 2.428%/1.203% and replay 2.399%/1.096%. Compared an independent detrend, geometric-kernel PSD sum, and direct windowed DFT with the saved 25/90 Hz results for each development participant. They agree to the tested tolerance. |
+| 4.5 | `python -m src.stage4_decision` | Choose 90 Hz for the nominal calibrated comparison and prioritize faster tracking under the tested motion. Preserve 25 Hz as reference. At 90 Hz, ±5% cutoff deviation gives up to 10.55° path phase error after nominal calibration. A hypothetical additional independent input amplifier moves the candidate minimum to 40 Hz. See `docs/stage4_decision.md` for the recorded screen, uncertainty and conditional interpretation. |
+| Reproduction | `python -m src.verify_stage 4` and `python -m unittest discover -s tests -v` | Regenerated eight tables and the plot into scratch, with numeric tolerance and exact identity fields. Stage 2–3 archival checks remain separately runnable. |
+
 ## Current checkpoint — 27 November 2026, 18:28 IST
 
 - **Scope and state.** Pre-Stage-4 corrections are complete. The 25 Hz amplifier-noise model predicts 6.230020 µV RMS (1.559%). The seeded saved waveform gives 6.618643 µV RMS (1.656%). The 4.000000 µV value applies to ideal independent white ADC samples. Stage 4.1 is the next run.

@@ -1,0 +1,16 @@
+{
+  "fold_seconds": 10,
+  "minimum_probe_hz": 10,
+  "maximum_probe_hz": 95,
+  "step_hz": 1,
+  "excluded_mains_hz": [50, 60],
+  "maximum_absolute_protected_band_change_db": 0.5,
+  "bands_hz": {
+    "alpha": [8, 12],
+    "beta": [13, 30],
+    "combined": [8, 30],
+    "higher": [30, 95]
+  },
+  "parseval_relative_tolerance": 1e-10,
+  "coherent_cleanup_absolute_tolerance_uv": 1e-8
+}
