@@ -1,5 +1,11 @@
 # BRICD ear-EEG status
 
+## Independent red-team handoff prepared — 28 November 2026, 00:30 IST
+
+- The review target is local tag `bricd-stage9-review` at `e7117aa15cf1ea84adb674b05f2514f4d48c5251`. The reusable [red-team prompt](docs/red_team_prompt.md) is saved in the live folder. The next step is an independent audit in a scratch copy, preserving the staged release evidence.
+- `Get-FileHash -Algorithm SHA256` matched the recorded hashes for the Stage 9 review PDF, Overleaf source ZIP, local tagged archive, and `results/stage9_evidence_manifest.json`. `pdfinfo report/BRICD_Stage_9_Review.pdf` confirmed five A4 pages. The original brief and blueprint are present, together with staged `data/eesm19/` and the baseline, Stage 4–8, calibration, figures, and final-report logs under `results/local/stage10/`.
+- Give the independent reviewer access to the live folder for those ignored inputs and logs. The local source archive contains the tagged source and generated tables. The final Overleaf export and official submission channel and cutoff remain pending.
+
 ## Stage 9 and local Stage 10 checks complete — 27 November 2026, 21:36 IST
 
 - **9.1–9.4.** The final five-page Stage 9 report and frozen evidence are in [report/BRICD_Stage_9_Review.pdf](report/BRICD_Stage_9_Review.pdf) and [docs/stage9_evidence.md](docs/stage9_evidence.md). The manifest verified 140 paths. The analytical predictions, waveform simulation, recorded-background replay and Icarus evidence keep their separate validation scopes. The report proof has four figures, all nine citations, and PDF SHA-256 `3be0c385d29d6b19cac9871ffdc0d61cc433d291dc5619d1fe7425f42e01a600`.
