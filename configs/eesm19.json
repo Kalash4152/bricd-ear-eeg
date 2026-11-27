@@ -1,0 +1,10 @@
+{
+  "dataset": "ds005185",
+  "release": "1.0.2",
+  "session": "ses-001",
+  "expected_sample_hz": 500,
+  "start_seconds": 600,
+  "duration_seconds": 30,
+  "development": ["sub-001", "sub-002"],
+  "held_out": ["sub-003", "sub-004", "sub-005"]
+}

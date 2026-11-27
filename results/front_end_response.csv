@@ -1,0 +1,3 @@
+evidence,probe_hz,gain_v_per_v,gain_db,phase_deg,input_grid_hz,front_end_cutoff_hz
+analytical_prediction,10,0.9999999950203137,-4.325300600184938e-08,-14.985255005373652,8000,100
+analytical_prediction,25,0.9999924000603786,-6.601248765326375e-05,-37.74808675572941,8000,100

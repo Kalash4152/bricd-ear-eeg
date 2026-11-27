@@ -1,0 +1,3 @@
+# Preserve the archival bytes of saved evidence on every checkout.
+/results/*.csv -text
+/results/*.gz -text

@@ -1,0 +1,2 @@
+evidence,seed,probe_hz,input_grid_hz,adc_sample_hz,front_end_cutoff_hz,duration_s,adc_samples,adc_bits,adc_full_scale_peak_v,adc_lsb_v,adc_overrange_count,synthetic_offset_v,amplifier_input_noise_density_nv_per_sqrt_hz,amplifier_grid_noise_sd_v,predicted_filtered_amplifier_noise_rms_v,observed_filtered_amplifier_noise_rms_v,amplifier_rms_settling_excluded_s,output
+simulation,27112026,25,8000,500,100,30,15000,19,0.2,7.62939453125e-07,0,0.106154289943565,1975,0.000124909967576651,2.000553615316126e-05,2.0407747237456992e-05,1,synthetic_30s.csv.gz

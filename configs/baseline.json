@@ -1,0 +1,37 @@
+{
+  "seed": 27112026,
+  "probe_hz": 25,
+  "probe_current_peak_a": 1e-9,
+  "sample_hz": 500,
+  "oversample_hz": 8000,
+  "front_end_cutoff_hz": 100,
+  "average_samples": 100,
+  "duration_seconds": 30,
+  "adc": {
+    "full_scale_peak_v": 0.2,
+    "bits": 19
+  },
+  "contact": {
+    "series_ohm": 50000,
+    "parallel_ohm": 400000,
+    "capacitance_f": 1e-8
+  },
+  "return_ohm": 20000,
+  "synthetic": {
+    "brain_hz": 40,
+    "brain_peak_v": 2e-5,
+    "movement_peak_v": 5e-5,
+    "hum_hz": 49.8,
+    "hum_peak_v": 1e-4,
+    "offset_v": 0.106154289943565,
+    "ideal_white_sample_sd_v": 2e-5,
+    "amplifier_input_noise_density_nv_per_sqrt_hz": 1975,
+    "eeg_1_over_f_input_rms_v": 1.5e-5,
+    "eeg_1_over_f_band_hz": [1, 95],
+    "rice_trials": 200000,
+    "alias_tone_peak_v": 1e-4,
+    "alias_multisine_rms_v": 1e-4,
+    "precedent_probe_hz": 10,
+    "coincident_brain_peak_v": 2e-5
+  }
+}

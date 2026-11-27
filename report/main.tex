@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\newcommand{\reviewnote}[1]{\par\smallskip{\small\textit{[#1]}}\par}
+\newcommand{\ueeg}{\ensuremath{\mu\mathrm{V}}}
+\newcommand{\kohm}{\ensuremath{\mathrm{k}\Omega}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Tracking Ear Electrode Impedance with In-Phase and Quadrature Detection\par}
+  \vspace{0.55em}
+  BRICD submission review draft \quad Kalash Bheda
+\end{center}
+
+\section*{1. Signal model}
+
+A small sinusoidal current produces a probe voltage whose amplitude and phase encode the complex impedance of the current path. The measured voltage also contains EEG and interference. For a contact that changes slowly over one probe cycle, write
+\begin{align*}
+  i_p(t) &= I_p\cos(2\pi f_0t),\\
+  x(t) &= I_p\operatorname{Re}\!\left\{Z_{\mathrm{path}}(f_0,t)e^{j2\pi f_0t}\right\}
+       +v_{\mathrm{EEG}}(t)+v_{\mathrm{motion}}(t) \\
+       &\phantom{={}}+v_{\mathrm{hum}}(t)+v_{\mathrm{offset}}(t)+v_{\mathrm{amp}}(t).
+\end{align*}
+
+\textbf{Circuit assumptions.} Use a series resistance $R_s$ and a parallel $R_p$--$C$ branch to represent the ear contact. The two-contact montage measures that contact in series with tissue and the return contact. The benchmark treats their combined contribution $Z_{\mathrm{return}}$ as known and resistive.
+\begin{align*}
+  Z_{\mathrm{ear}}(f) &= R_s + \frac{R_p}{1+j2\pi fR_pC},\\
+  Z_{\mathrm{path}}(f) &= Z_{\mathrm{ear}}(f)+Z_{\mathrm{return}}(f).
+\end{align*}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Assumed parameter & Benchmark setting \\
+\midrule
+Series resistance $R_s$ & $50\,\kohm$ \\
+Parallel resistance $R_p$ and capacitance $C$ & $400\,\kohm$ and $10\,\mathrm{nF}$ \\
+Tissue and return $Z_{\mathrm{return}}$ & $20\,\kohm$ \\
+Probe frequency and peak current & $25\,\mathrm{Hz}$ and $1\,\mathrm{nA}$ \\
+Sampling rate and averaging window & $500\,\mathrm{Hz}$ and $100$ samples \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Any unmodelled change in the return contributes the same complex error to the inferred ear contact. The simulation controls the return so that the effect of subtracting it can be checked directly.
+
+\textbf{Recorded-data intake.} Both EESM19 scorers marked the selected 30 s windows as Wake\cite{eesm19}. The frequency assessment will use linearly detrended ELA samples from two development participants. Three other participants are held out. The acquisition used spatial average referencing. The source hardware filters are unspecified for these files.
+
+\newpage
+\section*{2. I/Q demodulation}
+
+Let $\theta=2\pi f_0t$ and let the probe contribution be $A\cos(\theta+\phi)$ with $A=I_p|Z_{\mathrm{path}}|$. Mixing with positive cosine and sine gives
+\begin{align*}
+  A\cos(\theta+\phi)\cos\theta
+    &= \frac{A}{2}\big[\cos\phi+\cos(2\theta+\phi)\big],\\
+  A\cos(\theta+\phi)\sin\theta
+    &= \frac{A}{2}\big[-\sin\phi+\sin(2\theta+\phi)\big].
+\end{align*}
+Low-pass averaging over an integer number of probe cycles removes the $2f_0$ terms, leaving $I=A\cos\phi/2$ and $Q=-A\sin\phi/2$. Thus
+\begin{align*}
+  \widehat Z_{\mathrm{path}} &= \frac{2(I-jQ)}{I_p}, &
+  \widehat Z_{\mathrm{ear}} &= \widehat Z_{\mathrm{path}}-Z_{\mathrm{return}},\\
+  |\widehat Z_{\mathrm{path}}| &= \frac{2\sqrt{I^2+Q^2}}{I_p}, &
+  \angle\widehat Z_{\mathrm{path}} &= \operatorname{atan2}(-Q,I).
+\end{align*}
+
+\textbf{Noise-free reference check.} The 100-sample window spans five periods at 25 Hz. A separate least-squares fit of the voltage to $a\cos\theta+b\sin\theta+c$ obtains the phasor $a-jb$. From either voltage estimate, division by the peak current gives the path impedance. The return is subtracted before computing the ear magnitude and phase.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Impedance and unit & Circuit prediction & Simulated I/Q & Simulated fit \\
+\midrule
+Ear magnitude (\kohm) & 381.957275 & 381.957275 & 381.957275 \\
+Ear phase (${}^\circ$) & $-28.148387$ & $-28.148387$ & $-28.148387$ \\
+Path magnitude (\kohm) & 399.703226 & 399.703226 & 399.703226 \\
+Path phase (${}^\circ$) & $-26.795775$ & $-26.795775$ & $-26.795775$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Table values are rounded. Across both paths and estimators, the maximum absolute errors were $1.11\times10^{-14}\%$ for magnitude and $5.78\times10^{-14}$ degrees for wrapped phase, at numerical precision. The phase check catches a reversed quadrature sign, which leaves magnitude unchanged. The full-precision result is in \texttt{results/clean\_25hz.csv}.
+
+\textbf{Front-end calibration.} At 25 Hz the modeled Butterworth gain is $0.9999924$ with phase $-37.7481^\circ$. It rotates the simulated path phase from $-26.7958^\circ$ to $-64.5439^\circ$. Dividing by the complex gain before removing the return recovers the modeled path. Both estimators passed 84 bypass, raw and calibrated magnitude and phase comparisons across 10 and 25 Hz, including phases near $\pm180^\circ$.
+
+\newpage
+\section*{3. Suitability and estimation error}
+
+The lock-in translates activity near the known probe frequency to baseband. Low-pass averaging retains the coherent probe response and attenuates components separated from the probe by more than the filter bandwidth. Residual EEG within the translated passband contributes to the recovered phasor.
+
+\textbf{White-noise prediction.} For independent zero-mean voltage noise with sample variance $\sigma^2$, the cosine and sine columns are orthogonal and each has squared norm $N/2$ over a coherent window. The two recovered voltage coordinates each have variance $2\sigma^2/N$ and zero covariance. With Gaussian noise at high signal-to-noise ratio, linearizing the polar conversion gives
+\[
+  \operatorname{var}(\widehat A)\simeq\frac{2\sigma^2}{N},\qquad
+  \operatorname{var}(\widehat\phi)\simeq\frac{2\sigma^2}{NA^2}.
+\]
+At smaller $A$, the magnitude estimate becomes positively biased. Averaging the squared magnitude gives $\operatorname{E}|\widehat V|^2=A^2+4\sigma^2/N$ under the same noise model. Phase has no defined ground truth when $A=0$.
+
+\textbf{Bandwidth and delay.} A causal $N$-sample boxcar has one-sided equivalent noise bandwidth $f_s/(2N)$ and group delay $(N-1)/(2f_s)$ in its passband. At $N=100$ and $f_s=500\,\mathrm{Hz}$ these are $2.5\,\mathrm{Hz}$ and $99\,\mathrm{ms}$. Doubling the window halves white-noise variance and improves power SNR by $3.01\,\mathrm{dB}$. The idealized case of independent $20\,\ueeg$ RMS ADC samples gives $2\sigma/\sqrt N=4.00\,\ueeg$ of complex RMS error.
+
+\textbf{Low-SNR simulation.} A Monte Carlo experiment with 200,000 phasors per amplitude used Gaussian coordinate noise with standard deviation $s=\sqrt{2\sigma^2/N}$. For $A/s=2,3,5$, the predicted mean magnitude biases were 13.62\%, 5.75\% and 2.02\%. Simulated biases were 13.52\%, 5.76\% and 2.02\%, respectively. At zero amplitude the predicted Rayleigh mean was $3.545\,\ueeg$ and the simulated mean was $3.550\,\ueeg$.\par
+
+\textbf{Colored noise prediction.} For a stationary background with two-sided ADC power spectral density $S_x(f)$, the corresponding complex noise power is
+\[
+  \operatorname{E}|\delta\widehat V|^2 = 4\int_{-f_s/2}^{f_s/2}S_x(f)
+    \left|H(f-f_0)\right|^2\,\mathrm{d}f,
+\]
+where $H$ is the discrete smoothing response. An assumed input amplifier density of $1975\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ through the 100 Hz front end predicts $6.23\,\ueeg$ RMS (1.559\% of the calibrated probe). The independent covariance calculation agrees. The saved simulation gave $6.62\,\ueeg$ in 144 disjoint windows. Future recorded-EEG estimates use the PSD of detrended native samples.
+
+\reviewnote{Insert the source-by-source error budget, the development replay spectrum, and the measurement of the delay--error trade-off as those tasks are completed.}
+
+\newpage
+\section*{4. Practical drawbacks}
+
+\textbf{Time and frequency errors.} A probe-reference offset $\Delta f$ adds $2\pi\Delta fT$ radians of phase across a duration $T$. The predicted excursion is $7.2^{\circ}$ for $0.1\,\mathrm{Hz}$ across $0.2\,\mathrm{s}$. Clock and probe-frequency errors require distinct tests because an ADC-rate change also moves a fixed line tone on the digital frequency axis.
+
+\textbf{Hum, harmonics and aliasing.} An offset from an exact boxcar null allows hum leakage after mixing. Distortion in the injected current produces response harmonics even when the fundamental is exact. Both $475\,\mathrm{Hz}$ and $525\,\mathrm{Hz}$ fold onto $25\,\mathrm{Hz}$ at $500\,\mathrm{samples/s}$. When injected separately at $100\,\ueeg$ peak, the simulated 100 Hz fourth-order Butterworth front end reduced their aliased peaks from $100\,\ueeg$ to $0.188\,\ueeg$ and $0.125\,\ueeg$, respectively. Its complex gain at $f_0$ also rotates and scales the probe and must be included in calibration. See \texttt{results/alias\_stress.csv}.
+
+\textbf{Component tolerance.} With nominal 100 Hz calibration, a $\pm5\%$ cutoff error leaves 25 Hz path-phase errors of $-2.029^\circ$ and $+1.830^\circ$ for actual cutoffs of 95 and 105 Hz. Both exceed the $0.1^\circ$ calibration threshold.
+
+\textbf{Amplifier flicker and finite range.} For a PSD proportional to $1+f_c/f$, a $25\,\mathrm{Hz}$ corner doubles the white PSD at 25 Hz. The EESM19 development windows have delivered means of $40.35$ and $106.15\,\mathrm{mV}$. Using their sample extrema and the nominal probe in an ideal $\pm 0.20\,\mathrm{V}$, 19-bit ADC model leaves worst-phase margins of $159.04$ and $93.14\,\mathrm{mV}$. In an isolated probe stress test, a $\pm199.9\,\mathrm{mV}$ offset clipped 40\% of the samples.
+
+\textbf{Coincident EEG loss.} A genuine EEG sinusoid at $f_0$ is indistinguishable from probe voltage in the same measurement. Xu et al. recorded a 40 Hz auditory steady-state response while measuring ear-electrode impedance at 10 Hz\cite{xu2023}. In our synthetic case, subtraction destroyed the coincident $20\,\ueeg$ peak EEG tone at all six tested phases and preserved the separate 40 Hz tone. The coincident EEG also added $20\,\kohm$ of complex path error ($4.385\%$).
+
+\reviewnote{Add clock, mains, flicker, current-ceiling and converter sweeps in the subsequent stage.}
+
+\newpage
+\section*{5. Going Beyond}
+
+\textbf{Select the improvement after the error budget.} Compare stationary complex voltage error, response to changing impedance, and EEG distortion as separate outcomes. Test potential probe frequencies on development recordings with a fixed window and a stated EEG preservation criterion. Use participant-disjoint recordings for the final comparison.
+
+\textbf{Tracking.} Faster smoothing or a state estimator may follow a contact step sooner. Record the time to half the final change and compare complex impedance error at matched noise or matched delay. Assess estimator state, arithmetic and cycle costs.
+
+\textbf{EEG preservation.} Compare the error against unmodified recorded EEG and the residual injected probe on the same replay. At coincident frequencies the measurement supplies only the sum of the probe and EEG phasors. Any method claiming to preserve both needs additional information or a model that can be tested.
+
+\textbf{Hum removal.} Regress on sine and cosine columns for the probe and each passed hum harmonic. If a hum frequency equals the probe frequency, the corresponding column pairs coincide. Compare residual error, window delay and scaled matrix conditioning for nominal, estimated, and true simulated hum frequencies.
+
+\reviewnote{Retain the approach that the error budget and development replay support. Add its derivation, held-out quantitative comparison, hardware costs and limitations when the corresponding results exist.}
+
+\begin{thebibliography}{9}
+\bibitem{xu2023}
+Y.~Xu et al., ``In-ear integrated sensor array for the continuous monitoring of brain activity and of lactate in sweat,'' \emph{Nature Biomedical Engineering}, vol.~7, pp.~1307--1320, 2023. doi: 10.1038/s41551-023-01095-1. Extended Data Fig.~6.
+\bibitem{eesm19}
+K.~B.~Mikkelsen et al., ``Ear-EEG sleep monitoring data sets,'' \emph{Scientific Data}, vol.~12, art.~301, 2025. doi: 10.1038/s41597-025-04579-8. OpenNeuro release ds005185 v1.0.2.
+\end{thebibliography}
+
+\end{document}

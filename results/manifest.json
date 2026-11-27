@@ -1,0 +1,59 @@
+{
+  "python_version": "3.13.17",
+  "config": "configs/baseline.json",
+  "seed": 27112026,
+  "source_fingerprint_sha256": "b393cda98ed87d69ce770bddff88937658c65804ba2d0b189dd3c1c41b4adace",
+  "source_files_sha256": {
+    "configs/baseline.json": "7153cc2f769079eff76b9032e64c51db02c2dde09f93724e376724c6a597141c",
+    "src/acquisition.py": "43dd0cfcc0ecb14b68635b308a9725394191368f0b870cb4e8eefd07428cc943",
+    "src/adc.py": "af11ac1ba0339fde9a11af6d4a7af8cf73eb2faef52db124947277467f48ce9c",
+    "src/alias_stress.py": "5f92a3ecd627dde08b98efaf2cdc58c34b35430ed72338ec1eb5477f4acdcb39",
+    "src/clean_probe.py": "ed0848a8714ca96b5df6471f504931ec6dfde551c19ede5e7a1191316de3e6aa",
+    "src/impedance.py": "ef5ed53c94fc6cc8647cf2cb5172878315c24febb0e4746dedce8c9138cf41ae",
+    "src/noise.py": "98c5c568a757d89412c00c3f1029e7de0bb882c019c1f0f17d06661821461569",
+    "src/noise_check.py": "2d1b4dad884824b773688216c9afd1aa7c16bb2d3d4d90b20a0878ca2b6a0832",
+    "src/recording_checks.py": "2b0a0069ce265aa00308e95d5465329d81eb3920ad03d697775df31199ad9351",
+    "src/rice_check.py": "d636357dc7f62cd5dc630dc9b9ca3d5264e547119d60a45a9d1aa58e67bb3a59",
+    "src/verify_results.py": "8f23526f4623ac6d80d8d14686b9957ef4a183be405336fbb3ded2a0a07734a2",
+    "tests/test_adc.py": "7d267ccb95a71567128b28171ead7057624c35a1e1cc1d8dd7647d89ed1edba0",
+    "tests/test_impedance.py": "570ecd907e43f565d18a8874d57323d89c7900f904e8bab73c32fac38de823b8",
+    "tests/test_verify_results.py": "cd835460fec649c32a3dff393fdc0056c661cf200c2a77b62b85fb30d8988ebc"
+  },
+  "runs": [
+    {
+      "command": "python -m src.clean_probe",
+      "output_files_sha256": {
+        "clean_25hz.csv": "288fe7046410a0328ce0e3239ac660543df4221e27be64ebb8c81beaf6da4cac"
+      }
+    },
+    {
+      "command": "python -m src.rice_check",
+      "output_files_sha256": {
+        "rice_predictions.csv": "3992e7c05efd54d364a644f93691431435748ea7737757e82a4f73dffa06423f",
+        "rice_simulation.csv": "0a3d10dcacfb31f99ecf00435b20da8cab9d95974b18fa56de8038d71654fe8e"
+      }
+    },
+    {
+      "command": "python -m src.recording_checks",
+      "output_files_sha256": {
+        "front_end_response.csv": "29717e27b9662fb76d8f50a8ae2f412a549a8ca9899ee6f072674e410b621c3b",
+        "phase_sweep.csv": "f75525b660879405c3b4ff7613b3895ffc91dd64a3f54ebaed756232641535ae",
+        "synthetic_30s.csv.gz": "f6560d91e3bf05be2fdb7abdd6b52957addd2519ad47d14edb47f7951190a746",
+        "synthetic_record_metadata.csv": "d9e6112839b46cb4badfd203cf782e4206c1e3093c4ce110ac36d19962828fa0",
+        "ten_hz_replay.csv": "cd6e805940fbf4a22340a8d1a73b2c18e6f2cfaadc177ec41bbb23fac31f23a9"
+      }
+    },
+    {
+      "command": "python -m src.alias_stress",
+      "output_files_sha256": {
+        "alias_stress.csv": "b972e3cbd3708b195444c1dbfed27d2bf954c61b0483341833632bfe2d2e3150"
+      }
+    },
+    {
+      "command": "python -m src.noise_check",
+      "output_files_sha256": {
+        "noise_model_check.csv": "3656192be066f925f2c5e740ca081f948413b622457c77bdd17e76d0ebe1346d"
+      }
+    }
+  ]
+}

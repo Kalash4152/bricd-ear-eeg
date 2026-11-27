@@ -1,0 +1,8 @@
+{
+  "adc_full_scale_peak_v": 0.2,
+  "adc_bits": [12, 16, 19, 20],
+  "adc_offset_v": [-0.205, -0.1999, 0.0, 0.15, 0.1999, 0.205],
+  "cutoff_tolerance_fraction": 0.05,
+  "calibration_magnitude_tolerance_pct": 0.1,
+  "calibration_phase_tolerance_deg": 0.1
+}

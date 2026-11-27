@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local assignment sources, coursework and recorded EEG
+/Submission_Task.pdf
+/course.zip
+/course/
+/Claude outputs/
+/PLAN.md
+/COURSE_MAP.md
+/docs/assignment_checklist.md
+/docs/local/
+/data/
+
+# Local build files
+/report/*.pdf
+/report/*.aux
+/report/*.log
+/report/*.out
+/report/.preview/
+/rtl/*.vvp
