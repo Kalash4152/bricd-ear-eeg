@@ -112,7 +112,7 @@ At smaller $A$, the magnitude estimate becomes positively biased. Averaging the 
 \]
 where $H$ is the discrete smoothing response. An assumed input amplifier density of $1975\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ through the 100 Hz front end predicts $6.23\,\ueeg$ RMS (1.559\% of the calibrated probe). Independent covariance agrees. The saved simulation gave $6.62\,\ueeg$ in 144 disjoint windows. Recorded EEG estimates use the PSD of detrended native samples.
 
-\textbf{Error attribution.} At 25 Hz, the stationary simulation gave $6.19\,\ueeg$ amplifier, $4.49\,\ueeg$ illustrative EEG, $0.85\,\ueeg$ hum, and $7.62\,\ueeg$ combined RMS after conversion. The known-return path and 19-bit ADC were used. Detrended development replay gave $2.399\%$ RMS error at 25 Hz and $1.096\%$ at 90 Hz.
+\textbf{Error attribution.} At 25 Hz, isolated pre-ADC RMS errors were $6.19\,\ueeg$ amplifier, $4.49\,\ueeg$ illustrative EEG and $0.85\,\ueeg$ hum. The combined simulation yielded $7.62\,\ueeg$ RMS after 19-bit conversion. Detrended development replay gave $2.399\%$ RMS error at 25 Hz and $1.096\%$ at 90 Hz.
 
 \newpage
 \section*{4. Practical drawbacks}
@@ -138,7 +138,7 @@ where $H$ is the discrete smoothing response. An assumed input amplifier density
 
 \textbf{Tracking.} Prioritize faster tracking in the calibrated comparison. The simulated $400\!\to\!600\,\kohm$ resistance step reached half response after 108 ms at both frequencies. At 90 Hz its event RMS error was $2.19\%$ of the local probe. Compare smoothing methods and state estimation at matched noise bandwidth, with EEG distortion and probe residue as separate outcomes.
 
-\textbf{EEG preservation.} Compare the error against unmodified recorded EEG and the residual injected probe on the same replay. At coincident frequencies the measurement supplies only the sum of the probe and EEG phasors. Any method claiming to preserve both needs additional information or a model that can be tested.
+\textbf{EEG preservation.} Compare the error against aligned, detrended probe-off EEG and measure residual probe on the same replay. At coincident frequencies the measurement supplies only the sum of the probe and EEG phasors. Any method claiming to preserve both needs additional information or a model that can be tested.
 
 \textbf{Hum removal.} Regress on sine and cosine columns for the probe and each passed hum harmonic. If a hum frequency equals the probe frequency, the corresponding column pairs coincide. Compare residual error, window delay and scaled matrix conditioning for nominal, estimated, and true simulated hum frequencies.
 

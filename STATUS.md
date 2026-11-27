@@ -1,5 +1,15 @@
 # BRICD ear-EEG status
 
+## Stages 4–5 review gate passed — 27 November 2026, 20:07 IST
+
+The user requested a fresh review of Stages 4 and 5 before any Stage 6–8 implementation. From `7296bff`, `python -m src.verify_stage 4` and `python -m src.verify_stage 5` reproduced the eight Stage 4 and six Stage 5 tables. Independently checked direct PSD integration and time-domain covariance, all six motion rows, all 44 clock mappings, and the 14 flicker comparisons. The 108 ms result is for the contact-resistance step alone. Independent direct convolution and ADC conversion agreed with the combined RMS and near-rail clipping. `python -m unittest discover -s tests -v` and `python -m src.verify_results --check-archive` also passed.
+
+Fixed a review defect where an incomplete frequency table could silently change the winner. A complete grid still selects 90 Hz, while a grid omitting 90 Hz now raises an error. Added development-block and calibrated-gain sensitivity to the decision and clarified the EEG montage-selector and true-RMS standards conditions. The 90 Hz benchmark remains conditional on the nominal front end, and the modeled current scenarios do not establish hardware compliance. The software evidence gate passed for Stages 6–8. Stage 6 tracker choices must be frozen before opening evaluation waveforms. [Stage 4 decision](docs/stage4_decision.md) · [Stage 5 conditions](docs/stage5.md)
+
+## Stages 6–8 in progress — 27 November 2026, 20:08 IST
+
+- Stage 6 implements fixed and Kalman tracking, independent white/colored noise checks and motion cases. Stage 7 implements synthetic subtraction, cleanup and drifting-hum comparisons. Stage 8 implements integer and RTL equivalence at both probe frequencies and blind evaluation using the three staged participants. Waveform evaluation stays closed until the Stage 6 choice and replay settings are written to disk.
+
 ## Current checkpoint — 27 November 2026, 18:43 IST
 
 - The user authorized Stages 4 and 5 and requested independent checks before each local commit. The audit and prevention notes are in `docs/review_lessons.md` and the chat. The corrected input-referred noise configuration starts from `c06dc56`.

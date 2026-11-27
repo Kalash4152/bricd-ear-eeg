@@ -22,6 +22,11 @@ def compare_candidates(scan, baseline, frequency_settings, participants, toleran
         if subject in group:
             raise ValueError(f"Duplicate frequency evidence at {frequency} Hz for {subject}")
         group[subject] = row
+    expected_grid = set(range(frequency_settings["minimum_probe_hz"], frequency_settings["maximum_probe_hz"] + 1,
+                              frequency_settings["step_hz"]))
+    if stage_rows.keys() != expected_grid:
+        raise ValueError(f"Scan frequency grid mismatch: missing {sorted(expected_grid - stage_rows.keys())}; "
+                         f"unexpected {sorted(stage_rows.keys() - expected_grid)}")
 
     grid = baseline["oversample_hz"]
     nominal = baseline["front_end_cutoff_hz"]
