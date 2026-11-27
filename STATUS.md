@@ -1,5 +1,14 @@
 # BRICD ear-EEG status
 
+## Stage 9 and local Stage 10 checks complete — 27 November 2026, 21:36 IST
+
+- **9.1–9.4.** The final five-page Stage 9 report and frozen evidence are in [report/BRICD_Stage_9_Review.pdf](report/BRICD_Stage_9_Review.pdf) and [docs/stage9_evidence.md](docs/stage9_evidence.md). The manifest verified 140 paths. The analytical predictions, waveform simulation, recorded-background replay and Icarus evidence keep their separate validation scopes. The report proof has four figures, all nine citations, and PDF SHA-256 `3be0c385d29d6b19cac9871ffdc0d61cc433d291dc5619d1fe7425f42e01a600`.
+- **9.5 local preparation.** Local release candidate `bricd-stage9-review` records the report source, code, HDL and evidence. The [release instructions](docs/stage9_release.md) link the source archive and local audit. The Bitstream Vera notice accompanies the figure PDFs. Owner licensing decision, public release and insertion and signed-out checking of a public URL are pending.
+- **10.1.** CPython 3.10.20 re-ran the baseline archive, all stages 4–8 and 27 tests from a clean checkout of `95dca16` with five hash-verified staged EEG windows. The 4,944 tracker trials reproduced, all 46,676 valid I/Q pairs matched in Icarus, and the 195 new evidence rows and eight figure files matched the checkout. The archived final TeX and four figures also recompiled with all five rendered page hashes equal to the saved proof. [Commands and outputs](docs/stage10_reproduction.md).
+- **10.2–10.3.** All four assignment questions and Going Beyond were audited against the original brief and saved evidence. The [audit and viva notes](docs/stage10_review.md) include seven short practice questions with verified equations or result values.
+- **10.4 local check.** Both browser routes timed out while attempting to open the Overleaf dashboard. The [Overleaf ZIP](report/BRICD_Overleaf_Source.zip) contains `main.tex`, four vector figures and the font notice. The final PDF must come from the private Overleaf compile and use `Kalash_Bheda_Submission.pdf`. [Build and export instructions](report/README.md).
+- **10.5 owner step.** The official invitation with the channel and exact cutoff remains unavailable in the project files. The brief establishes 30 November 2026. The next step is importing the ZIP privately and checking the exported PDF. Save the final PDF, verified source tag and eventual receipt in the live folder.
+
 ## Stage 9 evidence frozen, final local proof checked — 27 November 2026, 21:31 IST
 
 - Stage 9.1 verified 140 paths against checkpoint `95dca16` and the current working files. The manifest and source map include source settings, seeds, development/held-out split, uncertainty, all four plots and the counterexamples. See [evidence index](docs/stage9_evidence.md) and [manifest](results/stage9_evidence_manifest.json).

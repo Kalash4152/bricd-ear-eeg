@@ -20,9 +20,9 @@ The checked 27 November local build also compiled directly from the extracted Ov
 
 The dashboard could not be reached from either browser connection on 27 November 2026. The checked proof was built locally from the ZIP. The Overleaf compile and export checks are pending.
 
-Import [BRICD_Overleaf_Source.zip](BRICD_Overleaf_Source.zip) using Overleaf's **New Project → Upload Project**. The ZIP contains `main.tex` at the root and four vector figure PDFs under `figures/`. Set `main.tex` as the main file and choose XeLaTeX to match the local proof's compiler family. Recompile and inspect the five pages. The original brief requires the exported filename `Kalash_Bheda_Submission.pdf`. [Import guide](https://www.overleaf.com/learn/latex/Kb/Uploading_a_project) · [Export guide](https://docs.overleaf.com/managing-projects-and-files/downloading-a-project)
+Import [BRICD_Overleaf_Source.zip](BRICD_Overleaf_Source.zip) using Overleaf's **New Project → Upload Project**. The ZIP contains `main.tex` at the root, four vector PDFs and the font notice under `figures/`. Set `main.tex` as the main file and choose XeLaTeX to match the local proof's compiler family. Recompile and inspect the five pages. The original brief requires the exported filename `Kalash_Bheda_Submission.pdf`. [Import guide](https://www.overleaf.com/learn/latex/Kb/Uploading_a_project) · [Export guide](https://docs.overleaf.com/managing-projects-and-files/downloading-a-project)
 
 | Local artifact | SHA-256 |
 |---|---|
 | `BRICD_Stage_9_Review.pdf` | `3be0c385d29d6b19cac9871ffdc0d61cc433d291dc5619d1fe7425f42e01a600` |
-| `BRICD_Overleaf_Source.zip` | `a9f1d5628d2929efb78b0fd864c19eb2ce3ff1c6884521f8661011b4975c67de` |
+| `BRICD_Overleaf_Source.zip` | `525ac9965be48aaeeac2f119aa9750940e89a6e06be89eee6274f219e95a50ba` |
