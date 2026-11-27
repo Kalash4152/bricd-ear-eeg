@@ -1,0 +1,3 @@
+probe_hz,sample_hz,reference_period_samples,evidence,cosine_shift_samples_if_integer,period_cosine_code_sum,period_sine_code_sum,dc_leakage_real_v_per_v,dc_leakage_imag_v_per_v,dc_leakage_peak_at_40mv_uv,dc_leakage_peak_at_106mv_uv,max_tone_magnitude_error_ppm,max_tone_phase_error_deg,status
+25,500,20,q1p15_coefficient_calculation_and_360_phase_projection,5,-1,-1,-3.0517578125e-06,3.0517578125e-06,0.172633491500622,0.45747875247664826,0.5661114740318496,2.3261117563290794e-14,PASS
+90,500,50,q1p15_coefficient_calculation_and_360_phase_projection,,-1,0,-1.220703125e-06,0.0,0.048828125,0.12939453125,5.201121746623016,0.00020676049717112142,PASS

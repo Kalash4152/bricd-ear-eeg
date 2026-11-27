@@ -1,0 +1,5 @@
+evidence,probe_hz,method,threshold_db,predicted_lower_edge_hz,predicted_upper_edge_hz,predicted_width_hz,measured_lower_edge_hz,measured_upper_edge_hz,measured_width_hz,settings_id,baseline_settings_id
+analytical_and_synthetic_tone_fit,25,trailing_iq,-3,23.76177354449456,26.215728045914915,2.4539545014203554,23.76176622027581,26.215720721696165,2.4539545014203554,stage7_cleanup,baseline
+analytical_and_synthetic_tone_fit,25,causal_notch,-3,24.000409100185387,25.99955894923236,1.9991498490469723,24.000401775966637,25.99956627345111,1.9991644974844718,stage7_cleanup,baseline
+analytical_and_synthetic_tone_fit,90,trailing_iq,-3,88.77117394004242,91.22537853788796,2.4542045978455462,88.77118126426117,91.22538586210672,2.4542045978455462,stage7_cleanup,baseline
+analytical_and_synthetic_tone_fit,90,causal_notch,-3,88.99783699894655,91.00216242704474,2.004325428098184,88.9978296747278,91.0021697512635,2.004340076535698,stage7_cleanup,baseline

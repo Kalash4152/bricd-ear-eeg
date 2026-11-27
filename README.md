@@ -42,4 +42,16 @@ Run `python -m src.error_budget` for the seeded synthetic attribution. With the 
 
 Run `python -m src.stage5_interference` for the clock, hum/harmonic, and amplifier flicker checks. Run `python -m src.stage5_converter` for the current sensitivity and converter tests, or add `--skip-recorded` for the synthetic subset. Run `python -m src.verify_stage 5` for the scratch reproduction of the full stage. [Stage 5 methods and results](docs/stage5.md) link the standards, simulations and recorded-background checks.
 
+## Reproduce Stages 6–8
+
+```powershell
+python -m src.stage6_tracking
+python -m src.stage7_cleanup
+python -m src.stage7_hum
+python -m src.stage8_replay
+python -m rtl.verify
+```
+
+Stages 6 and 8.1 need the staged local EEG. Use the tracked selection freeze before evaluation. Stage 7 synthetic checks and Icarus RTL verification are independent of the recordings. Use `python -m src.verify_stage 6`, `7`, or `8` to rerun the corresponding saved tables in scratch. An optional local Vivado script reproduces the separately labeled Artix-7 synthesis example. [Tracking](docs/stage6.md) · [Cleanup and hum](docs/stage7.md) · [Frozen recorded replay](docs/stage8_replay.md) · [RTL](rtl/README.md)
+
 [The Stage 1 dataset record](docs/eesm19.md) explains how `python -m src.stage_eesm19` retrieves and checks the five native EEG windows. Raw EEG and original assignment materials remain local and are Git-ignored. [The LaTeX report scaffold](report/README.md) is for review. [The pinned Icarus version](rtl/README.md) will be used at Stage 8.

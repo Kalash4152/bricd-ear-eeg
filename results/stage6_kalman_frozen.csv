@@ -1,0 +1,7 @@
+evidence,probe_hz,window_samples,kalman_q_over_r,one_sided_white_enbw_hz,stage5_frontend_cutoff_hz,pooled_equal_subject_event_rms_uv,development_participants,selection_rule
+frozen_development_selection,25,100,0.00025,1.400020293944222,100,33.747122579001825,sub-001 sub-002,minimum equal-subject event RMS subject to white ENBW cap
+frozen_development_selection,25,200,0.0002,1.2507686444151678,100,34.261114228759645,sub-001 sub-002,minimum equal-subject event RMS subject to white ENBW cap
+frozen_development_selection,25,400,5e-05,0.6250962522347318,100,39.99206409978844,sub-001 sub-002,minimum equal-subject event RMS subject to white ENBW cap
+frozen_development_selection,90,100,0.0001,0.8839665447057996,100,7.456558727213476,sub-001 sub-002,minimum equal-subject event RMS subject to white ENBW cap
+frozen_development_selection,90,200,0.0001,0.8839121278610216,100,7.651889369128979,sub-001 sub-002,minimum equal-subject event RMS subject to white ENBW cap
+frozen_development_selection,90,400,5e-05,0.6250044950964828,100,7.914121253169433,sub-001 sub-002,minimum equal-subject event RMS subject to white ENBW cap

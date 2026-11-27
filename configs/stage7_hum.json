@@ -1,0 +1,20 @@
+{
+  "settings_id": "stage7_hum",
+  "probe_hz": [25, 90],
+  "mains_hz": [50, 60],
+  "mains_input_peak_uv": [100, 1000, 10000],
+  "harmonic_peak_ratios": [1.0, 0.1, 0.05],
+  "drift_cases": [
+    {"name": "fixed_offset", "initial_offset_hz": -0.2, "slope_hz_per_s": 0},
+    {"name": "slow_drift", "initial_offset_hz": -0.2, "slope_hz_per_s": 0.08}
+  ],
+  "prior_seconds": 1,
+  "prior_search_half_width_hz": 0.6,
+  "prior_search_step_hz": 0.05,
+  "scored_windows_per_record": 8,
+  "independent_phase_noise_records": 4,
+  "seed_offset": 7,
+  "adc_domain_white_sample_sd_uv": 5,
+  "adc_domain_eeg_tones": [[10, 10], [24, 8], [40, 6]],
+  "near_coincidence_offsets_hz": [0, 0.05, 0.2, 1, 5]
+}

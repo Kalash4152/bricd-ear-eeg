@@ -1,0 +1,9 @@
+evidence,probe_hz,window_samples,method,kalman_q_over_r,stationary_complex_rmse_ratio_vs_boxcar,event_rmse_delta_vs_boxcar_uv,time_to_half_delta_vs_boxcar_ms,eligible_for_replacement,selected_for_held_out,fastest_challenger
+paired_synthetic_pre_evaluation_screen,25,100,boxcar,,1.0,0.0,0.0,False,True,False
+paired_synthetic_pre_evaluation_screen,25,100,one_pole,,2.164227185525721,2.6919465138965575,-35.96,False,False,True
+paired_synthetic_pre_evaluation_screen,25,100,butterworth,,0.9971367185787479,1.348411061029775,-2.0,False,False,False
+paired_synthetic_pre_evaluation_screen,25,100,kalman,0.00025,0.9018397542918807,3.09046436274864,22.0,False,False,False
+paired_synthetic_pre_evaluation_screen,90,100,boxcar,,1.0,0.0,0.0,False,True,False
+paired_synthetic_pre_evaluation_screen,90,100,one_pole,,1.2835720896918699,1.4503714595603814,-29.42,False,False,True
+paired_synthetic_pre_evaluation_screen,90,100,butterworth,,0.9991430912312087,0.1468253469024318,2.62,False,False,False
+paired_synthetic_pre_evaluation_screen,90,100,kalman,0.0001,0.6531583619886777,-0.447702398286736,97.42,False,False,False

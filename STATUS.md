@@ -1,16 +1,52 @@
 # BRICD ear-EEG status
 
+## Current checkpoint — 27 November 2026, 20:25 IST
+
+- Stages 6–8 are complete for the software and RTL study. The Stages 4–5 review gate passed first, with corrected scan validation and documented frequency sensitivity. The next task is Stage 9.1, freezing the evidence for the final review report and mapping each plotted result to the submitted artifact. The submission route, cutoff time and time zone still depend on the official invitation.
+- Retain the 100-sample boxcar and the calibrated 90 Hz comparison frequency, with 25 Hz as the common benchmark. No faster tracker met the prespecified noise and event-RMSE screen. The 90 Hz choice depends on nominal front-end gain and phase and the sampled recordings. Preserve the raw EEG alongside corrected output for review of coincident-frequency loss.
+- `report/.preview/main.pdf` is a five-page local preview. All five pages and the tracking figure were visually checked. Public release and final submission remain with the owner.
+
+### Stage 6 — tracking
+
+| Tasks | Exact command | Evidence |
+|---|---|---|
+| 6.1–6.3 | `python -m src.stage6_tracking` | 18 fixed-filter checks at N=100/200/400 and 25/90 Hz. Independent integration matched 2.5/1.25/0.625 Hz one-sided ENBW. Two fixed Wake development recordings supplied the Kalman tuning. N=100 froze Q/R=0.00025 at 25 Hz and 0.0001 at 90 Hz. In 2,500 independent ideal-white windows per size, the largest coordinate variance deviation was under 4.84%. Observed doubling gain was 2.941–2.991 dB. Colored power stayed within 1.58 record-level standard errors of the PSD prediction. |
+| 6.4–6.5 | Same tracking command | 100 paired records per noisy scenario, with 4,944 per-case rows and 192 summary rows. A return-only increase produced about +20 kΩ false real ear change at both frequencies. At 90 Hz, one-pole saved 29.42 ms and cost 28.36% stationary RMSE. Kalman lowered stationary RMSE while adding 97.42 ms to half response. Boxcar remained the primary choice. See `docs/stage6.md`, `results/stage6_decision.csv`, and `figures/stage6_tradeoff.svg`. |
+| Reproduction | `python -m src.verify_stage 6` | CPython 3.10.20 reproduced eight saved tables and the SVG structure from Python 3.13.17 runs. Independently reconstructed a paired colored record using direct boxcar sums, a long one-pole convolution and a separate quantizer. |
+
+### Stage 7 — cleanup and hum
+
+| Tasks | Exact command | Evidence |
+|---|---|---|
+| 7.1–7.3 | `python -m src.stage7_cleanup` | Complex tone and folded-image checks, −3 dB widths, motion residue, and five cleanup comparisons. For a 25 Hz probe, 59.38% of a separate 26 Hz tone remained and genuine 25 Hz EEG was removed. Offline centering cut 25 Hz step residue energy from 479.46 to 115.31 µV²s with 100 ms lookahead and pre-event residue. The tested flag overtriggered on steady probes. |
+| 7.4 | `python -m src.stage7_hum` | 96 fit scores and 30 design-rank checks. Causal estimation reduced the 90 Hz probe RMSE from 29.69 to 20.71 µV for the 60 Hz family in the 10 mV slow-drift stress. The exact collision lost two ranks. Independent NumPy SVD matched all 30 rank cases. |
+| 7.5 | `python -m src.stage8_replay` | Identical frozen held-out replay at 90 Hz. The half-response time was 104 ms boxcar and 58 ms one-pole, with complex event RMSE 5.58 and 9.15 kΩ. Butterworth had lower trace-wide RMSE and more delay. The tested methods improve different metrics. See `docs/stage8_replay.md`. |
+| Reproduction | `python -m src.verify_stage 7` | CPython 3.10.20 reproduced seven saved tables. Direct delay-kernel computation verified both notch edges and coincident-tone cancellation. |
+
+### Stage 8 — recorded replay and digital block
+
+| Tasks | Exact command | Evidence |
+|---|---|---|
+| 8.1 | `python -m src.stage8_replay --write-freeze` at 20:18 IST, then `python -m src.stage8_replay` | Selection SHA and tuning settings were recorded before evaluation analysis. Evaluated all three fixed held-out Wake ELA windows at native 500 Hz, including an alternate circuit, in 90 participant-level comparisons with 30 pooled rows. Static boxcar 25/90 Hz path RMS 2.569%/1.802% and EEG RMS error 5.673/1.962 µV. Independent calculations reproduced both 90 Hz boxcar and one-pole scores on `sub-003`. |
+| 8.2–8.5 | `python -m rtl.verify` | Ten Icarus configurations across both frequencies, coherent and noncoherent windows, 46,676 valid I/Q pairs and no mismatches. At N=100 the raw history uses 2,000 bits versus 7,200 product-history bits. The pipeline adds one clock after input capture. The Q1.15 reference checks quantify the nonzero constant-offset leakage from asymmetric table rails. |
+| 8.5 targeted synthesis | Vivado 2024.1 `-mode batch -nojournal -nolog -source rtl/synthesize.tcl -tclargs <output>` from scratch with absolute file paths | All four N=100 Artix-7 `xc7a35tcpg236-1` variants synthesized. Raw/product mapped to 2/6 DSP48E1 cells. The final CSV confirms two multiplier-mode cells in each raw configuration and four multiplier-mode plus two non-multiplier-mode cells in each product configuration. No placement, timing closure or power measurement. See `rtl/README.md` for the full command and `results/stage8_rtl_fpga_mapping.csv`. |
+| Reproduction and report | `python -m src.verify_stage 8`, `python -m unittest discover -s tests -v`, `tectonic --only-cached --outdir report/.preview report/main.tex`, `pdfinfo report/.preview/main.pdf`, `pdftoppm -r 95 -png report/.preview/main.pdf report/.preview/stages678` | CPython 3.10.20 reproduced two replay and three Icarus tables. Twenty-four unit tests passed. Inspected the five rendered pages. |
+
 ## Stages 4–5 review gate passed — 27 November 2026, 20:07 IST
 
 The user requested a fresh review of Stages 4 and 5 before any Stage 6–8 implementation. From `7296bff`, `python -m src.verify_stage 4` and `python -m src.verify_stage 5` reproduced the eight Stage 4 and six Stage 5 tables. Independently checked direct PSD integration and time-domain covariance, all six motion rows, all 44 clock mappings, and the 14 flicker comparisons. The 108 ms result is for the contact-resistance step alone. Independent direct convolution and ADC conversion agreed with the combined RMS and near-rail clipping. `python -m unittest discover -s tests -v` and `python -m src.verify_results --check-archive` also passed.
 
 Fixed a review defect where an incomplete frequency table could silently change the winner. A complete grid still selects 90 Hz, while a grid omitting 90 Hz now raises an error. Added development-block and calibrated-gain sensitivity to the decision and clarified the EEG montage-selector and true-RMS standards conditions. The 90 Hz benchmark remains conditional on the nominal front end, and the modeled current scenarios do not establish hardware compliance. The software evidence gate passed for Stages 6–8. Stage 6 tracker choices must be frozen before opening evaluation waveforms. [Stage 4 decision](docs/stage4_decision.md) · [Stage 5 conditions](docs/stage5.md)
 
-## Stages 6–8 in progress — 27 November 2026, 20:08 IST
+## Stages 6–8 work log — 27 November 2026, 20:08–20:18 IST
 
 - Stage 6 implements fixed and Kalman tracking, independent white/colored noise checks and motion cases. Stage 7 implements synthetic subtraction, cleanup and drifting-hum comparisons. Stage 8 implements integer and RTL equivalence at both probe frequencies and blind evaluation using the three staged participants. Waveform evaluation stays closed until the Stage 6 choice and replay settings are written to disk.
+- Stage 8.1 harness and settings are in `src/stage8_replay.py` and `configs/stage8_replay.json`. `python -m unittest discover -s tests -p test_stage8_replay.py -v` passed two synthetic controls for steady 25/90 Hz complex calibration and separation of probe residue from genuine-EEG loss. The CLI has a mandatory verified selection freeze and has not opened evaluation waveforms. The independent review also recalculated 90 Hz nominal ADC probe amplitude as 167.689 µV peak and ideal 19-bit sine SQNR as 54.622 dB (62.166 dB at 25 Hz). The 60 dB ideal SQNR example therefore needs 20 bits at 90 Hz.
+- Stage 6 development-only tuning via `python -m src.stage6_tracking --tune-only` froze the N=100 Kalman ratios at 0.00025 for 25 Hz and 0.0001 for 90 Hz. `results/stage6_kalman_frozen.csv` records all window lengths. The paired synthetic selection is still running separately.
+- At 20:18 IST the full `python -m src.stage6_tracking` completed 4,944 per-case scores and 192 summary rows. The predeclared 90 Hz rule retained boxcar at N=100. One-pole was the fastest challenger (76.00 vs 105.42 ms) with 28.36% more stationary RMS and 1.450 µV more event RMSE under the paired colored case. `python -m src.stage8_replay --write-freeze` wrote `results/tracking_freeze.json` (Git blob `1804303692a95771215e73b701c0823039ffd235`) before analyzing the evaluation waveforms. The evaluation command is `python -m src.stage8_replay`; expected outputs are `results/stage8_replay.csv` and `results/stage8_replay_summary.csv`.
+- Initial `python -m src.stage7_cleanup` passed the synthetic tone, mirror/image, notch-width, step/ramp, and method cases. It reproduced 59.3797% retained amplitude at 26 Hz with a 25 Hz probe and zero at coincidence. Initial `python -m rtl.verify` compared 46,676 valid pairs across ten frequency/window/mode configurations with zero mismatches. Final reproducibility checks will rerun both sets.
 
-## Current checkpoint — 27 November 2026, 18:43 IST
+## Stage 4–5 checkpoint — 27 November 2026, 18:43 IST
 
 - The user authorized Stages 4 and 5 and requested independent checks before each local commit. The audit and prevention notes are in `docs/review_lessons.md` and the chat. The corrected input-referred noise configuration starts from `c06dc56`.
 - Stage 4 work uses independent synthetic attribution and recorded development analysis. Before selecting a frequency, the project screen is whole-cycle on the 5 Hz grid, away from both 50 and 60 Hz mains scenarios, with at most 0.5 dB absolute change in each of the 8–12 and 13–30 Hz EEG bands in each development recording after cleanup. This is an engineering screen. Rank qualifying frequencies by the equal-participant mean of squared predicted relative errors, and preserve the measured 25 Hz comparison. The three held-out waveforms are reserved for later evaluation.

@@ -1,0 +1,11 @@
+{
+  "frequency_hz": [25, 90],
+  "anchor_step_time_s": 10,
+  "ramp_time_s": [16, 19],
+  "step_factor": 1.5,
+  "step_end_for_scoring_s": 12,
+  "alternative_contact": {"series_ohm": 30000, "parallel_ohm": 250000, "capacitance_f": 1.5e-8},
+  "common_warmup_s": 3,
+  "preservation_screen_db": 0.5,
+  "preservation_bands_hz": {"alpha": [8, 12], "beta": [13, 30], "30_to_95_hz": [30, 95]}
+}

@@ -1,0 +1,18 @@
+{
+  "evidence": "prespecified_evaluation_configuration",
+  "kalman_ratio_by_frequency": {
+    "25": 0.00025,
+    "90": 0.0001
+  },
+  "selected_method": "boxcar",
+  "settings_sha256": {
+    "configs/baseline.json": "7153cc2f769079eff76b9032e64c51db02c2dde09f93724e376724c6a597141c",
+    "configs/eesm19.json": "f655f670832d2458d671a789b0ddabfdaefe616e196bf720cdbf941f0e112356",
+    "configs/stage6_tracking.json": "c811268827abeb434e86ebfa29f26c261612b410e2a171b3311929de02522b3e",
+    "configs/stage8_replay.json": "9caf10e589ef53d0f0f19ab56dd8c9d9ce0aa4732e56d8fe0726715f06083e49",
+    "results/stage6_decision.csv": "57853e7e9e6f69eb9d8098a09dc69a35013a904675ce3bb32dc92dbfcdf23f57",
+    "results/stage6_kalman_frozen.csv": "7dd49ef22b5af11a9b2a86e8c2d3dad41a892002484946a52b254fdd742f910c",
+    "src/trackers.py": "c14bc62776c13bfcc79bfe603e273e85bfe91a595bec8f35c5c4b05d0e244a69"
+  },
+  "window_samples": 100
+}

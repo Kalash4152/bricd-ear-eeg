@@ -1,0 +1,25 @@
+{
+  "settings_id": "stage7_cleanup",
+  "probe_hz": [25, 90],
+  "tone_fit_seconds": 4,
+  "tone_peak_uv": 20,
+  "tone_phases_deg": [0, 37],
+  "tone_frequencies_hz": {
+    "25": [10, 24, 25, 26, 40, 50, 100],
+    "90": [10, 25, 26, 70, 89, 90, 91, 110, 126, 160, 161]
+  },
+  "notch_width_threshold_db": -3,
+  "comparison_notch_target_width_hz": 2,
+  "template_completed_cycles": 5,
+  "flag_fast_cycles": 1,
+  "flag_phasor_difference_threshold_uv": 12,
+  "motion_seconds": 14,
+  "motion_start_s": 10,
+  "ramp_duration_s": 0.5,
+  "new_parallel_ohm": 600000,
+  "motion_score_margin_s": 1,
+  "motion_recovery_threshold_uv": 1,
+  "motion_recovery_criterion_ms": 20,
+  "steady_score_seconds": 6,
+  "synthetic_eeg_tones": [[10, 15, 17], [25, 10, 31], [26, 9, 53], [40, 8, 71], [89, 5, 121], [90, 6, 157], [91, 5, 193]]
+}

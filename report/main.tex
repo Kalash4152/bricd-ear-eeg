@@ -114,6 +114,8 @@ where $H$ is the discrete smoothing response. An assumed input amplifier density
 
 \textbf{Error attribution.} At 25 Hz, isolated pre-ADC RMS errors were $6.19\,\ueeg$ amplifier, $4.49\,\ueeg$ illustrative EEG and $0.85\,\ueeg$ hum. The combined simulation yielded $7.62\,\ueeg$ RMS after 19-bit conversion. Detrended development replay gave $2.399\%$ RMS error at 25 Hz and $1.096\%$ at 90 Hz.
 
+\textbf{Noise scaling.} In 2,500 independent white-noise windows per size, doubling $N$ gave $2.94$--$2.99$ dB improvement. In 100 independent colored EEG simulations, predicted and observed powers differed by at most $1.58$ standard errors. Matching the fixed trackers at one-sided bandwidth $2.5$ Hz still leaves different delay and unwanted image response.
+
 \newpage
 \section*{4. Practical drawbacks}
 
@@ -136,13 +138,13 @@ where $H$ is the discrete smoothing response. An assumed input amplifier density
 
 \textbf{Development choice.} At nominal calibration, 90 Hz minimized PSD-predicted relative RMS error among coherent non-mains candidates that kept both protected EEG bands within 0.5 dB on both development recordings. It gave $1.203\%$ predicted RMS and a worst band change of 0.092 dB. Keep 25 Hz as a benchmark. A $\pm5\%$ cutoff shift can leave about $10^\circ$ of path phase error at 90 Hz, so this choice assumes calibration.
 
-\textbf{Tracking.} Prioritize faster tracking in the calibrated comparison. The simulated $400\!\to\!600\,\kohm$ resistance step reached half response after 108 ms at both frequencies. At 90 Hz its event RMS error was $2.19\%$ of the local probe. Compare smoothing methods and state estimation at matched noise bandwidth, with EEG distortion and probe residue as separate outcomes.
+\textbf{Tracking.} The 100 paired 90 Hz motion simulations retained the boxcar under the joint latency and accuracy criterion. One-pole smoothing cut time to half response from 105.42 to 76.00 ms while raising stationary RMS by 28.36\%. The tuned Kalman state model reduced that RMS by 34.68\% and took 202.84 ms to reach half response. Its white bandwidth was 0.884 Hz versus 2.5 Hz for the fixed filters.
 
-\textbf{EEG preservation.} Compare the error against aligned, detrended probe-off EEG and measure residual probe on the same replay. At coincident frequencies the measurement supplies only the sum of the probe and EEG phasors. Any method claiming to preserve both needs additional information or a model that can be tested.
+\textbf{Held-out EEG replay.} For three separate Wake participants, stationary boxcar impedance RMS was 2.569\% at 25 Hz and 1.802\% at 90 Hz. EEG waveform RMS was $5.673$ and $1.962\,\ueeg$, respectively. With motion at 90 Hz, one-pole reached half response in 58 ms versus 104 ms for boxcar. Event RMSE rose from 5.58 to $9.15\,\kohm$.
 
-\textbf{Hum removal.} Regress on sine and cosine columns for the probe and each passed hum harmonic. If a hum frequency equals the probe frequency, the corresponding column pairs coincide. Compare residual error, window delay and scaled matrix conditioning for nominal, estimated, and true simulated hum frequencies.
+\textbf{Cleanup and hum.} Causal I/Q subtraction retained 59.38\% at 26 Hz for a 25 Hz probe and removed coincident EEG. Centering lowers motion residue with 100 ms lookahead. Cycle-template and notch comparisons follow the problem studied by Kohli and Casson~\cite{kohli2017}. Prior-window hum fitting lowered path RMSE in the high-hum stress. Exactly coincident probe and harmonic columns lost two ranks.
 
-\reviewnote{Add the matched-noise tracker comparison, held-out performance, and implementation costs when measured.}
+\textbf{RTL.} The coherent raw buffer uses $(x[n]-x[n-N])$ times each reference. At $N=100$, history falls from 7,200 to 2,000 bits. The 25 and 90 Hz references repeat every 20 and 50 samples. An incoherent window uses product history. Icarus matched 46,676 valid Python pairs. The pipeline adds one clock after capture. Illustrative Artix-7 synthesis mapped raw and product variants to two and six DSP48E1 cells. Power and timing remain uncharacterized.
 
 \begin{thebibliography}{9}
 \bibitem{xu2023}
@@ -151,6 +153,8 @@ Y.~Xu et al., ``In-ear integrated sensor array for the continuous monitoring of 
 K.~B.~Mikkelsen et al., ``Ear-EEG sleep monitoring data sets,'' \emph{Scientific Data}, vol.~12, art.~301, 2025. doi: 10.1038/s41597-025-04579-8. OpenNeuro release ds005185 v1.0.2.
 \bibitem{iec60601}
 IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, ed.~3.2, Table~3, clause~8.7.4.8 and Figure~19. See also IEC 80601-2-26:2019+AMD1:2024 for electroencephalographs.
+\bibitem{kohli2017}
+S.~Kohli and A.~J. Casson, ``Towards signal processing assisted hardware for continuous in-band electrode impedance monitoring,'' ISCAS, 2017. doi: 10.1109/ISCAS.2017.8050348.
 \end{thebibliography}
 
 \end{document}

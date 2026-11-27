@@ -1,0 +1,11 @@
+probe_hz,sample_hz,reference_period_samples,window_samples,buffer,forced_product,evidence,logical_reference_entries,logical_rom_bits,logical_buffer_bits,alternative_product_buffer_bits,raw_buffer_reduction_factor_if_coherent,signed_sum_bits_per_branch,guard_addition_extra_bits,products_per_accepted_sample,elaborated_multiplier_operators,elaborated_product_bits,pipeline_cycles_after_capture,accepted_samples_for_first_output,max_accepted_samples_per_clock,uniform_window_midpoint_age_ms
+25,500,20,100,raw,False,rtl_storage_accounting_and_icarus_operator_elaboration,20,320,2000,7200,3.6,43,1,2,2,37,1,100,1,99.0
+25,500,20,200,raw,False,rtl_storage_accounting_and_icarus_operator_elaboration,20,320,4000,14400,3.6,44,1,2,2,37,1,200,1,199.0
+25,500,20,400,raw,False,rtl_storage_accounting_and_icarus_operator_elaboration,20,320,8000,28800,3.6,45,1,2,2,37,1,400,1,399.0
+25,500,20,99,product,False,rtl_storage_accounting_and_icarus_operator_elaboration,20,320,7128,7128,,43,1,2,2,36,1,99,1,98.0
+90,500,50,100,raw,False,rtl_storage_accounting_and_icarus_operator_elaboration,50,1600,2000,7200,3.6,43,1,2,2,37,1,100,1,99.0
+90,500,50,200,raw,False,rtl_storage_accounting_and_icarus_operator_elaboration,50,1600,4000,14400,3.6,44,1,2,2,37,1,200,1,199.0
+90,500,50,400,raw,False,rtl_storage_accounting_and_icarus_operator_elaboration,50,1600,8000,28800,3.6,45,1,2,2,37,1,400,1,399.0
+90,500,50,99,product,False,rtl_storage_accounting_and_icarus_operator_elaboration,50,1600,7128,7128,,43,1,2,2,36,1,99,1,98.0
+25,500,20,100,product,True,rtl_storage_accounting_and_icarus_operator_elaboration,20,320,7200,7200,,43,1,2,2,36,1,100,1,99.0
+90,500,50,100,product,True,rtl_storage_accounting_and_icarus_operator_elaboration,50,1600,7200,7200,,43,1,2,2,36,1,100,1,99.0

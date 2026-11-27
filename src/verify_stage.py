@@ -1,4 +1,4 @@
-"""Re-run Stage 4 or 5 into scratch folders and check saved tables numerically."""
+"""Re-run a project stage into scratch folders and check saved tables numerically."""
 
 import argparse
 import csv
@@ -26,6 +26,20 @@ RUNS = {
         ("stage5_interference", ("stage5_clock.csv", "stage5_harmonics.csv", "stage5_flicker.csv"),
          ("stage5_clock.svg", "stage5_flicker.svg")),
         ("stage5_converter", ("stage5_current_ceilings.csv", "stage5_current_sweep.csv", "stage5_converter.csv"), ()),
+    ),
+    6: (
+        ("stage6_tracking", ("stage6_fixed_bandwidth.csv", "stage6_kalman_tuning.csv", "stage6_kalman_frozen.csv",
+                             "stage6_white_scaling.csv", "stage6_colored_psd.csv", "stage6_motion_records.csv",
+                             "stage6_motion_summary.csv", "stage6_decision.csv"), ("stage6_tradeoff.svg",)),
+    ),
+    7: (
+        ("stage7_cleanup", ("stage7_tone_transfer.csv", "stage7_tone_images.csv", "stage7_notch_width.csv",
+                            "stage7_motion_cleanup.csv", "stage7_cleanup_methods.csv"), ()),
+        ("stage7_hum", ("stage7_hum_fit.csv", "stage7_hum_rank.csv"), ()),
+    ),
+    8: (
+        ("stage8_replay", ("stage8_replay.csv", "stage8_replay_summary.csv"), ()),
+        ("rtl.verify", ("stage8_rtl_verification.csv", "stage8_rtl_resources.csv", "stage8_rtl_reference_checks.csv"), ()),
     ),
 }
 
@@ -71,7 +85,8 @@ def verify(stage):
     with tempfile.TemporaryDirectory(prefix=f"bric-stage-{stage}-") as scratch:
         work = Path(scratch)
         for module, tables, figures in RUNS[stage]:
-            command = [sys.executable, "-X", "utf8", "-m", f"src.{module}", "--output-dir", str(work)]
+            module_path = module if "." in module else f"src.{module}"
+            command = [sys.executable, "-X", "utf8", "-m", module_path, "--output-dir", str(work)]
             if figures:
                 command.extend(("--figure-dir", str(work)))
             if module == "stage4_decision":
@@ -83,8 +98,10 @@ def verify(stage):
             for name in figures:
                 saved_figure = ET.parse(ROOT / "figures" / name).getroot()
                 regenerated = ET.parse(work / name).getroot()
-                if (saved_figure.get("viewBox") != regenerated.get("viewBox")
-                        or [node.tag for node in saved_figure.iter()] != [node.tag for node in regenerated.iter()]):
+                def structure(svg):
+                    return [(node.tag, (node.text or "").strip(), sorted(node.attrib)) for node in svg.iter()]
+
+                if saved_figure.get("viewBox") != regenerated.get("viewBox") or structure(saved_figure) != structure(regenerated):
                     raise ValueError(f"Figure structure changed in {name}")
                 print(f"PASS {name} (SVG structure)", flush=True)
 
