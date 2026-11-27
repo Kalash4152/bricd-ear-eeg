@@ -1,5 +1,18 @@
 # BRICD ear-EEG status
 
+## Stage 9 evidence frozen, final local proof checked — 27 November 2026, 21:31 IST
+
+- Stage 9.1 verified 140 paths against checkpoint `95dca16` and the current working files. The manifest and source map include source settings, seeds, development/held-out split, uncertainty, all four plots and the counterexamples. See [evidence index](docs/stage9_evidence.md) and [manifest](results/stage9_evidence_manifest.json).
+- Stage 9.2–9.4 compiled the final draft from the unpacked [Overleaf source ZIP](report/BRICD_Overleaf_Source.zip) with `tectonic --only-cached --keep-logs --outdir .. main.tex`. The source folder is `report/.preview/stage9-final/overleaf-source`. `pdfinfo`, Poppler renders and the separate PDF audit passed all five A4 pages, four figures and nine citations. Inspected each page. [Local proof](report/BRICD_Stage_9_Review.pdf) · [Build and audit](report/README.md).
+- Stage 10.2–10.3 claim-to-source audit and viva notes are in [docs/stage10_review.md](docs/stage10_review.md). Stage 10.1 is completing a full clean-checkout reproduction, with Stages 2–5 and 7–8, 27 tests, all 195 new rows and all eight plot outputs already passed. See [scratch reproduction](docs/stage10_reproduction.md).
+- Both browser connections timed out while opening the private Overleaf dashboard. The ZIP is ready for import and the submitted-format filename remains `Kalash_Bheda_Submission.pdf`. The release candidate plan and owner steps are in [docs/stage9_release.md](docs/stage9_release.md). Next, finish Stage 10.1 and create and verify the local source tag and snapshot.
+
+## Stage 9 and Stage 10 verification started — 27 November 2026, 21:24 IST
+
+- Started Stage 9.1 from local checkpoint `95dca16`. The evidence freeze is recording report figure configurations, source-table filters, seed, participant split, uncertainty and the supported scope of 75/90 Hz. The 25/90 Hz replay and RTL stay frozen. Stage 9.2–9.4 are updating the final five-page source.
+- Stage 10.1 is reproducing `95dca16` in a separate checkout with the required local EESM19 files. Commands and outputs will be recorded in `docs/stage10_reproduction.md`. Stage 10.2–10.3 are tracing the report and drafting the viva checks. Next, build and visually inspect the final report, then check private Overleaf access.
+- The original brief requires `Kalash_Bheda_Submission.pdf` from Overleaf. No public remote is configured. Public release and final submission remain with the owner under the standing instruction. The supplied sources establish the 30 November calendar date. The official submission invitation, channel and time remain absent.
+
 ## Pre–Stage 9 checks complete — 27 November 2026, 21:19 IST
 
 - The [completed checklist](docs/pre_stage9_checklist.md), [claim ledger](docs/claims.md), [source audit](docs/stage9_sources.md) and [report index](report/README.md) are saved in the live BRICD folder. The verified preview is [report/BRICD_Pre_Stage_9_Review.pdf](report/BRICD_Pre_Stage_9_Review.pdf), SHA-256 `3d51355f82b24f458d7cc0fd94e56a52c80f5094687522887c4b6320165aeb39`.

@@ -1,19 +1,28 @@
 # BRICD review report
 
-Open [BRICD_Pre_Stage_9_Review.pdf](BRICD_Pre_Stage_9_Review.pdf) for the checked local copy. [main.tex](main.tex) is its editable source, and the [figure index](figures/README.md) maps each embedded plot to the saved evidence. The earlier [Stage 8 review PDF](BRICD_Review_Through_Stage_8.pdf) is available in the live folder.
+Open [BRICD_Stage_9_Review.pdf](BRICD_Stage_9_Review.pdf) for the five-page local proof. [main.tex](main.tex) is its source. The [frozen evidence index](../docs/stage9_evidence.md) maps all four figures to their saved results. The [pre–Stage 9 review](BRICD_Pre_Stage_9_Review.pdf) and [Stage 8 review](BRICD_Review_Through_Stage_8.pdf) remain in the live folder.
 
 For a local preview with Tectonic 0.17.0 and Poppler 26.11.0, run from the repository root:
 
 ```powershell
-New-Item -ItemType Directory -Force report/.preview | Out-Null
+New-Item -ItemType Directory -Force report/.preview/stage9-final | Out-Null
 Push-Location report
 try {
-    tectonic --keep-logs --outdir .preview main.tex
-    pdfinfo .preview/main.pdf
-    pdftoppm -r 145 -png .preview/main.pdf .preview/pre-stage9
+    tectonic --keep-logs --outdir .preview/stage9-final main.tex
+    pdfinfo .preview/stage9-final/main.pdf
+    pdftoppm -r 145 -png .preview/stage9-final/main.pdf .preview/stage9-final/stage9
 } finally { Pop-Location }
 ```
 
-Tectonic needs its resource bundle on the initial build. For the checked 27 November local build, `--only-cached` used the existing resources. The compiler log had zero typesetting warnings. Poppler and a separate PDF check confirmed five A4 pages, four embedded figures on the same pages as their captions, and nine resolved citations. All five renders were inspected. The [layout audit](.preview/pre-stage9-layout-audit.txt), [page montage](.preview/pre-stage9-layout.png) and individual `pre-stage9-1.png` through `pre-stage9-5.png` remain under `.preview/`. The review PDF SHA-256 is `3d51355f82b24f458d7cc0fd94e56a52c80f5094687522887c4b6320165aeb39`.
+The checked 27 November local build also compiled directly from the extracted Overleaf ZIP using `--only-cached`. The TeX log had zero typesetting warnings. `pdfinfo`, a bundled Python/PDF audit and visual inspection verified the five A4 pages, four fully embedded figures and captions, the correct author name, and nine resolved citations. [Layout audit](.preview/stage9-final/layout-audit.txt) · [Page montage](.preview/stage9-final/layout.png)
 
-The original brief calls for an Overleaf build and the final filename `Kalash_Bheda_Submission.pdf`. The local preview supports the [pre–Stage 9 checkpoint](../docs/pre_stage9_checklist.md). The Stage 9.1 evidence freeze and Overleaf export remain pending.
+## Private Overleaf build
+
+The dashboard could not be reached from either browser connection on 27 November 2026. The checked proof was built locally from the ZIP. The Overleaf compile and export checks are pending.
+
+Import [BRICD_Overleaf_Source.zip](BRICD_Overleaf_Source.zip) using Overleaf's **New Project → Upload Project**. The ZIP contains `main.tex` at the root and four vector figure PDFs under `figures/`. Set `main.tex` as the main file and choose XeLaTeX to match the local proof's compiler family. Recompile and inspect the five pages. The original brief requires the exported filename `Kalash_Bheda_Submission.pdf`. [Import guide](https://www.overleaf.com/learn/latex/Kb/Uploading_a_project) · [Export guide](https://docs.overleaf.com/managing-projects-and-files/downloading-a-project)
+
+| Local artifact | SHA-256 |
+|---|---|
+| `BRICD_Stage_9_Review.pdf` | `3be0c385d29d6b19cac9871ffdc0d61cc433d291dc5619d1fe7425f42e01a600` |
+| `BRICD_Overleaf_Source.zip` | `a9f1d5628d2929efb78b0fd864c19eb2ce3ff1c6884521f8661011b4975c67de` |

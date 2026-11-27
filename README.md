@@ -4,12 +4,12 @@ This workspace contains a synthetic ear-contact model and independently checked 
 
 The [project handoff instructions](AGENTS.md) explain how to record and resume checkpoints in this folder.
 
-## Find the Stage 1–8 work
+## Find the report and supporting work
 
 | What | Where |
 |---|---|
-| Latest review report | [Five-page pre–Stage 9 PDF](report/BRICD_Pre_Stage_9_Review.pdf), [LaTeX source and build instructions](report/README.md), [figure index](report/figures/README.md) |
-| Updates and handoff | [Status and commands](STATUS.md), [claim ledger](docs/claims.md), [pre–Stage 9 checklist](docs/pre_stage9_checklist.md), [combined quality review](docs/stage9_quality_review.md) |
+| Latest review report | [Five-page Stage 9 PDF](report/BRICD_Stage_9_Review.pdf), [LaTeX source and build instructions](report/README.md), [figure index](report/figures/README.md) |
+| Updates and handoff | [Status and commands](STATUS.md), [claim ledger](docs/claims.md), [frozen evidence](docs/stage9_evidence.md), [release preparation](docs/stage9_release.md), [report audit and viva](docs/stage10_review.md) |
 | Methods and decisions | [Measurement model](docs/measurement.md), [Stage 4 decision](docs/stage4_decision.md), [Stage 5 drawbacks](docs/stage5.md), [Stage 6 tracking](docs/stage6.md), [Stage 7 cleanup](docs/stage7.md), [Stage 8 held-out replay](docs/stage8_replay.md) |
 | Generated outputs | [Result tables and verification records](results/), [figures and source tables](figures/README.md), [local synthesis log and RTL vectors](results/local/) |
 | Reproduction inputs | [Python](src/), [settings](configs/), [tests](tests/), [RTL and tool commands](rtl/README.md), [recorded EEG staging](docs/eesm19.md) |
@@ -68,3 +68,7 @@ python -m rtl.verify
 Stages 6 and 8.1 need the staged local EEG. Use the tracked selection freeze before evaluation. Stage 7 synthetic checks and Icarus RTL verification are independent of the recordings. Use `python -m src.verify_stage 6`, `7`, or `8` to rerun the corresponding saved tables in scratch. An optional local Vivado script reproduces the separately labeled Artix-7 synthesis example. [Tracking](docs/stage6.md) · [Cleanup and hum](docs/stage7.md) · [Frozen recorded replay](docs/stage8_replay.md) · [RTL](rtl/README.md)
 
 [The Stage 1 dataset record](docs/eesm19.md) explains how `python -m src.stage_eesm19` retrieves and checks the five native EEG windows. Raw EEG and original assignment materials remain local and are Git-ignored. [Report build instructions](report/README.md) and [the Stage 8 RTL record](rtl/README.md) document the tools used.
+
+## Reproduce the Stage 9 analysis
+
+Run `python -m src.stage9_calibration` and `python -m src.stage9_noise_sensitivity` against the saved Stage 4 inputs. Both support `--output-dir` for scratch regeneration. The [frozen evidence index](docs/stage9_evidence.md) maps the report figures and scenarios to their configuration, seeds and result rows. The [Stage 10 scratch reproduction log](docs/stage10_reproduction.md) records environment and checks.
