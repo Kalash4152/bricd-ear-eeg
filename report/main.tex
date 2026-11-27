@@ -1,25 +1,28 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=23mm]{geometry}
+\usepackage[margin=21mm]{geometry}
 \usepackage{amsmath}
 \usepackage{booktabs}
+\usepackage{graphicx}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.6em}
-\newcommand{\reviewnote}[1]{\par\smallskip{\small\textit{[#1]}}\par}
+\setlength{\parskip}{0.45em}
 \newcommand{\ueeg}{\ensuremath{\mu\mathrm{V}}}
 \newcommand{\kohm}{\ensuremath{\mathrm{k}\Omega}}
+\newcommand{\reportfigure}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=160mm]{figures/#1.pdf}\par
+  {\footnotesize #2\par}\end{minipage}\par\smallskip}
 
 \begin{document}
 
 \begin{center}
   {\LARGE\bfseries Tracking Ear Electrode Impedance with In-Phase and Quadrature Detection\par}
   \vspace{0.55em}
-  BRICD submission review draft \quad Kalash Bheda
+  Kalash Bheda
 \end{center}
 
 \section*{1. Signal model}
 
-A small sinusoidal current produces a probe voltage whose amplitude and phase encode the complex impedance of the current path. The measured voltage also contains EEG and interference. For a contact that changes slowly over one probe cycle, write
+The probe voltage encodes the complex path impedance. For a contact that changes slowly over one probe cycle, write
 \begin{align*}
   i_p(t) &= I_p\cos(2\pi f_0t),\\
   x(t) &= I_p\operatorname{Re}\!\left\{Z_{\mathrm{path}}(f_0,t)e^{j2\pi f_0t}\right\}
@@ -27,7 +30,7 @@ A small sinusoidal current produces a probe voltage whose amplitude and phase en
        &\phantom{={}}+v_{\mathrm{hum}}(t)+v_{\mathrm{offset}}(t)+v_{\mathrm{amp}}(t).
 \end{align*}
 
-\textbf{Circuit assumptions.} Use a series resistance $R_s$ and a parallel $R_p$--$C$ branch to represent the ear contact. The two-contact montage measures that contact in series with tissue and the return contact. The benchmark treats their combined contribution $Z_{\mathrm{return}}$ as known and resistive.
+\textbf{Circuit assumptions.} A series resistance $R_s$ and parallel $R_p$--$C$ branch represent the ear contact. The two-contact montage includes tissue and the return contact, modeled together as a known resistance $Z_{\rm return}$.
 \begin{align*}
   Z_{\mathrm{ear}}(f) &= R_s + \frac{R_p}{1+j2\pi fR_pC},\\
   Z_{\mathrm{path}}(f) &= Z_{\mathrm{ear}}(f)+Z_{\mathrm{return}}(f).
@@ -47,9 +50,13 @@ Sampling rate and averaging window & $500\,\mathrm{Hz}$ and $100$ samples \\
 \end{tabular}
 \end{center}
 
-Any unmodelled change in the return contributes the same complex error to the inferred ear contact. The simulation controls the return so that the effect of subtracting it can be checked directly.
+Any change in the return contributes the same complex error to the inferred ear contact. Kappel and Kidmose measured dry ear-canal group means of $1.2\,\mathrm{M}\Omega$ and $230\,\kohm$ at low and high frequencies, with SDs of $1.4\,\mathrm{M}\Omega$ and $220\,\kohm$~\cite{kappel}. The benchmark values are illustrative.
 
-\textbf{Recorded-data intake.} Both EESM19 scorers marked the selected 30 s windows as Wake~\cite{eesm19}. The frequency assessment used linearly detrended ELA samples from two development participants. Three other participants are held out. The acquisition used spatial average referencing. The source hardware filters are unspecified for these files.
+\textbf{Recorded-data intake.} Both EESM19 scorers marked the selected 30 s windows as Wake~\cite{eesm19}. The screen used linearly detrended, spatially average-referenced ELA samples from two development participants. Three others were held out. The native hardware filters are unspecified. High-frequency roll-off, if present, could favor higher probes in the ranking.
+
+\textbf{Nominal ranking.} The 75--95 Hz candidates form a plateau of 1.203--1.266\% predicted RMS. Pooled development data selected 90 Hz. The two participants favored different probes.
+
+\reportfigure{frequency_scan}{Figure 1. Development screen at nominal calibration. Page 5 includes cutoff uncertainty.}
 
 \newpage
 \section*{2. I/Q demodulation}
@@ -87,74 +94,93 @@ Path phase (${}^\circ$) & $-26.795775$ & $-26.795775$ & $-26.795775$ \\
 
 Table values are rounded. Across both paths and estimators, the maximum absolute errors were $1.11\times10^{-14}\%$ for magnitude and $5.78\times10^{-14}$ degrees for wrapped phase, at numerical precision. The phase check catches a reversed quadrature sign, which leaves magnitude unchanged. The full-precision result is in \texttt{results/clean\_25hz.csv}.
 
-\textbf{Front-end calibration.} At 25 Hz the modeled Butterworth gain is $0.9999924$ with phase $-37.7481^\circ$. It rotates the simulated path phase from $-26.7958^\circ$ to $-64.5439^\circ$. Dividing by the complex gain before removing the return recovers the modeled path. Both estimators passed 84 bypass, raw and calibrated magnitude and phase comparisons across 10 and 25 Hz, including phases near $\pm180^\circ$.
+\textbf{Front-end calibration.} At 25 Hz the modeled Butterworth gain is $0.9999924$ and its phase is $-37.7481^\circ$. The simulated path phase rotates to $-64.5439^\circ$. Divide by the complex gain before removing the return. All 84 I/Q and sine-fit magnitude and phase checks passed at 10 and 25 Hz, including cases near $\pm180^\circ$.
+
+\textbf{A 1 kHz precedent.} BRICD's BioCAS work used a 1 kHz driven-right-leg probe to keep the carrier away from its 0.5--40 Hz EEG band. A 900--1200 Hz bandpass preceded analog I/Q. The in-phase output tracked relative electrode impedance mismatch~\cite{biocas}. BRICD also lists a related I/Q ASIC as accepted for ICM~\cite{icm}. This report's circuit predicts an ear magnitude of $53.07\,\kohm$ at 1 kHz versus $381.96\,\kohm$ at 25 Hz. A 1 kHz implementation requires a separate carrier path or a higher sample rate than this benchmark.
 
 \newpage
 \section*{3. Suitability and estimation error}
 
-The lock-in translates activity near the known probe frequency to baseband. Low-pass averaging retains the coherent probe response and attenuates components separated from the probe by more than the filter bandwidth. Residual EEG within the translated passband contributes to the recovered phasor.
+The lock-in translates the coherent probe and nearby EEG to baseband. Low-pass averaging retains the probe and attenuates components farther from it. EEG inside the translated passband still contributes to the recovered phasor.
 
-\textbf{White-noise prediction.} For independent zero-mean voltage noise with sample variance $\sigma^2$, the cosine and sine columns are orthogonal and each has squared norm $N/2$ over a coherent window. The two recovered voltage coordinates each have variance $2\sigma^2/N$ and zero covariance. With Gaussian noise at high signal-to-noise ratio, linearizing the polar conversion gives
+\textbf{White-noise prediction.} The coherent cosine and sine columns are orthogonal with squared norm $N/2$. Independent sample noise with variance $\sigma^2$ gives each recovered coordinate variance $2\sigma^2/N$ and zero covariance. At high signal-to-noise ratio the polar variances are
 \[
   \operatorname{var}(\widehat A)\simeq\frac{2\sigma^2}{N},\qquad
   \operatorname{var}(\widehat\phi)\simeq\frac{2\sigma^2}{NA^2}.
 \]
-At smaller $A$, the magnitude estimate becomes positively biased. Averaging the squared magnitude gives $\operatorname{E}|\widehat V|^2=A^2+4\sigma^2/N$ under the same noise model. Phase has no defined ground truth when $A=0$.
+At small $A$ the magnitude is positively biased, with $\operatorname{E}|\widehat V|^2=A^2+4\sigma^2/N$. At $A/s=2,3,5$ for coordinate SD $s$, Gaussian predictions gave magnitude biases of 13.62\%, 5.75\% and 2.02\%. Simulation gave 13.52\%, 5.76\% and 2.02\%.
 
-\textbf{Bandwidth and delay.} A causal $N$-sample boxcar has one-sided equivalent noise bandwidth $f_s/(2N)$ and group delay $(N-1)/(2f_s)$ in its passband. At $N=100$ and $f_s=500\,\mathrm{Hz}$ these are $2.5\,\mathrm{Hz}$ and $99\,\mathrm{ms}$. Doubling the window halves white-noise variance and improves power SNR by $3.01\,\mathrm{dB}$. The idealized case of independent $20\,\ueeg$ RMS ADC samples gives $2\sigma/\sqrt N=4.00\,\ueeg$ of complex RMS error.
-
-\textbf{Low-SNR simulation.} A Monte Carlo experiment with 200,000 phasors per amplitude used Gaussian coordinate noise with standard deviation $s=\sqrt{2\sigma^2/N}$. For $A/s=2,3,5$, the predicted mean magnitude biases were 13.62\%, 5.75\% and 2.02\%. Simulated biases were 13.52\%, 5.76\% and 2.02\%, respectively. At zero amplitude the predicted Rayleigh mean was $3.545\,\ueeg$ and the simulated mean was $3.550\,\ueeg$.\par
+\textbf{Bandwidth and delay.} A causal boxcar has one-sided equivalent noise bandwidth $B_{\rm e}=f_s/(2N)$ and delay $(N-1)/(2f_s)$: 2.5 Hz and 99 ms here. Relative to raw sine power over white noise across 250 Hz, the phasor-power SNR gain is $250/(2B_{\rm e})=50$ (17.0 dB). Doubling $N$ adds 3.01 dB. Independent $20\,\ueeg$ RMS samples give the ideal $4.00\,\ueeg$ complex RMS error.
 
 \textbf{Colored noise prediction.} For a stationary background with two-sided ADC power spectral density $S_x(f)$, the corresponding complex noise power is
 \[
   \operatorname{E}|\delta\widehat V|^2 = 4\int_{-f_s/2}^{f_s/2}S_x(f)
     \left|H(f-f_0)\right|^2\,\mathrm{d}f,
 \]
-where $H$ is the discrete smoothing response. An assumed input amplifier density of $1975\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ through the 100 Hz front end predicts $6.23\,\ueeg$ RMS (1.559\% of the calibrated probe). Independent covariance agrees. The saved simulation gave $6.62\,\ueeg$ in 144 disjoint windows. Recorded EEG estimates use the PSD of detrended native samples.
+where $H$ is the smoothing response. The $1975\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ \textbf{amplifier stress} gives $6.23\,\ueeg$ RMS at 25 Hz after the modeled front end. The saved simulation gave $6.62\,\ueeg$ over 144 disjoint windows. The recorded-background prediction uses the PSD of detrended native samples.
 
-\textbf{Error attribution.} At 25 Hz, isolated pre-ADC RMS errors were $6.19\,\ueeg$ amplifier, $4.49\,\ueeg$ illustrative EEG and $0.85\,\ueeg$ hum. The combined simulation yielded $7.62\,\ueeg$ RMS after 19-bit conversion. Detrended development replay gave $2.399\%$ RMS error at 25 Hz and $1.096\%$ at 90 Hz.
+\textbf{Error attribution.} At 25 Hz, the stress simulation gave $6.19\,\ueeg$ amplifier, $4.49\,\ueeg$ synthetic EEG and $0.85\,\ueeg$ hum in isolation. Combined error after conversion was $7.62\,\ueeg$. White-equivalent electronics benchmarks of 17 and $80\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ put synthetic EEG first at 25 and 90 Hz~\cite{ti,xu2011}. Adding either benchmark to the recorded background keeps 90 Hz first under nominal calibration. Adding the stress moves that minimum to 40 Hz.
 
-\textbf{Noise scaling.} In 2,500 independent white-noise windows per size, doubling $N$ gave $2.94$--$2.99$ dB improvement. In 100 independent colored EEG simulations, predicted and observed powers differed by at most $1.58$ standard errors. Matching the fixed trackers at one-sided bandwidth $2.5$ Hz still leaves different delay and unwanted image response.
+\reportfigure{noise_window}{Figure 2. Theory and simulation versus coherent window length.}
+
+\reportfigure{tracking_tradeoff}{Figure 3. Simulated tracking trade-off at 90 Hz. No alternative met the joint accuracy and latency criterion. The Kalman bandwidth is narrower.}
 
 \newpage
 \section*{4. Practical drawbacks}
 
-\textbf{Clock mismatch.} A $+0.1$ Hz probe offset advances phase by $7.2^{\circ}$ across 0.2 s and produced $24.27\,\ueeg$ of complex error in simulation. A $+0.1$ Hz ADC-rate error moves a physically exact 50 Hz line to 49.990 Hz in nominal timestamps. At $100\,\ueeg$ line peak this leaks $0.0424\,\ueeg$ RMS into the 25 Hz estimate. Probe-only drift leaves that hum at the coherent null.
+\textbf{Clock mismatch.} A 50 ppm relative clock error gives a 1.25 mHz probe offset at 25 Hz and $0.09^\circ$ phase drift in 0.2 s. This scale is comparable to one crystal oscillator's tolerance~\cite{epson}. Two independent tolerances can add. An illustrative $+0.1$ Hz mismatch advances phase by $7.2^\circ$ and gives $24.27\,\ueeg$ of complex phasor error in simulation. ADC-rate drift moves fixed analog hum away from a coherent null. A shared probe, reference and ADC clock removes their differential drift.
 
 \textbf{Harmonics and hum.} A 1\% current harmonic puts $2.977\,\ueeg$ peak at 50 Hz across the path. The coherent 25 Hz window rejects this line despite its presence in the raw EEG. With $\pm0.2$ Hz mains drift and simulated harmonics, calibrated 25 Hz leakage reached $0.858\,\ueeg$ RMS for the 50 Hz family and $0.620\,\ueeg$ RMS for the 60 Hz family. The front end reduced the forced 475 and 525 Hz aliases by 54.52 and 58.09 dB.
 
 \textbf{Component tolerance.} With nominal 100 Hz calibration, a $\pm5\%$ cutoff error leaves 25 Hz path-phase errors of $-2.029^\circ$ and $+1.830^\circ$ for actual cutoffs of 95 and 105 Hz. Both exceed the $0.1^\circ$ calibration threshold.
 
-\textbf{Amplifier flicker.} An assumed 25 Hz corner doubles the input PSD at the 25 Hz probe. Integrating across the finite window predicts $8.95\,\ueeg$ complex RMS, compared with $8.83\,\ueeg$ in simulation and a $6.23\,\ueeg$ white-only prediction.
+\textbf{Amplifier flicker.} Under the noise stress, a 25 Hz assumed corner gives $8.95\,\ueeg$ predicted complex RMS at 25 Hz versus $8.83\,\ueeg$ simulated and $6.23\,\ueeg$ for the white-density case.
 
-\textbf{Current limits.} IEC Table 3 lists BF normal and single-fault AC patient auxiliary limits of 100 and 500 $\mu$A RMS, respectively, and CF limits of 10 and 50 $\mu$A RMS~\cite{iec60601}. Even 100 $\mu$A RMS at $400\,\kohm$ requires 40 V RMS. With the assumed raw probe cap of $500\,\ueeg$ peak, the example's tighter limit is 1.25 nA peak. Doubling from 1 nA improves relative error while exceeding that cap.
+\textbf{Current limits.} IEC Table 3 lists BF normal and single-fault AC patient auxiliary limits of 100 and 500 $\mu$A RMS, and CF limits of 10 and 50 $\mu$A RMS~\cite{iec60601}. The source also needs voltage compliance: 100 $\mu$A RMS across $400\,\kohm$ would need 40 V RMS. For an illustrative EEG budget of 10\% of a $50\,\ueeg$ RMS signal, the allowed residual probe is $5\,\ueeg$ RMS. Causal subtraction of a synthetic motion step leaves 15.48 and $2.56\,\ueeg$ RMS at 25 and 90 Hz with 1 nA peak. Linear scaling gives case-specific ceilings of 0.32 and 1.95 nA.
 
-\textbf{Converter.} The two EESM19 windows had means of 40.35 and 106.15 mV. Their sample extrema plus the nominal probe leave 159.04 and 93.14 mV in the modeled $\pm 0.20$ V ADC. The ideal sine SQNR is 62.17 dB at 19 bits. At the +199.9 mV stress point, 40\% of samples clip and AC EEG reconstruction error reaches $59.24\,\ueeg$ RMS.
+\textbf{Converter.} The two EESM19 windows had means of 40.35 and 106.15 mV. Using the worst recorded extremum and a 5 mV reserve, the modeled $\pm0.20$ V ADC gives a 25 Hz headroom ceiling of 222 nA peak. The illustrative EEG residual binds much earlier. Ideal 19-bit sine SQNR is 62.17 dB. In the +199.9 mV stress simulation, 40\% of samples clip and EEG AC error reaches $59.24\,\ueeg$ RMS.
 
 \textbf{Coincident EEG loss.} Xu et al. demonstrated a 40 Hz response alongside 10 Hz impedance measurement~\cite{xu2023}. In our synthetic case subtraction preserved a separate 40 Hz rhythm and destroyed genuine 10 Hz EEG at all tested phases. The coincident $20\,\ueeg$ peak component added $20\,\kohm$ of complex path error ($4.385\%$).
+
+\reportfigure{eeg_loss}{Figure 4. Probe subtraction suppresses genuine EEG close to the probe.}
 
 \newpage
 \section*{5. Going Beyond}
 
-\textbf{Development choice.} At nominal calibration, 90 Hz minimized PSD-predicted relative RMS error among coherent non-mains candidates that kept both protected EEG bands within 0.5 dB on both development recordings. It gave $1.203\%$ predicted RMS and a worst band change of 0.092 dB. Keep 25 Hz as a benchmark. A $\pm5\%$ cutoff shift can leave about $10^\circ$ of path phase error at 90 Hz, so this choice assumes calibration.
+\textbf{Principle.} Switch one front end between the electrode-path voltage and the voltage across a calibrated $200\,\kohm$ series current shunt. With a common excitation phasor $i_p$ and transfer $G$ in both slots,
+\[
+  V_x=G i_p Z_{\rm path},\qquad V_r=G i_p R_r,\qquad
+  \widehat Z_{\rm path}=R_r\,V_x/V_r .
+\]
+A complex response common to both slots cancels. Differential responses or excitation changes multiply the estimate by their between-slot ratio. The ear inference still depends on the return.
 
-\textbf{Tracking.} The 100 paired 90 Hz motion simulations retained the boxcar under the joint latency and accuracy criterion. One-pole smoothing cut time to half response from 105.42 to 76.00 ms while raising stationary RMS by 28.36\%. The tuned Kalman state model reduced that RMS by 34.68\% and took 202.84 ms to reach half response. Its white bandwidth was 0.884 Hz versus 2.5 Hz for the fixed filters.
+\textbf{Target and gain.} At 90 Hz, cutoff bias was 18--19\% and predicted random RMS was 1.20\% at nominal cutoff. Across cutoff settings of 95, 100 and 105 Hz, the switched 75 Hz simulation reduced worst complex error from 14.70\% to 0.18\% after ideal 19-bit conversion. Its worst phase error was $0.0714^\circ$. An independent sine fit agreed with I/Q.
 
-\textbf{Held-out EEG replay.} For three separate Wake participants, stationary boxcar impedance RMS was 2.569\% at 25 Hz and 1.802\% at 90 Hz. EEG waveform RMS was $5.673$ and $1.962\,\ueeg$, respectively. With motion at 90 Hz, one-pole reached half response in 58 ms versus 104 ms for boxcar. Event RMSE rose from 5.58 to $9.15\,\kohm$.
+\textbf{Frequency choice.} With cutoff bias included, nominal correction selects 15 Hz (worst tested RMS 3.76\%). The switched model selects \textbf{75 Hz}, at 1.35\% versus 1.42\% at 90 Hz and 2.45\% at 25 Hz. The screen uses two Wake development records, a 0.5 dB protected-band limit and bounded slot mismatch. Paired noise simulations agreed with predictions at 25, 75 and 90 Hz. The 75 Hz ranking has development evidence only.
 
-\textbf{Cleanup and hum.} Causal I/Q subtraction retained 59.38\% at 26 Hz for a 25 Hz probe and removed coincident EEG. Centering lowers motion residue with 100 ms lookahead. Cycle-template and notch comparisons follow the problem studied by Kohli and Casson~\cite{kohli2017}. Prior-window hum fitting lowered path RMSE in the high-hum stress. Exactly coincident probe and harmonic columns lost two ranks.
+\textbf{Trade-offs.} The shunt consumes 0.20 mV peak of source compliance at 1 nA and adds thermal noise. The switch, drivers and shunt-sense circuit add hardware and power. An 80 ms guard on either side of a 200 ms reference slot every 2 s masks 18\% of EEG. A fresh trailing estimate is unavailable for 27.9\% of the cycle. Hardware tests must establish charge injection, input loading and power. A separate parallel channel could avoid the gaps with a calibrated channel ratio.
 
-\textbf{RTL.} The coherent raw buffer uses $(x[n]-x[n-N])$ times each reference. At $N=100$, history falls from 7,200 to 2,000 bits. The 25 and 90 Hz references repeat every 20 and 50 samples. An incoherent window uses product history. Icarus matched 46,676 valid Python pairs. The pipeline adds one clock after capture. Illustrative Artix-7 synthesis mapped raw and product variants to two and six DSP48E1 cells. Power and timing remain uncharacterized.
+\textbf{Tracker context.} In three held-out replays with nominal calibration, Butterworth lowered steady path RMS from 2.57 to 1.97\% at 25 Hz and from 1.80 to 1.44\% at 90 Hz. At 90 Hz it lowered trace-wide motion RMS from 1.88 to 1.56\% and steady EEG error from 1.96 to $1.71\,\ueeg$. Half-response rose from 104 to 108 ms and step-local RMSE rose from 5.58 to $5.61\,\kohm$. At 25 Hz it failed the protected-band check. The frozen rule required a faster step, lower event error and stationary RMSE within 110\% of boxcar under a white bandwidth cap. In the coherent model the boxcar nulls the image and distinct nominal 50/60 Hz lines. Its smoother uses a running sum.
 
+\textbf{RTL.} At 25 and 90 Hz with $N=100$, the coherent buffer used 2,000 versus 7,200 history bits. Icarus matched 46,676 valid I/Q pairs across ten configurations. Artix-7 mapping used two versus six DSP48E1 cells.
+
+\begingroup\footnotesize
+\setlength{\parskip}{0pt}
 \begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
 \bibitem{xu2023}
 Y.~Xu et al., ``In-ear integrated sensor array for the continuous monitoring of brain activity and of lactate in sweat,'' \emph{Nature Biomedical Engineering}, vol.~7, pp.~1307--1320, 2023. doi: 10.1038/s41551-023-01095-1. Extended Data Fig.~6.
 \bibitem{eesm19}
 K.~B.~Mikkelsen et al., ``Ear-EEG sleep monitoring data sets,'' \emph{Scientific Data}, vol.~12, art.~301, 2025. doi: 10.1038/s41597-025-04579-8. OpenNeuro release ds005185 v1.0.2.
 \bibitem{iec60601}
 IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, ed.~3.2, Table~3, clause~8.7.4.8 and Figure~19. See also IEC 80601-2-26:2019+AMD1:2024 for electroencephalographs.
-\bibitem{kohli2017}
-S.~Kohli and A.~J. Casson, ``Towards signal processing assisted hardware for continuous in-band electrode impedance monitoring,'' ISCAS, 2017. doi: 10.1109/ISCAS.2017.8050348.
+\bibitem{kappel} S.~L. Kappel and P.~Kidmose, Study of impedance spectra for dry and wet EarEEG electrodes, EMBC, 2015. doi: 10.1109/EMBC.2015.7319063.
+\bibitem{biocas} L.~Atapattu et al., A dry-contact ear-EEG system with continuous electrode-skin impedance mismatch monitoring for motion artifact cancellation using DRL stimulus, BioCAS, 2026. arXiv:2609.02777v1.
+\bibitem{icm} I.~Nethmal et al., An open-source CMOS ASIC for I/Q based electrode-skin impedance mismatch extraction, ICM 2026, accepted (BRICD publications listing).
+\bibitem{ti} Texas Instruments, \emph{ADS1299-x Low-Noise, 4-, 6-, 8-Channel, 24-Bit ADC}, SBAS499C, Table~4 and Eq.~7.
+\bibitem{xu2011} J.~Xu et al., A 160 $\mu$W 8-channel active electrode system for EEG monitoring, IEEE TBioCAS. doi: 10.1109/TBCAS.2011.2170985.
+\bibitem{epson} Seiko Epson, \emph{SG-210STF 48.000000 MHz Y crystal oscillator}, X1G0041710369.
 \end{thebibliography}
+\endgroup
 
 \end{document}

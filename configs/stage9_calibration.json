@@ -1,0 +1,19 @@
+{
+  "reference_ohm": 200000,
+  "reference_electronics_noise_nv_sqrt_hz": 50,
+  "reference_temperature_k": 300,
+  "common_cutoff_hz": [95, 100, 105],
+  "maximum_between_slot_cutoff_fraction": 0.001,
+  "maximum_between_slot_gain_fraction": 0.001,
+  "maximum_between_slot_phase_deg": 0.05,
+  "reference_tolerance_fraction": 0.001,
+  "cycle_seconds": 2,
+  "reference_switch_at_seconds": 0.8,
+  "guard_seconds_each_switch": 0.08,
+  "reference_windows": 1,
+  "path_offset_v": 0.106154289943565,
+  "reference_offset_v": 0,
+  "monte_carlo_trials": 20000,
+  "monte_carlo_seed_offset": 9000,
+  "minimum_reference_snr_rms": 10
+}

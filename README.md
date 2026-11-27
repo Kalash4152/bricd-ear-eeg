@@ -8,8 +8,8 @@ The [project handoff instructions](AGENTS.md) explain how to record and resume c
 
 | What | Where |
 |---|---|
-| Latest review report | [Five-page PDF](report/BRICD_Review_Through_Stage_8.pdf), [LaTeX source](report/main.tex), [page renders and build previews](report/.preview/) |
-| Updates and handoff | [Status and commands](STATUS.md), [claim ledger](docs/claims.md), [review corrections](docs/review_lessons.md) |
+| Latest review report | [Five-page pre–Stage 9 PDF](report/BRICD_Pre_Stage_9_Review.pdf), [LaTeX source and build instructions](report/README.md), [figure index](report/figures/README.md) |
+| Updates and handoff | [Status and commands](STATUS.md), [claim ledger](docs/claims.md), [pre–Stage 9 checklist](docs/pre_stage9_checklist.md), [combined quality review](docs/stage9_quality_review.md) |
 | Methods and decisions | [Measurement model](docs/measurement.md), [Stage 4 decision](docs/stage4_decision.md), [Stage 5 drawbacks](docs/stage5.md), [Stage 6 tracking](docs/stage6.md), [Stage 7 cleanup](docs/stage7.md), [Stage 8 held-out replay](docs/stage8_replay.md) |
 | Generated outputs | [Result tables and verification records](results/), [figures and source tables](figures/README.md), [local synthesis log and RTL vectors](results/local/) |
 | Reproduction inputs | [Python](src/), [settings](configs/), [tests](tests/), [RTL and tool commands](rtl/README.md), [recorded EEG staging](docs/eesm19.md) |

@@ -46,6 +46,7 @@ RUNS = {
 EXACT_STAGE_COLUMNS = EXACT_COLUMNS | {"offset_scenario", "dc_offset_v", "current_factor", "source", "condition", "duration_seconds"}
 ABS_TOL = {**ABSOLUTE_TOLERANCES, "_uv2_per_hz": 1e-9, "_uv2": 1e-8, "_mv": 1e-8, "_na": 1e-7}
 INTEGER = re.compile(r"[+-]?\d+")
+REPORT_ONLY_COLUMNS = {"stage8_rtl_verification.csv": ("simulator",)}
 
 
 def matches(column, saved, fresh):
@@ -64,6 +65,7 @@ def matches(column, saved, fresh):
 
 
 def compare(saved, fresh):
+    provenance = {column: (set(), set()) for column in REPORT_ONLY_COLUMNS.get(saved.name, ())}
     with saved.open(encoding="utf-8", newline="") as a, fresh.open(encoding="utf-8", newline="") as b:
         old, new = csv.reader(a), csv.reader(b)
         names = next(old)
@@ -74,10 +76,17 @@ def compare(saved, fresh):
             if expected is None or actual is None or len(expected) != len(names) or len(actual) != len(names):
                 raise ValueError(f"Row count or width changed in {saved.name}, data row {count}")
             for column, value, observed in zip(names, expected, actual):
-                if not matches(column, value, observed):
+                if column in provenance:
+                    archived, regenerated = provenance[column]
+                    archived.add(value)
+                    regenerated.add(observed)
+                elif not matches(column, value, observed):
                     raise ValueError(f"{saved.name}, row {count} {column}: {value!r} versus {observed!r}")
         if not count:
             raise ValueError(f"No data in {saved.name}")
+    for column, (archived, regenerated) in provenance.items():
+        print(f"{saved.name} {column} provenance (report only): "
+              f"archived {', '.join(sorted(archived))}; regenerated {', '.join(sorted(regenerated))}", flush=True)
     return count
 
 
