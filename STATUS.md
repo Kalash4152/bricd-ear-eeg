@@ -1,6 +1,13 @@
 # BRICD ear-EEG status
 
-## Current checkpoint — 27 November 2026, 20:25 IST
+## Current checkpoint — 27 November 2026, 20:45 IST
+
+- Consolidated the Stage 1–8 handoff in the live BRICD folder. [README.md](README.md) indexes the updates, editable report and review PDF, source, results, figures, original inputs and reproducibility commands. The underlying Stage 1–8 evidence remains at `1032f5e`.
+- Copied the inspected build to [report/BRICD_Review_Through_Stage_8.pdf](report/BRICD_Review_Through_Stage_8.pdf). `pdfinfo` confirmed five A4 pages. The copy and `report/.preview/main.pdf` share SHA-256 `411532bba61cd8f404309b03418aecb055d69bc6ffcca6034deae05fe9670d1f`. Earlier page renders are still in `report/.preview/`.
+- Saved the successful Vivado synthesis log to `results/local/vivado-stage8.log`. Ran `python -m rtl.verify --output-dir <scratch> --vectors-dir results/local/rtl_vectors` to save ten stimulus and ten expected-output files. All three regenerated RTL summary tables matched the saved tables byte for byte. The local PDF, logs, vectors and recorded EEG are Git-ignored.
+- Next task remains Stage 9.1, freezing the evidence for the final review report and mapping each plotted result to its artifact.
+
+## Stages 6–8 checkpoint — 27 November 2026, 20:25 IST
 
 - Stages 6–8 are complete for the software and RTL study. The Stages 4–5 review gate passed first, with corrected scan validation and documented frequency sensitivity. The next task is Stage 9.1, freezing the evidence for the final review report and mapping each plotted result to the submitted artifact. The submission route, cutoff time and time zone still depend on the official invitation.
 - Retain the 100-sample boxcar and the calibrated 90 Hz comparison frequency, with 25 Hz as the common benchmark. No faster tracker met the prespecified noise and event-RMSE screen. The 90 Hz choice depends on nominal front-end gain and phase and the sampled recordings. Preserve the raw EEG alongside corrected output for review of coincident-frequency loss.

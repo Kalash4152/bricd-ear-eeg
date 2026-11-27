@@ -2,6 +2,8 @@
 
 Run `python -m rtl.verify` from the repository root with Icarus Verilog and `vvp` on `PATH`. The pinned simulator is Icarus Verilog 12.0 (devel), `s20150603-1539-g2693dd32b`. Use `--iverilog` and `--vvp` with explicit executable paths when needed. `--output-dir` writes `stage8_rtl_verification.csv`, `stage8_rtl_resources.csv` and `stage8_rtl_reference_checks.csv` to a scratch location. `--vectors-dir` preserves each deterministic stimulus and its expected cycle outputs. Without this option the generated vectors and compiled simulators live in a temporary directory. No recorded samples enter these checks.
 
+The project folder includes the ten stimulus and expected-output pairs in [results/local/rtl_vectors](../results/local/rtl_vectors/) and the [completed Vivado run log](../results/local/vivado-stage8.log). The CSV summaries remain in `results/`.
+
 ## Input and output contract
 
 The input is a signed 20-bit sample. `sample_valid` accepts one sample at a rising clock edge, with no output backpressure. The reference phase and circular address advance only on an accepted sample. At the next rising edge, the saved products update the sums. `valid_out` asserts on that edge when a complete window exists. The first output is one clock after capturing the $N$th accepted sample. With no gaps, output throughput is one complete pair per clock. A stall can coincide with the delivery of the preceding sample's pending output.
