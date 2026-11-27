@@ -1,5 +1,11 @@
 # BRICD ear-EEG status
 
+## Overleaf review draft prepared — 28 November 2026, 02:01 IST
+
+- Saved the separate [review draft PDF](report/BRICD_Overleaf_Draft.pdf), [Overleaf import ZIP](report/BRICD_Overleaf_Draft.zip), and editable `report/BRICD_Overleaf_Draft.tex`. The draft uses the frozen `bricd-stage9-review` evidence. It distinguishes nominal 90 Hz (1.203%), cutoff-aware nominal correction at 15 Hz (3.760%), and the switched-reference development result at 75 Hz (1.353%). The separate 75 Hz ideal-ADC waveform result reduces worst complex error from 14.696% to 0.180%. The draft retains the comparison against the held-out Butterworth results.
+- Verified the printed values against `results/clean_25hz.csv`, `results/eesm19_frequency_scan.csv`, `results/stage4_decision.csv`, `results/stage9_calibration_rank.csv`, `results/stage9_calibration_switch.csv` and `results/stage8_replay_summary.csv`. The ZIP contains six checked inputs. In `report/.preview/overleaf-draft/unpacked`, `tectonic --only-cached --keep-logs --outdir .. main.tex`, `pdfinfo ../main.pdf` and `pdftoppm -r 135 -png ../main.pdf ../draft` produced the checked local proof. Five A4 pages, four figures, and all nine citations passed the layout audit. The exact artifact hashes and build notes are in [report/README.md](report/README.md).
+- The in-app browser was unavailable. The desktop browser stopped because it could not verify the browser URL. The next runnable step is private import of `report/BRICD_Overleaf_Draft.zip` into Overleaf and compile with XeLaTeX. The independent red-team findings and final submission remain pending.
+
 ## Independent red-team handoff prepared — 28 November 2026, 00:30 IST
 
 - The review target is local tag `bricd-stage9-review` at `e7117aa15cf1ea84adb674b05f2514f4d48c5251`. The reusable [red-team prompt](docs/red_team_prompt.md) is saved in the live folder. The next step is an independent audit in a scratch copy, preserving the staged release evidence.

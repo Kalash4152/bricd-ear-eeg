@@ -19,6 +19,7 @@ __pycache__/
 /report/*.log
 /report/*.out
 /report/BRICD_Overleaf_Source.zip
+/report/BRICD_Overleaf_Draft.zip
 /report/.preview/
 /results/local/
 /rtl/*.vvp

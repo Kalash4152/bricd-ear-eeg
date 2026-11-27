@@ -1,5 +1,18 @@
 # BRICD review report
 
+## Overleaf review draft, 28 November 2026
+
+The separate [review draft PDF](BRICD_Overleaf_Draft.pdf) brings the three frequency selection criteria into one table and reports the held-out tracker results at the precision of the checked summary. The source is [BRICD_Overleaf_Draft.tex](BRICD_Overleaf_Draft.tex). [BRICD_Overleaf_Draft.zip](BRICD_Overleaf_Draft.zip) packages that source as `main.tex` with four vector figures and the embedded-font notice. Import the ZIP as a private project and select XeLaTeX. [Overleaf import guide](https://www.overleaf.com/learn/latex/Kb/Uploading_a_project)
+
+The draft ZIP was extracted and compiled locally with `tectonic --only-cached --keep-logs --outdir .. main.tex`. The five A4 pages contain four figures and nine resolved citations. The exact values, layout checks and page renders are saved under [.preview/overleaf-draft](.preview/overleaf-draft/). Browser access stopped before a private Overleaf project could be opened. The frozen release candidate below provides the engineering evidence for the draft.
+
+| Draft artifact | SHA-256 |
+|---|---|
+| `BRICD_Overleaf_Draft.pdf` | `dfbf6efb56fc776a4ca0bbf8279abb66c52c5f38e2e6714d95e463bf720daa51` |
+| `BRICD_Overleaf_Draft.zip` | `3d7244199d4ce181286997b36f18a006ae5bbbc5d44d1e7bb7c68038739243b6` |
+
+## Frozen Stage 9 review
+
 Open [BRICD_Stage_9_Review.pdf](BRICD_Stage_9_Review.pdf) for the five-page local proof. [main.tex](main.tex) is its source. The [frozen evidence index](../docs/stage9_evidence.md) maps all four figures to their saved results. The [pre–Stage 9 review](BRICD_Pre_Stage_9_Review.pdf) and [Stage 8 review](BRICD_Review_Through_Stage_8.pdf) remain in the live folder.
 
 For a local preview with Tectonic 0.17.0 and Poppler 26.11.0, run from the repository root:
