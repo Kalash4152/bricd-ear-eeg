@@ -38,4 +38,8 @@ Verify the saved runs with `python -m src.verify_results`. It compares regenerat
 
 Run `python -m src.error_budget` for the seeded synthetic attribution. With the local EESM19 slices and scorer metadata staged, run `python -m src.eesm19_frequency`, then `python -m src.stage4_decision`. Run `python -m src.verify_stage 4` for numerical regeneration in scratch. The [frequency and improvement decision](docs/stage4_decision.md) links the input evidence, limits, and retained 25 Hz baseline. The [review lessons](docs/review_lessons.md) record the corrections carried forward from Stages 1–3.
 
+## Reproduce Stage 5
+
+Run `python -m src.stage5_interference` for the clock, hum/harmonic, and amplifier flicker checks. Run `python -m src.stage5_converter` for the current sensitivity and converter tests, or add `--skip-recorded` for the synthetic subset. Run `python -m src.verify_stage 5` for the scratch reproduction of the full stage. [Stage 5 methods and results](docs/stage5.md) link the standards, simulations and recorded-background checks.
+
 [The Stage 1 dataset record](docs/eesm19.md) explains how `python -m src.stage_eesm19` retrieves and checks the five native EEG windows. Raw EEG and original assignment materials remain local and are Git-ignored. [The LaTeX report scaffold](report/README.md) is for review. [The pinned Icarus version](rtl/README.md) will be used at Stage 8.

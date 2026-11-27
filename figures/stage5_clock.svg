@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" viewBox="0 0 900 570" role="img"><title>Lock-in error from separate probe and ADC clock offsets</title><rect width="100%" height="100%" fill="white"/><g fill="#18252c" font-family="Arial, sans-serif">
+<text x="34" y="31" font-size="20" text-anchor="start">Lock-in error from separate probe and ADC clock offsets</text>
+<text x="34" y="53" font-size="13" text-anchor="start">25 Hz reference, nominal calibration and a 0.2 s window.</text>
+<line x1="61.00" y1="240.00" x2="426.00" y2="240.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="244.0" font-size="13" text-anchor="end">0</text>
+<line x1="61.00" y1="204.00" x2="426.00" y2="204.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="208.0" font-size="13" text-anchor="end">50</text>
+<line x1="61.00" y1="168.00" x2="426.00" y2="168.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="172.0" font-size="13" text-anchor="end">100</text>
+<line x1="61.00" y1="132.00" x2="426.00" y2="132.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="136.0" font-size="13" text-anchor="end">150</text>
+<line x1="61.00" y1="96.00" x2="426.00" y2="96.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="100.0" font-size="13" text-anchor="end">200</text>
+<line x1="61.00" y1="96.00" x2="61.00" y2="240.00" stroke="#60717a" stroke-width="1"/>
+<line x1="61.00" y1="240.00" x2="426.00" y2="240.00" stroke="#60717a" stroke-width="1"/>
+<line x1="61.00" y1="240.00" x2="61.00" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="61.0" y="261" font-size="13" text-anchor="middle">-0.5</text>
+<line x1="152.25" y1="240.00" x2="152.25" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="152.25" y="261" font-size="13" text-anchor="middle">-0.25</text>
+<line x1="243.50" y1="240.00" x2="243.50" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="243.5" y="261" font-size="13" text-anchor="middle">0</text>
+<line x1="334.75" y1="240.00" x2="334.75" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="334.75" y="261" font-size="13" text-anchor="middle">0.25</text>
+<line x1="426.00" y1="240.00" x2="426.00" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="426.0" y="261" font-size="13" text-anchor="middle">0.5</text>
+<text x="61" y="84" font-size="13" text-anchor="start">Probe drift: complex probe error (µV)</text>
+<text x="243.5" y="280" font-size="12" text-anchor="middle">Probe frequency error (Hz)</text>
+<polyline points="61.00,154.47 207.00,222.58 234.38,235.64 242.59,239.56 243.41,239.96 243.50,240.00 243.59,239.96 244.41,239.56 252.62,235.64 280.00,222.53 426.00,153.22" fill="none" stroke="#16709c" stroke-width="2"/>
+<circle cx="61.00" cy="154.47" r="3" fill="#16709c"/>
+<circle cx="207.00" cy="222.58" r="3" fill="#16709c"/>
+<circle cx="234.38" cy="235.64" r="3" fill="#16709c"/>
+<circle cx="242.59" cy="239.56" r="3" fill="#16709c"/>
+<circle cx="243.41" cy="239.96" r="3" fill="#16709c"/>
+<circle cx="243.50" cy="240.00" r="3" fill="#16709c"/>
+<circle cx="243.59" cy="239.96" r="3" fill="#16709c"/>
+<circle cx="244.41" cy="239.56" r="3" fill="#16709c"/>
+<circle cx="252.62" cy="235.64" r="3" fill="#16709c"/>
+<circle cx="280.00" cy="222.53" r="3" fill="#16709c"/>
+<circle cx="426.00" cy="153.22" r="3" fill="#16709c"/>
+<line x1="61.00" y1="474.00" x2="426.00" y2="474.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="478.0" font-size="13" text-anchor="end">0</text>
+<line x1="61.00" y1="438.00" x2="426.00" y2="438.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="442.0" font-size="13" text-anchor="end">0.3</text>
+<line x1="61.00" y1="402.00" x2="426.00" y2="402.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="406.0" font-size="13" text-anchor="end">0.6</text>
+<line x1="61.00" y1="366.00" x2="426.00" y2="366.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="370.0" font-size="13" text-anchor="end">0.9</text>
+<line x1="61.00" y1="330.00" x2="426.00" y2="330.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="53" y="334.0" font-size="13" text-anchor="end">1.2</text>
+<line x1="61.00" y1="330.00" x2="61.00" y2="474.00" stroke="#60717a" stroke-width="1"/>
+<line x1="61.00" y1="474.00" x2="426.00" y2="474.00" stroke="#60717a" stroke-width="1"/>
+<line x1="61.00" y1="474.00" x2="61.00" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="61.0" y="495" font-size="13" text-anchor="middle">-0.5</text>
+<line x1="152.25" y1="474.00" x2="152.25" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="152.25" y="495" font-size="13" text-anchor="middle">-0.25</text>
+<line x1="243.50" y1="474.00" x2="243.50" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="243.5" y="495" font-size="13" text-anchor="middle">0</text>
+<line x1="334.75" y1="474.00" x2="334.75" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="334.75" y="495" font-size="13" text-anchor="middle">0.25</text>
+<line x1="426.00" y1="474.00" x2="426.00" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="426.0" y="495" font-size="13" text-anchor="middle">0.5</text>
+<text x="61" y="318" font-size="13" text-anchor="start">Probe drift: interference-only RMS (µV)</text>
+<text x="243.5" y="514" font-size="12" text-anchor="middle">Probe frequency error (Hz)</text>
+<polyline points="61.00,371.75 207.00,371.75 234.38,371.75 242.59,371.75 243.41,371.75 243.50,371.75 243.59,371.75 244.41,371.75 252.62,371.75 280.00,371.75 426.00,371.75" fill="none" stroke="#16709c" stroke-width="2"/>
+<circle cx="61.00" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="207.00" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="234.38" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="242.59" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="243.41" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="243.50" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="243.59" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="244.41" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="252.62" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="280.00" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="426.00" cy="371.75" r="3" fill="#16709c"/>
+<polyline points="61.00,474.00 207.00,474.00 234.38,474.00 242.59,474.00 243.41,474.00 243.50,474.00 243.59,474.00 244.41,474.00 252.62,474.00 280.00,474.00 426.00,474.00" fill="none" stroke="#a94d12" stroke-width="2"/>
+<circle cx="61.00" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="207.00" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="234.38" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="242.59" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="243.41" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="243.50" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="243.59" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="244.41" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="252.62" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="280.00" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="426.00" cy="474.00" r="3" fill="#a94d12"/>
+<line x1="502.00" y1="240.00" x2="867.00" y2="240.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="244.0" font-size="13" text-anchor="end">0</text>
+<line x1="502.00" y1="204.00" x2="867.00" y2="204.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="208.0" font-size="13" text-anchor="end">2</text>
+<line x1="502.00" y1="168.00" x2="867.00" y2="168.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="172.0" font-size="13" text-anchor="end">4</text>
+<line x1="502.00" y1="132.00" x2="867.00" y2="132.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="136.0" font-size="13" text-anchor="end">6</text>
+<line x1="502.00" y1="96.00" x2="867.00" y2="96.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="100.0" font-size="13" text-anchor="end">8</text>
+<line x1="502.00" y1="96.00" x2="502.00" y2="240.00" stroke="#60717a" stroke-width="1"/>
+<line x1="502.00" y1="240.00" x2="867.00" y2="240.00" stroke="#60717a" stroke-width="1"/>
+<line x1="502.00" y1="240.00" x2="502.00" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="502.0" y="261" font-size="13" text-anchor="middle">-0.5</text>
+<line x1="593.25" y1="240.00" x2="593.25" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="593.25" y="261" font-size="13" text-anchor="middle">-0.25</text>
+<line x1="684.50" y1="240.00" x2="684.50" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="684.5" y="261" font-size="13" text-anchor="middle">0</text>
+<line x1="775.75" y1="240.00" x2="775.75" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="775.75" y="261" font-size="13" text-anchor="middle">0.25</text>
+<line x1="867.00" y1="240.00" x2="867.00" y2="244.00" stroke="#60717a" stroke-width="1"/>
+<text x="867.0" y="261" font-size="13" text-anchor="middle">0.5</text>
+<text x="502" y="84" font-size="13" text-anchor="start">ADC drift: complex probe error (µV)</text>
+<text x="684.5" y="280" font-size="12" text-anchor="middle">ADC sample-rate error (Hz)</text>
+<polyline points="502.00,125.90 648.00,217.21 666.25,228.61 682.67,238.86 684.50,240.00 686.33,238.86 702.75,228.61 721.00,217.23 867.00,126.28" fill="none" stroke="#16709c" stroke-width="2"/>
+<circle cx="502.00" cy="125.90" r="3" fill="#16709c"/>
+<circle cx="648.00" cy="217.21" r="3" fill="#16709c"/>
+<circle cx="666.25" cy="228.61" r="3" fill="#16709c"/>
+<circle cx="682.67" cy="238.86" r="3" fill="#16709c"/>
+<circle cx="684.50" cy="240.00" r="3" fill="#16709c"/>
+<circle cx="686.33" cy="238.86" r="3" fill="#16709c"/>
+<circle cx="702.75" cy="228.61" r="3" fill="#16709c"/>
+<circle cx="721.00" cy="217.23" r="3" fill="#16709c"/>
+<circle cx="867.00" cy="126.28" r="3" fill="#16709c"/>
+<line x1="502.00" y1="474.00" x2="867.00" y2="474.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="478.0" font-size="13" text-anchor="end">0</text>
+<line x1="502.00" y1="438.00" x2="867.00" y2="438.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="442.0" font-size="13" text-anchor="end">0.3</text>
+<line x1="502.00" y1="402.00" x2="867.00" y2="402.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="406.0" font-size="13" text-anchor="end">0.6</text>
+<line x1="502.00" y1="366.00" x2="867.00" y2="366.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="370.0" font-size="13" text-anchor="end">0.9</text>
+<line x1="502.00" y1="330.00" x2="867.00" y2="330.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="494" y="334.0" font-size="13" text-anchor="end">1.2</text>
+<line x1="502.00" y1="330.00" x2="502.00" y2="474.00" stroke="#60717a" stroke-width="1"/>
+<line x1="502.00" y1="474.00" x2="867.00" y2="474.00" stroke="#60717a" stroke-width="1"/>
+<line x1="502.00" y1="474.00" x2="502.00" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="502.0" y="495" font-size="13" text-anchor="middle">-0.5</text>
+<line x1="593.25" y1="474.00" x2="593.25" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="593.25" y="495" font-size="13" text-anchor="middle">-0.25</text>
+<line x1="684.50" y1="474.00" x2="684.50" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="684.5" y="495" font-size="13" text-anchor="middle">0</text>
+<line x1="775.75" y1="474.00" x2="775.75" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="775.75" y="495" font-size="13" text-anchor="middle">0.25</text>
+<line x1="867.00" y1="474.00" x2="867.00" y2="478.00" stroke="#60717a" stroke-width="1"/>
+<text x="867.0" y="495" font-size="13" text-anchor="middle">0.5</text>
+<text x="502" y="318" font-size="13" text-anchor="start">ADC drift: interference-only RMS (µV)</text>
+<text x="684.5" y="514" font-size="12" text-anchor="middle">ADC sample-rate error (Hz)</text>
+<polyline points="502.00,397.29 648.00,376.85 666.25,374.30 682.67,372.00 684.50,371.75 686.33,371.49 702.75,369.20 721.00,366.65 867.00,346.27" fill="none" stroke="#16709c" stroke-width="2"/>
+<circle cx="502.00" cy="397.29" r="3" fill="#16709c"/>
+<circle cx="648.00" cy="376.85" r="3" fill="#16709c"/>
+<circle cx="666.25" cy="374.30" r="3" fill="#16709c"/>
+<circle cx="682.67" cy="372.00" r="3" fill="#16709c"/>
+<circle cx="684.50" cy="371.75" r="3" fill="#16709c"/>
+<circle cx="686.33" cy="371.49" r="3" fill="#16709c"/>
+<circle cx="702.75" cy="369.20" r="3" fill="#16709c"/>
+<circle cx="721.00" cy="366.65" r="3" fill="#16709c"/>
+<circle cx="867.00" cy="346.27" r="3" fill="#16709c"/>
+<polyline points="502.00,448.59 648.00,468.91 666.25,471.46 682.67,473.75 684.50,474.00 686.33,473.75 702.75,471.46 721.00,468.91 867.00,448.54" fill="none" stroke="#a94d12" stroke-width="2"/>
+<circle cx="502.00" cy="448.59" r="3" fill="#a94d12"/>
+<circle cx="648.00" cy="468.91" r="3" fill="#a94d12"/>
+<circle cx="666.25" cy="471.46" r="3" fill="#a94d12"/>
+<circle cx="682.67" cy="473.75" r="3" fill="#a94d12"/>
+<circle cx="684.50" cy="474.00" r="3" fill="#a94d12"/>
+<circle cx="686.33" cy="473.75" r="3" fill="#a94d12"/>
+<circle cx="702.75" cy="471.46" r="3" fill="#a94d12"/>
+<circle cx="721.00" cy="468.91" r="3" fill="#a94d12"/>
+<circle cx="867.00" cy="448.54" r="3" fill="#a94d12"/>
+<line x1="63.00" y1="544.00" x2="86.00" y2="544.00" stroke="#16709c" stroke-width="2"/>
+<text x="94" y="548" font-size="13" text-anchor="start">49.8 Hz input hum</text>
+<line x1="230.00" y1="544.00" x2="253.00" y2="544.00" stroke="#a94d12" stroke-width="2"/>
+<text x="260" y="548" font-size="13" text-anchor="start">50 Hz input hum</text>
+<text x="494" y="548" font-size="13" text-anchor="start">Each hum tone has 100 µV peak input.</text>
+</g></svg>

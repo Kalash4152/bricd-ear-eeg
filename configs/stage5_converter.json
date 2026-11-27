@@ -1,0 +1,17 @@
+{
+  "source_compliance_peak_v": 0.05,
+  "other_signal_headroom_reserve_v": 0.005,
+  "allowed_raw_probe_peak_v": 0.0005,
+  "current_factors": [0.5, 1, 2],
+  "iec_patient_auxiliary_current_ua_rms": {
+    "B": {"normal": 100, "single_fault": 500},
+    "BF": {"normal": 100, "single_fault": 500},
+    "CF": {"normal": 10, "single_fault": 50}
+  },
+  "converter_bits": [12, 16, 18, 19, 20],
+  "converter_dc_stress_v": [0, 0.15, 0.1999, 0.205],
+  "synthetic_eeg": [
+    {"frequency_hz": 10, "input_peak_v": 0.00003, "phase_deg": 33},
+    {"frequency_hz": 40, "input_peak_v": 0.00002, "phase_deg": -25}
+  ]
+}

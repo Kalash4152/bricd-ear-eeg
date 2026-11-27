@@ -1,0 +1,27 @@
+{
+  "settings_id": "stage5_interference",
+  "clock": {
+    "ppm_offsets": [-1000, -100, -10, 0, 10, 100, 1000],
+    "clock_hz_offsets": [-0.5, -0.1, 0.1, 0.5],
+    "mains_hz": [49.8, 50],
+    "phase_quadrature_count": 8
+  },
+  "harmonics": {
+    "probe_current_peak_ratios": [0.01, 0.003],
+    "mains_fundamentals_hz": [50, 60],
+    "mains_drift_hz": [-0.2, 0, 0.2],
+    "mains_peak_ratios": [1, 0.2, 0.1],
+    "random_phase_trials": 256,
+    "seed_offset": 5200
+  },
+  "flicker": {
+    "corner_hz": 25,
+    "regularization_hz": 1,
+    "probe_frequencies_hz": [10, 15, 25, 40, 65, 85, 95],
+    "synthesized_grid_samples": 32768,
+    "independent_records": 32,
+    "settling_seconds": 0.4,
+    "integration_step_hz": 0.05,
+    "seed_offset": 5300
+  }
+}

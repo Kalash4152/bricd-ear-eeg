@@ -22,6 +22,11 @@ RUNS = {
          ("eesm19_frequency_scan.svg",)),
         ("stage4_decision", ("stage4_decision.csv",), ()),
     ),
+    5: (
+        ("stage5_interference", ("stage5_clock.csv", "stage5_harmonics.csv", "stage5_flicker.csv"),
+         ("stage5_clock.svg", "stage5_flicker.svg")),
+        ("stage5_converter", ("stage5_current_ceilings.csv", "stage5_current_sweep.csv", "stage5_converter.csv"), ()),
+    ),
 }
 
 EXACT_STAGE_COLUMNS = EXACT_COLUMNS | {"offset_scenario", "dc_offset_v", "current_factor", "source", "condition", "duration_seconds"}

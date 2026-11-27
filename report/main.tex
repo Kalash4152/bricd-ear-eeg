@@ -49,7 +49,7 @@ Sampling rate and averaging window & $500\,\mathrm{Hz}$ and $100$ samples \\
 
 Any unmodelled change in the return contributes the same complex error to the inferred ear contact. The simulation controls the return so that the effect of subtracting it can be checked directly.
 
-\textbf{Recorded-data intake.} Both EESM19 scorers marked the selected 30 s windows as Wake\cite{eesm19}. The frequency assessment will use linearly detrended ELA samples from two development participants. Three other participants are held out. The acquisition used spatial average referencing. The source hardware filters are unspecified for these files.
+\textbf{Recorded-data intake.} Both EESM19 scorers marked the selected 30 s windows as Wake~\cite{eesm19}. The frequency assessment used linearly detrended ELA samples from two development participants. Three other participants are held out. The acquisition used spatial average referencing. The source hardware filters are unspecified for these files.
 
 \newpage
 \section*{2. I/Q demodulation}
@@ -110,24 +110,26 @@ At smaller $A$, the magnitude estimate becomes positively biased. Averaging the 
   \operatorname{E}|\delta\widehat V|^2 = 4\int_{-f_s/2}^{f_s/2}S_x(f)
     \left|H(f-f_0)\right|^2\,\mathrm{d}f,
 \]
-where $H$ is the discrete smoothing response. An assumed input amplifier density of $1975\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ through the 100 Hz front end predicts $6.23\,\ueeg$ RMS (1.559\% of the calibrated probe). The independent covariance calculation agrees. The saved simulation gave $6.62\,\ueeg$ in 144 disjoint windows. Future recorded-EEG estimates use the PSD of detrended native samples.
+where $H$ is the discrete smoothing response. An assumed input amplifier density of $1975\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ through the 100 Hz front end predicts $6.23\,\ueeg$ RMS (1.559\% of the calibrated probe). Independent covariance agrees. The saved simulation gave $6.62\,\ueeg$ in 144 disjoint windows. Recorded EEG estimates use the PSD of detrended native samples.
 
 \textbf{Error attribution.} At 25 Hz, the stationary simulation gave $6.19\,\ueeg$ amplifier, $4.49\,\ueeg$ illustrative EEG, $0.85\,\ueeg$ hum, and $7.62\,\ueeg$ combined RMS after conversion. The known-return path and 19-bit ADC were used. Detrended development replay gave $2.399\%$ RMS error at 25 Hz and $1.096\%$ at 90 Hz.
 
 \newpage
 \section*{4. Practical drawbacks}
 
-\textbf{Time and frequency errors.} A probe-reference offset $\Delta f$ adds $2\pi\Delta fT$ radians of phase across a duration $T$. The predicted excursion is $7.2^{\circ}$ for $0.1\,\mathrm{Hz}$ across $0.2\,\mathrm{s}$. Clock and probe-frequency errors require distinct tests because an ADC-rate change also moves a fixed line tone on the digital frequency axis.
+\textbf{Clock mismatch.} A $+0.1$ Hz probe offset advances phase by $7.2^{\circ}$ across 0.2 s and produced $24.27\,\ueeg$ of complex error in simulation. A $+0.1$ Hz ADC-rate error moves a physically exact 50 Hz line to 49.990 Hz in nominal timestamps. At $100\,\ueeg$ line peak this leaks $0.0424\,\ueeg$ RMS into the 25 Hz estimate. Probe-only drift leaves that hum at the coherent null.
 
-\textbf{Hum, harmonics and aliasing.} An offset from an exact boxcar null allows hum leakage after mixing. Distortion in the injected current produces response harmonics even when the fundamental is exact. Both $475\,\mathrm{Hz}$ and $525\,\mathrm{Hz}$ fold onto $25\,\mathrm{Hz}$ at $500\,\mathrm{samples/s}$. When injected separately at $100\,\ueeg$ peak, the simulated 100 Hz fourth-order Butterworth front end reduced their aliased peaks from $100\,\ueeg$ to $0.188\,\ueeg$ and $0.125\,\ueeg$, respectively. Its complex gain at $f_0$ also rotates and scales the probe and must be included in calibration. See \texttt{results/alias\_stress.csv}.
+\textbf{Harmonics and hum.} A 1\% current harmonic puts $2.977\,\ueeg$ peak at 50 Hz across the path. The coherent 25 Hz window rejects this line despite its presence in the raw EEG. With $\pm0.2$ Hz mains drift and simulated harmonics, calibrated 25 Hz leakage reached $0.858\,\ueeg$ RMS for the 50 Hz family and $0.620\,\ueeg$ RMS for the 60 Hz family. The front end reduced the forced 475 and 525 Hz aliases by 54.52 and 58.09 dB.
 
 \textbf{Component tolerance.} With nominal 100 Hz calibration, a $\pm5\%$ cutoff error leaves 25 Hz path-phase errors of $-2.029^\circ$ and $+1.830^\circ$ for actual cutoffs of 95 and 105 Hz. Both exceed the $0.1^\circ$ calibration threshold.
 
-\textbf{Amplifier flicker and finite range.} For a PSD proportional to $1+f_c/f$, a $25\,\mathrm{Hz}$ corner doubles the white PSD at 25 Hz. The EESM19 development windows have delivered means of $40.35$ and $106.15\,\mathrm{mV}$. Using their sample extrema and the nominal probe in an ideal $\pm 0.20\,\mathrm{V}$, 19-bit ADC model leaves worst-phase margins of $159.04$ and $93.14\,\mathrm{mV}$. In an isolated probe stress test, a $\pm199.9\,\mathrm{mV}$ offset clipped 40\% of the samples.
+\textbf{Amplifier flicker.} An assumed 25 Hz corner doubles the input PSD at the 25 Hz probe. Integrating across the finite window predicts $8.95\,\ueeg$ complex RMS, compared with $8.83\,\ueeg$ in simulation and a $6.23\,\ueeg$ white-only prediction.
 
-\textbf{Coincident EEG loss.} A genuine EEG sinusoid at $f_0$ is indistinguishable from probe voltage in the same measurement. Xu et al. recorded a 40 Hz auditory steady-state response while measuring ear-electrode impedance at 10 Hz\cite{xu2023}. In our synthetic case, subtraction destroyed the coincident $20\,\ueeg$ peak EEG tone at all six tested phases and preserved the separate 40 Hz tone. The coincident EEG also added $20\,\kohm$ of complex path error ($4.385\%$).
+\textbf{Current limits.} IEC Table 3 lists BF normal and single-fault AC patient auxiliary limits of 100 and 500 $\mu$A RMS, respectively, and CF limits of 10 and 50 $\mu$A RMS~\cite{iec60601}. Even 100 $\mu$A RMS at $400\,\kohm$ requires 40 V RMS. With the assumed raw probe cap of $500\,\ueeg$ peak, the example's tighter limit is 1.25 nA peak. Doubling from 1 nA improves relative error while exceeding that cap.
 
-\reviewnote{Add clock, mains, flicker, current-ceiling and converter sweeps in the subsequent stage.}
+\textbf{Converter.} The two EESM19 windows had means of 40.35 and 106.15 mV. Their sample extrema plus the nominal probe leave 159.04 and 93.14 mV in the modeled $\pm 0.20$ V ADC. The ideal sine SQNR is 62.17 dB at 19 bits. At the +199.9 mV stress point, 40\% of samples clip and AC EEG reconstruction error reaches $59.24\,\ueeg$ RMS.
+
+\textbf{Coincident EEG loss.} Xu et al. demonstrated a 40 Hz response alongside 10 Hz impedance measurement~\cite{xu2023}. In our synthetic case subtraction preserved a separate 40 Hz rhythm and destroyed genuine 10 Hz EEG at all tested phases. The coincident $20\,\ueeg$ peak component added $20\,\kohm$ of complex path error ($4.385\%$).
 
 \newpage
 \section*{5. Going Beyond}
@@ -147,6 +149,8 @@ where $H$ is the discrete smoothing response. An assumed input amplifier density
 Y.~Xu et al., ``In-ear integrated sensor array for the continuous monitoring of brain activity and of lactate in sweat,'' \emph{Nature Biomedical Engineering}, vol.~7, pp.~1307--1320, 2023. doi: 10.1038/s41551-023-01095-1. Extended Data Fig.~6.
 \bibitem{eesm19}
 K.~B.~Mikkelsen et al., ``Ear-EEG sleep monitoring data sets,'' \emph{Scientific Data}, vol.~12, art.~301, 2025. doi: 10.1038/s41597-025-04579-8. OpenNeuro release ds005185 v1.0.2.
+\bibitem{iec60601}
+IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, ed.~3.2, Table~3, clause~8.7.4.8 and Figure~19. See also IEC 80601-2-26:2019+AMD1:2024 for electroencephalographs.
 \end{thebibliography}
 
 \end{document}

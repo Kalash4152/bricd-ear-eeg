@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="454" viewBox="0 0 800 454" role="img"><title>Predicted and simulated amplifier voltage error</title><rect width="100%" height="100%" fill="white"/><g fill="#18252c" font-family="Arial, sans-serif">
+<text x="33" y="33" font-size="20" text-anchor="start">Predicted and simulated amplifier voltage error</text>
+<text x="33" y="55" font-size="13" text-anchor="start">Noise-only 100-sample lock-in after the front end. Lines show PSD predictions and dots show simulation.</text>
+<line x1="60.00" y1="364.00" x2="765.00" y2="364.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="52" y="368.0" font-size="13" text-anchor="end">0</text>
+<line x1="60.00" y1="312.00" x2="765.00" y2="312.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="52" y="316.0" font-size="13" text-anchor="end">3</text>
+<line x1="60.00" y1="260.00" x2="765.00" y2="260.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="52" y="264.0" font-size="13" text-anchor="end">6</text>
+<line x1="60.00" y1="208.00" x2="765.00" y2="208.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="52" y="212.0" font-size="13" text-anchor="end">9</text>
+<line x1="60.00" y1="156.00" x2="765.00" y2="156.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="52" y="160.0" font-size="13" text-anchor="end">12</text>
+<line x1="60.00" y1="104.00" x2="765.00" y2="104.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="52" y="108.0" font-size="13" text-anchor="end">15</text>
+<line x1="60.00" y1="104.00" x2="60.00" y2="364.00" stroke="#60717a" stroke-width="1"/>
+<line x1="60.00" y1="364.00" x2="765.00" y2="364.00" stroke="#60717a" stroke-width="1"/>
+<line x1="60.00" y1="364.00" x2="60.00" y2="368.00" stroke="#60717a" stroke-width="1"/>
+<text x="60.0" y="385" font-size="13" text-anchor="middle">10</text>
+<line x1="184.41" y1="364.00" x2="184.41" y2="368.00" stroke="#60717a" stroke-width="1"/>
+<text x="184.41176470588235" y="385" font-size="13" text-anchor="middle">25</text>
+<line x1="308.82" y1="364.00" x2="308.82" y2="368.00" stroke="#60717a" stroke-width="1"/>
+<text x="308.8235294117647" y="385" font-size="13" text-anchor="middle">40</text>
+<line x1="433.24" y1="364.00" x2="433.24" y2="368.00" stroke="#60717a" stroke-width="1"/>
+<text x="433.2352941176471" y="385" font-size="13" text-anchor="middle">55</text>
+<line x1="557.65" y1="364.00" x2="557.65" y2="368.00" stroke="#60717a" stroke-width="1"/>
+<text x="557.6470588235294" y="385" font-size="13" text-anchor="middle">70</text>
+<line x1="682.06" y1="364.00" x2="682.06" y2="368.00" stroke="#60717a" stroke-width="1"/>
+<text x="682.0588235294117" y="385" font-size="13" text-anchor="middle">85</text>
+<line x1="765.00" y1="364.00" x2="765.00" y2="368.00" stroke="#60717a" stroke-width="1"/>
+<text x="765.0" y="385" font-size="13" text-anchor="middle">95</text>
+<text x="60" y="92" font-size="13" text-anchor="start">Complex lock-in error (µV RMS)</text>
+<text x="412.5" y="404" font-size="12" text-anchor="middle">Probe frequency (Hz)</text>
+<polyline points="60.00,255.99 101.47,256.00 184.41,256.01 308.82,256.10 516.18,257.97 682.06,268.57 765.00,280.25" fill="none" stroke="#16709c" stroke-width="2"/>
+<circle cx="60.00" cy="254.00" r="3" fill="#16709c"/>
+<circle cx="101.47" cy="256.29" r="3" fill="#16709c"/>
+<circle cx="184.41" cy="256.00" r="3" fill="#16709c"/>
+<circle cx="308.82" cy="257.11" r="3" fill="#16709c"/>
+<circle cx="516.18" cy="256.94" r="3" fill="#16709c"/>
+<circle cx="682.06" cy="266.96" r="3" fill="#16709c"/>
+<circle cx="765.00" cy="277.25" r="3" fill="#16709c"/>
+<polyline points="60.00,154.40 101.47,182.95 184.41,208.85 308.82,225.17 516.18,238.56 682.06,254.90 765.00,269.35" fill="none" stroke="#a94d12" stroke-width="2"/>
+<circle cx="60.00" cy="155.45" r="3" fill="#a94d12"/>
+<circle cx="101.47" cy="183.07" r="3" fill="#a94d12"/>
+<circle cx="184.41" cy="211.01" r="3" fill="#a94d12"/>
+<circle cx="308.82" cy="226.88" r="3" fill="#a94d12"/>
+<circle cx="516.18" cy="240.61" r="3" fill="#a94d12"/>
+<circle cx="682.06" cy="254.28" r="3" fill="#a94d12"/>
+<circle cx="765.00" cy="267.32" r="3" fill="#a94d12"/>
+<line x1="62.00" y1="428.00" x2="85.00" y2="428.00" stroke="#16709c" stroke-width="2"/>
+<text x="93" y="432" font-size="13" text-anchor="start">White only</text>
+<line x1="220.00" y1="428.00" x2="243.00" y2="428.00" stroke="#a94d12" stroke-width="2"/>
+<text x="251" y="432" font-size="13" text-anchor="start">White plus flicker, 25 Hz corner</text>
+</g></svg>
