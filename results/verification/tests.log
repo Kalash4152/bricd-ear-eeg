@@ -1,0 +1,32 @@
+test_all_bin_centers_return_their_own_code (test_adc.IdealADCTest) ... ok
+test_binary_exact_rails_and_transitions (test_adc.IdealADCTest) ... ok
+test_reject_invalid_input (test_adc.IdealADCTest) ... ok
+test_periodogram_keeps_both_sides_and_padding_preserves_mean_square (test_eesm19_frequency.DevelopmentFrequencyTest) ... ok
+test_trailing_iq_aligns_to_last_sample_of_each_window (test_eesm19_frequency.DevelopmentFrequencyTest) ... ok
+test_coherent_lock_in_recovers_negative_imaginary_coordinate (test_impedance.ImpedanceTest) ... ok
+test_fit_handles_noncoherent_window_and_offset (test_impedance.ImpedanceTest) ... ok
+test_lock_in_rejects_a_window_with_no_whole_cycles (test_impedance.ImpedanceTest) ... ok
+test_wrapped_error_crosses_phase_boundary (test_impedance.ImpedanceTest) ... ok
+test_matches_direct_complex_dft (test_spectrum.FFTTest) ... ok
+test_rejects_invalid_length (test_spectrum.FFTTest) ... ok
+test_branch_images_fold_and_cancel_before_combined_output_scoring (test_stage7_cleanup.CleanupTest) ... ok
+test_centered_uses_two_half_sample_centers (test_stage7_cleanup.CleanupTest) ... ok
+test_fractional_period_template_is_frozen_before_current_cycle (test_stage7_cleanup.CleanupTest) ... ok
+test_coherent_design_recovers_probe_and_known_distinct_hum (test_stage7_hum.HumFitTest) ... ok
+test_raw_and_boxcar_separate_residual_probe_from_eeg_loss (test_stage8_replay.RecordedReplayControls) ... ok
+test_steady_probe_recovers_the_independent_circuit_phasor (test_stage8_replay.RecordedReplayControls) ... ok
+test_screen_rejects_missing_and_duplicate_candidates (test_stage9_calibration.CalibrationTests) ... ok
+test_shared_chain_cancels_complex_error_at_shifted_cutoff (test_stage9_calibration.CalibrationTests) ... ok
+test_bandwidth_bounds (test_trackers.TrackerTest) ... ok
+test_coherent_boxcar_matches_independent_repeated_fits (test_trackers.TrackerTest) ... ok
+test_fixed_iir_image_terms_follow_transfer_function (test_trackers.TrackerTest) ... ok
+test_incoherence_and_missing_kalman_ratio_fail (test_trackers.TrackerTest) ... ok
+test_kalman_recovers_stationary_tone_and_is_causal_after_startup (test_trackers.TrackerTest) ... ok
+test_csv_rejects_changed_results_labels_and_coordinates (test_verify_results.NumericReproductionTests) ... ok
+test_gzip_csv_accepts_numerical_jitter_and_phase_wrap (test_verify_results.NumericReproductionTests) ... ok
+test_icarus_version_is_report_only_for_the_rtl_verification_table (test_verify_stage.StageReproductionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.640s
+
+OK

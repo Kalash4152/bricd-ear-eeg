@@ -46,14 +46,14 @@ The numeric jobs used Windows CPython 3.10.20 under uv 0.11.23. Git was 2.56.0.w
 
 | Check | Reproduced evidence | Local log |
 |---|---|---|
-| Baseline archive and regeneration | Source fingerprints and archive hashes matched. Ten regenerated files contained 15,120 rows, including the two clean 25 Hz impedance results. | [Archive](../results/local/stage10/archive.log) |
-| Stage 4 | Eight CSVs with 16,812 rows and the frequency-scan SVG structure. | [Stage 4](../results/local/stage10/stage4.log) |
-| Stage 5 | Six CSVs with 151 rows and clock and flicker SVG structures. | [Stage 5](../results/local/stage10/stage5.log) |
-| Stage 6 | Eight CSVs with 5,288 rows, including 4,944 paired-tracker record rows, and the trade-off SVG structure. The frozen rule retains boxcar at both 25 and 90 Hz. | [Stage 6](../results/local/stage10/stage6.log) |
-| Stage 7 | Seven CSVs with 406 rows. | [Stage 7](../results/local/stage10/stage7.log) |
-| Stage 8 | Five CSVs with 142 rows, including 90 participant-level and 30 pooled replay rows. The ten Icarus cases checked 46,676 valid complex I/Q pairs with zero mismatches. | [Stage 8](../results/local/stage10/stage8.log) |
-| Calibration and noise sensitivity | Four calibration files with 105 rows and a noise table with 90 rows. All five were byte-identical to the checkout. | [Numeric and byte comparison](../results/local/stage10/table-compare.log) |
-| Report plots | CPython 3.12.14 from the WindowsApps bundle and CPython 3.10.20 via uv each reproduced all four PDF and four PNG hashes with ReportLab 4.4.9 and Poppler 26.11.0. | [Artifact hash comparison](../results/local/stage10/figure-hashes.csv) |
+| Baseline archive and regeneration | Source fingerprints and archive hashes matched. Ten regenerated files contained 15,120 rows, including the two clean 25 Hz impedance results. | [Archive](../results/verification/archive.log) |
+| Stage 4 | Eight CSVs with 16,812 rows and the frequency-scan SVG structure. | [Stage 4](../results/verification/stage4.log) |
+| Stage 5 | Six CSVs with 151 rows and clock and flicker SVG structures. | [Stage 5](../results/verification/stage5.log) |
+| Stage 6 | Eight CSVs with 5,288 rows, including 4,944 paired-tracker record rows, and the trade-off SVG structure. The frozen rule retains boxcar at both 25 and 90 Hz. | [Stage 6](../results/verification/stage6.log) |
+| Stage 7 | Seven CSVs with 406 rows. | [Stage 7](../results/verification/stage7.log) |
+| Stage 8 | Five CSVs with 142 rows, including 90 participant-level and 30 pooled replay rows. The ten Icarus cases checked 46,676 valid complex I/Q pairs with zero mismatches. | [Stage 8](../results/verification/stage8.log) |
+| Calibration and noise sensitivity | Four calibration files with 105 rows and a noise table with 90 rows. All five were byte-identical to the checkout. | [Numeric and byte comparison](../results/verification/table-compare.log) |
+| Report plots | CPython 3.12.14 from the WindowsApps bundle and CPython 3.10.20 via uv each reproduced all four PDF and four PNG hashes with ReportLab 4.4.9 and Poppler 26.11.0. | [Artifact hash comparison](../results/verification/figure-hashes.csv) |
 | Local report smoke build | Tectonic 0.17.0+20260731 and Poppler 26.11.0 delivered five A4 pages. An independent per-page comparison matched the live pre–Stage 9 PDF page sizes and decoded drawing streams. The cached engine reported an environment Fontconfig message. The TeX log contained zero typesetting warnings. | [Build](../results/local/stage10/report-build.log) · [Page comparison](../results/local/stage10/report-pdf-compare.log) |
 
 All commands finished successfully and the clone still reported no tracked changes. The checkout uses already-staged EESM19 data, and the Tectonic run tests the pre–Stage 9 source in commit `95dca16`. The later report source and official Overleaf build have their own verification. The FPGA mapping is supported by the earlier Vivado 2024.1 reproduction documented in [the pre–Stage 9 checklist](pre_stage9_checklist.md).
@@ -62,4 +62,4 @@ All commands finished successfully and the clone still reported no tracked chang
 
 `git diff --exit-code 95dca16 c7328bd -- configs src rtl tests figures report/figures 'results/*.csv'` confirmed that the tested engineering inputs and tables match the final report source commit. A separate `git archive` of `report/main.tex` and its four figure PDFs from `c7328bd` was unpacked into `results/local/stage10/final-report-source/`. From its `report/` directory, `tectonic --only-cached --keep-logs --outdir <root>/results/local/stage10/final-report-build main.tex` and `pdfinfo` again produced five A4 pages. The final tag carries the same TeX and the same four figure PDFs, plus the embedded-font notice alongside them.
 
-Pypdf matched all five page content streams, extracted page text and figure streams against the saved review copy. `pdftoppm -r 145 -png` produced byte-identical PNGs for all five pages. This local comparison checks the rendered report independently of PDF metadata and compression. [Final source build comparison](../results/local/stage10/final-report-compare.log) · [Saved proof](../report/BRICD_Stage_9_Review.pdf)
+Pypdf matched all five page content streams, extracted page text and figure streams against the saved review copy. `pdftoppm -r 145 -png` produced byte-identical PNGs for all five pages. This local comparison checks the rendered report independently of PDF metadata and compression. [Final source build comparison](../results/verification/final-report-compare.log) · [Saved proof](../report/BRICD_Stage_9_Review.pdf)

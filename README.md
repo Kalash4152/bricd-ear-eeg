@@ -1,8 +1,36 @@
 # BRICD ear-EEG impedance study
 
-This workspace contains a synthetic ear-contact model and independently checked I/Q estimates. Start with [STATUS.md](STATUS.md) for the completed runs, remaining dependencies and the next stage. [Measurement model](docs/measurement.md) and the [claim ledger](docs/claims.md) connect the equations to the results.
+A coherent lock-in estimates the impedance seen between two ear-EEG measurement terminals while EEG is recorded. This repository contains the circuit model, Python simulations, recorded-background replays, fixed-point RTL and the complete result tables for the five-page report. Inferring the ear contact alone requires a known return impedance.
 
-The [project handoff instructions](AGENTS.md) explain how to record and resume checkpoints in this folder.
+**[Read the five-page report](report/BRICD_Overleaf_Draft.pdf)** · [Download the Overleaf project](report/BRICD_Overleaf_Draft.zip) · [Inspect the evidence behind each claim](docs/claims.md)
+
+The published PDF is the locally verified owner-review draft. Verification of the final Overleaf export is pending. The exact editable report source is preserved at [bricd-owner-review-v1](https://github.com/Kalash4152/bricd-ear-eeg/tree/bricd-owner-review-v1).
+
+| Evidence | What the study found |
+|---|---|
+| Noise-free 25 Hz simulation | I/Q and an independent sine fit both recover 381.957275 kΩ at −28.148387° for the ear and 399.703226 kΩ at −26.795775° for the complete path. |
+| Prediction using recorded EEG | Two Wake recordings favor 90 Hz with nominal calibration. With modeled cutoff uncertainty, fixed correction favors 15 Hz and switched calibration favors 75 Hz. The switched prediction at 75 Hz is 1.353% RMS versus 1.374% at 80 Hz. |
+| Switched-reference waveform simulation | At 75 Hz with an ideal 19-bit ADC, switching reduces relative complex path error from 14.696% to 0.039% for a 95 Hz front-end cutoff. At the design cutoff of 100 Hz, error rises from 0.039% to 0.180%. Switching masks 360 ms of EEG in each two-second cycle. |
+| Digital verification | Icarus matched 46,676 valid I/Q outputs at 25 and 90 Hz across ten configurations. Three held-out EEG recordings were used for synthetic-probe replay. Hardware impedance accuracy and switched EEG preservation remain open experiments. |
+
+## Quick start
+
+From the repository root, run the two offline checks with Python 3.10 or 3.13. They run the 27 unit tests and compare regenerated baseline results with the saved tables and archive hashes.
+
+```powershell
+python -m unittest discover -s tests -v
+python -m src.verify_results --check-archive
+```
+
+## Update GitHub from Windows
+
+In the owner's live folder, run the following command in PowerShell or Command Prompt. Git for Windows and Python must be on PATH. Git Credential Manager handles GitHub sign-in if needed.
+
+```powershell
+.\update-github.cmd
+```
+
+If the report inputs change, the command rebuilds the local PDF and Overleaf ZIP with Tectonic and Poppler (pdfinfo), checks the five-page limit and updates the report checksums. The command runs the unit tests, commits changed tracked project files and new supported project files, and pushes main to this repository. It also retries an outstanding push when there are no new edits. It reports an error if GitHub has changes that need merging. New file types can be included deliberately with `git add` before running the command. Raw EEG, private coursework, correspondence, personal study material and scratch outputs stay local.
 
 ## Find the report and supporting work
 
@@ -11,11 +39,11 @@ The [project handoff instructions](AGENTS.md) explain how to record and resume c
 | Latest review report | [Revised five-page draft](report/BRICD_Overleaf_Draft.pdf), [independent review decisions](docs/stage9_red_team_response.md), [LaTeX source and build instructions](report/README.md), [figure index](report/figures/README.md) |
 | Updates and handoff | [Status and commands](STATUS.md), [claim ledger](docs/claims.md), [frozen evidence](docs/stage9_evidence.md), [release preparation](docs/stage9_release.md), [report audit and viva](docs/stage10_review.md) |
 | Methods and decisions | [Measurement model](docs/measurement.md), [Stage 4 decision](docs/stage4_decision.md), [Stage 5 drawbacks](docs/stage5.md), [Stage 6 tracking](docs/stage6.md), [Stage 7 cleanup](docs/stage7.md), [Stage 8 held-out replay](docs/stage8_replay.md) |
-| Generated outputs | [Result tables and verification records](results/), [figures and source tables](figures/README.md), [local synthesis log and RTL vectors](results/local/) |
+| Generated outputs | [Result tables](results/), [archived verification logs](results/verification/), [figures and source tables](figures/README.md) and [FPGA mapping results](results/stage8_rtl_fpga_mapping.csv) |
 | Reproduction inputs | [Python](src/), [settings](configs/), [tests](tests/), [RTL and tool commands](rtl/README.md), [recorded EEG staging](docs/eesm19.md) |
-| Original materials | `Submission_Task.pdf`, `docs/local/`, `PLAN.md`, `COURSE_MAP.md`, `course/`, `course.zip` |
+| Data provenance | [EESM19 source, acquisition instructions and participant split](docs/eesm19.md) |
 
-The named review PDF, build previews, RTL vectors, synthesis log and staged EEG are local files in the project folder. The report and RTL instructions describe how to regenerate the outputs from source.
+The repository includes the review PDFs and importable LaTeX sources. Some historical checkpoints link to machine-local logs and private source material. The methods, numerical tables, figure inputs and reproduction commands are versioned.
 
 ## Reproduce Stages 2–3
 

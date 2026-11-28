@@ -8,6 +8,7 @@ __pycache__/
 /course/
 /Claude outputs/
 /PLAN.md
+/COURSE_MAP.zip
 /COURSE_MAP.md
 /docs/assignment_checklist.md
 /docs/local/
@@ -18,8 +19,18 @@ __pycache__/
 /report/*.aux
 /report/*.log
 /report/*.out
-/report/BRICD_Overleaf_Source.zip
-/report/BRICD_Overleaf_Draft.zip
+!/report/BRICD_Overleaf_Draft.pdf
+!/report/BRICD_Stage_9_Review.pdf
+!/report/BRICD_Pre_Stage_9_Review.pdf
+!/report/BRICD_Review_Through_Stage_8.pdf
+!/report/Kalash_Bheda_Submission.pdf
 /report/.preview/
 /results/local/
 /rtl/*.vvp
+
+# Machine-specific configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx

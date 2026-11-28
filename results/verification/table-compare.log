@@ -1,0 +1,5 @@
+stage9_calibration_sweep.csv: 54 rows; SHA-256 ee4125c564b5c47b5b94ca8cc894eabde159b7f43e0b50d1263d0e23e6a5a13d; byte-identical=True
+stage9_calibration_switch.csv: 18 rows; SHA-256 a5bcb62bb3e67bb511f20ce41e4a738086634c340fc316c245717cade0abd17d; byte-identical=True
+stage9_calibration_monte_carlo.csv: 18 rows; SHA-256 c717ff29bb5962d60056907abd00520cf6ed32f2b327d95afe36d54a97810c75; byte-identical=True
+stage9_calibration_rank.csv: 15 rows; SHA-256 0ee5d9a4dc342d6f6cdb217c342a657a4a814e63fab99f9b4c19453b778ffbb6; byte-identical=True
+stage9_noise_sensitivity.csv: 90 rows; SHA-256 e0c9d7547f681b08512f72d6f08fa66143efaabf4bf0767c1c28d98e523c263e; byte-identical=True

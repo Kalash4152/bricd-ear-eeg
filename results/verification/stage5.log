@@ -1,0 +1,13 @@
+PASS 44 checks in stage5_clock.csv
+PASS 36 checks in stage5_harmonics.csv
+PASS 14 checks in stage5_flicker.csv
+PASS stage5_clock.csv (44 rows)
+PASS stage5_harmonics.csv (36 rows)
+PASS stage5_flicker.csv (14 rows)
+PASS stage5_clock.svg (SVG structure)
+PASS stage5_flicker.svg (SVG structure)
+Current ceiling scenarios: 18. Current sensitivity cases: 9. ADC stresses: 30.
+19-bit ideal sine SQNR: 62.166 dB. Fully saturated control: undefined phase.
+PASS stage5_current_ceilings.csv (18 rows)
+PASS stage5_current_sweep.csv (9 rows)
+PASS stage5_converter.csv (30 rows)

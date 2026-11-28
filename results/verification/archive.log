@@ -1,0 +1,13 @@
+Source fingerprints verified. Archive Python: 3.13.17.
+Exact checksums verified for the saved archive.
+PASS clean_25hz.csv (2 rows)
+PASS rice_predictions.csv (6 rows)
+PASS rice_simulation.csv (6 rows)
+PASS front_end_response.csv (2 rows)
+PASS phase_sweep.csv (84 rows)
+PASS synthetic_30s.csv.gz (15,000 rows)
+PASS synthetic_record_metadata.csv (1 rows)
+PASS ten_hz_replay.csv (7 rows)
+PASS alias_stress.csv (6 rows)
+PASS noise_model_check.csv (6 rows)
+Numerical reproduction passed on Python 3.10.20.

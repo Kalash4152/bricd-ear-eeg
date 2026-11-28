@@ -1,0 +1,33 @@
+stationary_error_budget.csv: 14 cases
+motion_error_budget.csv: 6 cases
+eeg_preservation_check.csv: 16 cases
+PASS stationary_error_budget.csv (14 rows)
+PASS motion_error_budget.csv (6 rows)
+PASS eeg_preservation_check.csv (16 rows)
+PSD Parseval max relative error: 2.12e-16
+Scanned 86 frequencies, compared 108 disjoint within-participant blocks
+10 Hz: predicted / empirical RMS 4.185% / 3.793%, worst alpha/beta power change 4.198 dB, eligible=False
+15 Hz: predicted / empirical RMS 3.130% / 3.065%, worst alpha/beta power change 0.429 dB, eligible=True
+20 Hz: predicted / empirical RMS 2.677% / 2.657%, worst alpha/beta power change 0.176 dB, eligible=True
+25 Hz: predicted / empirical RMS 2.428% / 2.399%, worst alpha/beta power change 0.487 dB, eligible=True
+30 Hz: predicted / empirical RMS 1.952% / 1.804%, worst alpha/beta power change 0.088 dB, eligible=True
+35 Hz: predicted / empirical RMS 1.777% / 1.643%, worst alpha/beta power change 0.096 dB, eligible=True
+40 Hz: predicted / empirical RMS 1.649% / 1.652%, worst alpha/beta power change 0.098 dB, eligible=True
+45 Hz: predicted / empirical RMS 1.583% / 1.500%, worst alpha/beta power change 0.096 dB, eligible=True
+50 Hz: predicted / empirical RMS 1.696% / 1.637%, worst alpha/beta power change 0.096 dB, eligible=False
+55 Hz: predicted / empirical RMS 1.403% / 1.322%, worst alpha/beta power change 0.095 dB, eligible=True
+60 Hz: predicted / empirical RMS 1.357% / 1.263%, worst alpha/beta power change 0.094 dB, eligible=False
+65 Hz: predicted / empirical RMS 1.314% / 1.315%, worst alpha/beta power change 0.094 dB, eligible=True
+70 Hz: predicted / empirical RMS 1.318% / 1.282%, worst alpha/beta power change 0.094 dB, eligible=True
+75 Hz: predicted / empirical RMS 1.235% / 1.194%, worst alpha/beta power change 0.093 dB, eligible=True
+80 Hz: predicted / empirical RMS 1.226% / 1.171%, worst alpha/beta power change 0.093 dB, eligible=True
+85 Hz: predicted / empirical RMS 1.228% / 1.166%, worst alpha/beta power change 0.093 dB, eligible=True
+90 Hz: predicted / empirical RMS 1.203% / 1.096%, worst alpha/beta power change 0.092 dB, eligible=True
+95 Hz: predicted / empirical RMS 1.266% / 1.161%, worst alpha/beta power change 0.092 dB, eligible=True
+PASS eesm19_psd.csv (16,384 rows)
+PASS eesm19_psd_validation.csv (8 rows)
+PASS eesm19_frequency_scan.csv (258 rows)
+PASS eesm19_frequency_folds.csv (108 rows)
+PASS eesm19_frequency_scan.svg (SVG structure)
+Eligible calibrated comparison minimum: 90 Hz, 1.2029% predicted RMS.
+PASS stage4_decision.csv (18 rows)

@@ -4,7 +4,7 @@
 
 The [five-page review draft](BRICD_Overleaf_Draft.pdf) incorporates the independent red-team findings. Page 2 shows the sense terminals and shared front end. Page 3 reports the retained boxcar's adverse beta-band result. Page 5 compares each cutoff, distinguishes the development ranking from the waveform simulation, and gives the EEG cost per two-second cycle. [Editable source](BRICD_Overleaf_Draft.tex) · [Review decisions](../docs/stage9_red_team_response.md)
 
-Import [the revised draft ZIP](BRICD_Overleaf_Draft.zip) as a private Overleaf project, use XeLaTeX, and verify the downloaded PDF. Its six inputs include the complete schematic in main.tex and four vector plots. The local proof compiled from the extracted ZIP. All five A4 pages, all nine citations and the printed results passed the audit. [Local layout audit](.preview/owner-review/audit.txt)
+Import [the revised draft ZIP](BRICD_Overleaf_Draft.zip) as a private Overleaf project, use XeLaTeX, and verify the downloaded PDF. Its six inputs include the complete schematic in main.tex and four vector plots. The local proof compiled from the extracted ZIP. All five A4 pages, all nine citations and the printed results passed the audit. [Local layout audit](../results/verification/owner-review-layout.txt)
 
 | Revised draft artifact | SHA-256 |
 |---|---|

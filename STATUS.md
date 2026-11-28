@@ -1,5 +1,19 @@
 # BRICD ear-EEG status
 
+## 28 November 2026, 12:29 IST | Stage 9.5 public repository and Windows update command
+
+The owner authorized public release. Created [Kalash4152/bricd-ear-eeg](https://github.com/Kalash4152/bricd-ear-eeg) through the GitHub API with public visibility. The repository includes the engineering history and tags, source, HDL, configurations, tables, four review PDFs, two Overleaf source packages, verification logs and review decisions. The final Overleaf PDF still requires intake and page verification. The existing private folders and course archive stay local.
+
+From the root, run the Windows command below to test, commit and push project updates. It also rebuilds the draft PDF and ZIP when their inputs change. The archived baseline verifier passed. A scratch run tested report regeneration and an unchanged second run. The local release audit checked 244 historical and staged blobs for restricted paths and common credential patterns and verified the six members of each import ZIP. Evidence is in results/local/github, with report and numerical checks in results/verification. Next step after pushing is anonymous verification of main, both tags and the PDF and ZIP bytes.
+
+~~~
+.\update-github.cmd
+~~~
+
+## 28 November 2026, 12:22 IST | Stage 10.4 Overleaf download intake
+
+Checked the Windows Downloads folder, Desktop, Documents, OneDrive and local chat attachments. The BRICD PDF in Downloads has the same SHA-256 as the archived pre-review draft. The owner-review PDF has SHA-256 5d2583f503149e44f0ece4d68e192756d2ab4520583fbc6c9a92520c61187ede. Compared normalized text page by page using bundled Python and pypdf. See results/local/stage10/download-candidate-check.txt. Await the current Overleaf export or its exact local path, then compare all five pages, render and save the verified original bytes to report/Kalash_Bheda_Submission.pdf.
+
 ## 28 November 2026, 11:46 IST | Stage 9 owner-review freeze and Stage 10 final local proof
 
 - Polished the title block, clarified the signal-model introduction and defined the calibration table metric. [Read the draft](report/BRICD_Overleaf_Draft.pdf). The scientific results are those traced in [the independent review response](docs/stage9_red_team_response.md). Local release tag for this version is `bricd-owner-review-v1`.

@@ -1,0 +1,6 @@
+PASS page 1 A4 and all expected text
+PASS page 2 A4 and all expected text
+PASS page 3 A4 and all expected text
+PASS page 4 A4 and all expected text
+PASS page 5 A4 and all expected text
+PASS package, authoring inputs, all nine citation keys and TeX log

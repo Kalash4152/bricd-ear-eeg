@@ -1,0 +1,17 @@
+Wrote 90 matched participant-level comparisons and 30 pooled rows.
+PASS stage8_replay.csv (90 rows)
+PASS stage8_replay_summary.csv (30 rows)
+PASS 25hz_n100: 2,672 valid I/Q pairs, 4,959 clocks, 2 multipliers
+PASS 25hz_n200: 4,872 valid I/Q pairs, 9,307 clocks, 2 multipliers
+PASS 25hz_n400: 9,272 valid I/Q pairs, 18,019 clocks, 2 multipliers
+PASS 25hz_n99: 2,650 valid I/Q pairs, 4,917 clocks, 2 multipliers
+PASS 90hz_n100: 3,152 valid I/Q pairs, 5,471 clocks, 2 multipliers
+PASS 90hz_n200: 5,352 valid I/Q pairs, 9,835 clocks, 2 multipliers
+PASS 90hz_n400: 9,752 valid I/Q pairs, 18,545 clocks, 2 multipliers
+PASS 90hz_n99: 3,130 valid I/Q pairs, 5,429 clocks, 2 multipliers
+PASS 25hz_n100_forced_product: 2,672 valid I/Q pairs, 4,959 clocks, 2 multipliers
+PASS 90hz_n100_forced_product: 3,152 valid I/Q pairs, 5,471 clocks, 2 multipliers
+stage8_rtl_verification.csv simulator provenance (report only): archived Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b); regenerated Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)
+PASS stage8_rtl_verification.csv (10 rows)
+PASS stage8_rtl_resources.csv (10 rows)
+PASS stage8_rtl_reference_checks.csv (2 rows)

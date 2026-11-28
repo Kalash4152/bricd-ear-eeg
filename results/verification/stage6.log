@@ -1,0 +1,18 @@
+25 Hz N=100: frozen Q/R=0.00025, ENBW=1.40002 Hz
+25 Hz N=200: frozen Q/R=0.0002, ENBW=1.25077 Hz
+25 Hz N=400: frozen Q/R=5e-05, ENBW=0.62510 Hz
+90 Hz N=100: frozen Q/R=0.0001, ENBW=0.88397 Hz
+90 Hz N=200: frozen Q/R=0.0001, ENBW=0.88391 Hz
+90 Hz N=400: frozen Q/R=5e-05, ENBW=0.62500 Hz
+25 Hz N=100: selected boxcar for held-out
+90 Hz N=100: selected boxcar for held-out
+Saved 4944 scored tracker runs and 192 summary rows.
+PASS stage6_fixed_bandwidth.csv (18 rows)
+PASS stage6_kalman_tuning.csv (108 rows)
+PASS stage6_kalman_frozen.csv (6 rows)
+PASS stage6_white_scaling.csv (6 rows)
+PASS stage6_colored_psd.csv (6 rows)
+PASS stage6_motion_records.csv (4,944 rows)
+PASS stage6_motion_summary.csv (192 rows)
+PASS stage6_decision.csv (8 rows)
+PASS stage6_tradeoff.svg (SVG structure)
