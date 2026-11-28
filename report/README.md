@@ -4,18 +4,18 @@
 
 [Read the five-page report](Kalash_Bheda_Submission.pdf). The downloaded PDF passed its content, results and layout checks. [Page-by-page review](../docs/stage10_export_review.md)
 
-This export predates the calibration-table correction. The current proof and ZIP below contain the revision. Page 5 separates pre-ADC and post-ADC errors and identifies the latter as a single undithered realization. The revised proof passed the five-page check. A fresh Overleaf export is pending.
+The final Overleaf download matches the source package below. Page 5 separates pre-ADC and post-ADC errors and identifies the latter as a single undithered realization. The submission PDF is the original download, with SHA-256 `05ee9b132b1e3c7cc8466d94a989ef821af345d527762bf303cdd4688f77edb4`.
 
-## Overleaf review draft, 28 November 2026
+## Final Overleaf source package, 28 November 2026
 
 The [five-page review draft](BRICD_Overleaf_Draft.pdf) incorporates the independent red-team findings. Page 2 shows the sense terminals and shared front end. Page 3 reports the retained boxcar's adverse beta-band result. Page 5 compares each cutoff, distinguishes the development ranking from the waveform simulation, and gives the EEG cost per two-second cycle. [Editable source](BRICD_Overleaf_Draft.tex) · [Review decisions](../docs/stage9_red_team_response.md)
 
-Import [the revised draft ZIP](BRICD_Overleaf_Draft.zip) as a private Overleaf project, use XeLaTeX, and verify the downloaded PDF. Its six inputs include the complete schematic in main.tex and four vector plots. The local proof compiled from the extracted ZIP. All five A4 pages, all nine citations and the printed results passed the audit. [Local layout audit](../results/verification/owner-review-layout.txt)
+Import [the final source ZIP](BRICD_Overleaf_Draft.zip) as a private Overleaf project and compile with XeLaTeX. Its six inputs include the complete schematic in main.tex and four vector plots. A clean local build from that ZIP passed the five-page A4 check, including the numbered equations, ordered citations and calibration table. [Current verification checkpoint](../STATUS.md)
 
 | Revised draft artifact | SHA-256 |
 |---|---|
-| `BRICD_Overleaf_Draft.pdf` | `3a4c4bdc8e24cd80139e84e798a95722bfe4e061cccddbf4d72633c70145a301` |
-| `BRICD_Overleaf_Draft.zip` | `6e650f66fba0f3d2480c992e1393af5e708753372bf9ee6b52a4a0d3b1014fa5` |
+| `BRICD_Overleaf_Draft.pdf` | `e5cdcdc70c02d18b5e1a0cbf4c0cdb1e9a59aa5c81b569c4289d4b5120a7c0c1` |
+| `BRICD_Overleaf_Draft.zip` | `dbeef5c1e5c03031ba30a06a340e490452525926975d0ae34259f28a327a05f1` |
 
 ## Frozen Stage 9 review
 

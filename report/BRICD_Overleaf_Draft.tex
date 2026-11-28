@@ -29,15 +29,15 @@
 
 \section*{1. Signal model}
 
-Can a small injected current track contact changes while the same electrodes record EEG? The measured voltage identifies the impedance of the complete ear--tissue--return path. Adding $20\,\kohm$ at the return produces the same voltage change as adding $20\,\kohm$ at the ear. If the contact changes slowly over one probe cycle, the input voltage is
-\begin{align*}
-  i_p(t) &= I_p\cos(2\pi f_0t),\\
+Can a small injected current track contact changes during EEG recording? We check the lock-in against a sine fit, quantify the errors, and test switched calibration. The voltage measures the full ear--tissue--return path. Adding $20\,\kohm$ at either contact gives the same voltage change. For slow contact changes over one probe cycle,
+\begin{align}
+  i_p(t) &= I_p\cos(2\pi f_0t),\notag\\
   x(t) &= I_p\operatorname{Re}\!\left\{Z_{\mathrm{path}}(f_0,t)e^{j2\pi f_0t}\right\}
-       +v_{\mathrm{EEG}}(t)+v_{\mathrm{motion}}(t) \\
-       &\phantom{={}}+v_{\mathrm{hum}}(t)+v_{\mathrm{offset}}(t)+v_{\mathrm{amp}}(t).
-\end{align*}
+       +v_{\mathrm{EEG}}(t)+v_{\mathrm{motion}}(t) \notag\\
+       &\phantom{={}}+v_{\mathrm{hum}}(t)+v_{\mathrm{offset}}(t)+v_{\mathrm{amp}}(t).\label{eq:signal}
+\end{align}
 
-\textbf{Circuit assumptions.} A series resistance $R_s$ and parallel $R_p$--$C$ branch represent the ear contact. The two-contact montage includes tissue and the return contact, modeled together as a known resistance $Z_{\rm return}$.
+\textbf{Circuit assumptions.} The ear contact has a series resistance $R_s$ and a parallel $R_p$--$C$ branch. Tissue and the return contact contribute a known resistance $Z_{\rm return}$.
 \begin{align*}
   Z_{\mathrm{ear}}(f) &= R_s + \frac{R_p}{1+j2\pi fR_pC},\\
   Z_{\mathrm{path}}(f) &= Z_{\mathrm{ear}}(f)+Z_{\mathrm{return}}(f).
@@ -54,12 +54,13 @@ Tissue and return $Z_{\mathrm{return}}$ & $20\,\kohm$ \\
 Probe frequency and peak current & $25\,\mathrm{Hz}$ and $1\,\mathrm{nA}$ \\
 Sampling rate and averaging window & $500\,\mathrm{Hz}$ and $100$ samples \\
 \bottomrule
-\end{tabular}
+\end{tabular}\par
+{\footnotesize Table 1. Circuit and acquisition settings for the 25 Hz benchmark.}
 \end{center}
 
 Kappel and Kidmose measured dry ear-canal group means of $1.2\,\mathrm{M}\Omega$ and $230\,\kohm$ at low and high frequencies, with SDs of $1.4\,\mathrm{M}\Omega$ and $220\,\kohm$~\cite{kappel}. The benchmark values are illustrative.
 
-\textbf{Recorded-data intake.} Both EESM19 scorers marked the selected 30 s windows as Wake~\cite{eesm19}. The screen used linearly detrended, spatially average-referenced ELA samples from two development participants. Three others were held out. The native hardware filters are unspecified. High-frequency roll-off, if present, could favor higher probes in the ranking.
+\textbf{Recorded EEG.} Both EESM19 scorers marked each 30 s window as Wake~\cite{eesm19}. We linearly detrended the spatially average-referenced ELA ear channel. Two participants informed frequency selection and three were held out. Unspecified hardware roll-off could favor higher probes.
 
 \textbf{Nominal ranking.} The 75--95 Hz candidates give a 1.203--1.266\% predicted RMS plateau. The pooled minimum is 90 Hz. The two participants' minima are 90 and 85 Hz. At 90 Hz, a $\pm5\%$ cutoff tolerance leaves 17.953--19.028\% bias with nominal correction.
 
@@ -68,7 +69,7 @@ Kappel and Kidmose measured dry ear-canal group means of $1.2\,\mathrm{M}\Omega$
 \newpage
 \section*{2. I/Q demodulation}
 
-Let $\theta=2\pi f_0t$ and let the probe contribution be $A\cos(\theta+\phi)$ with $A=I_p|Z_{\mathrm{path}}|$. Mixing with positive cosine and sine gives
+Over a window with nearly constant impedance, the probe term in Eq.~\eqref{eq:signal} is $A\cos(\theta+\phi)$, where $\theta=2\pi f_0t$ and $A=I_p|Z_{\mathrm{path}}|$. Mixing with positive cosine and sine gives
 \begin{align*}
   A\cos(\theta+\phi)\cos\theta
     &= \frac{A}{2}\big[\cos\phi+\cos(2\theta+\phi)\big],\\
@@ -76,12 +77,12 @@ Let $\theta=2\pi f_0t$ and let the probe contribution be $A\cos(\theta+\phi)$ wi
     &= \frac{A}{2}\big[-\sin\phi+\sin(2\theta+\phi)\big].
 \end{align*}
 Low-pass averaging over an integer number of probe cycles removes the $2f_0$ terms, leaving $I=A\cos\phi/2$ and $Q=-A\sin\phi/2$. Thus
-\begin{align*}
+\begin{align}
   \widehat Z_{\mathrm{path}} &= \frac{2(I-jQ)}{I_p}, &
-  \widehat Z_{\mathrm{ear}} &= \widehat Z_{\mathrm{path}}-Z_{\mathrm{return}},\\
+  \widehat Z_{\mathrm{ear}} &= \widehat Z_{\mathrm{path}}-Z_{\mathrm{return}},\label{eq:lockin}\\
   |\widehat Z_{\mathrm{path}}| &= \frac{2\sqrt{I^2+Q^2}}{I_p}, &
-  \angle\widehat Z_{\mathrm{path}} &= \operatorname{atan2}(-Q,I).
-\end{align*}
+  \angle\widehat Z_{\mathrm{path}} &= \operatorname{atan2}(-Q,I).\notag
+\end{align}
 
 \textbf{Noise-free check.} With the front end bypassed, 100 samples span five cycles at 25 Hz. An independent fit to $a\cos\theta+b\sin\theta+c$ gives the phasor $a-jb$. Divide by peak current for the path, then subtract the return before taking ear magnitude and phase.
 
@@ -96,10 +97,11 @@ Ear phase (${}^\circ$) & $-28.148387$ & $-28.148387$ & $-28.148387$ \\
 Path magnitude (\kohm) & 399.703226 & 399.703226 & 399.703226 \\
 Path phase (${}^\circ$) & $-26.795775$ & $-26.795775$ & $-26.795775$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}\par
+{\footnotesize Table 2. Noise-free impedance recovery at 25 Hz.}
 \end{center}
 
-Both estimates agree with the circuit to the precision shown. A reversed quadrature sign would preserve magnitude and reverse phase.
+In Table 2 both estimates agree with the circuit to the precision shown. A reversed quadrature sign would preserve magnitude and reverse phase.
 
 \begin{center}
 \normalsize
@@ -128,12 +130,12 @@ Both estimates agree with the circuit to the precision shown. A reversed quadrat
 $\operatorname{var}(\widehat A)\ge 2\sigma^2/N$ and
 $\operatorname{var}(\widehat\phi)\ge 2\sigma^2/(NA^2)$ for $A>0$. The polar estimate approaches these bounds at high SNR. Phase is undefined at zero amplitude.
 
-\textbf{RTL.} At 25 and 90 Hz with $N=100$, the coherent buffer used 2,000 versus 7,200 history bits. Icarus matched 46,676 valid I/Q pairs across ten configurations. Artix-7 mapping used two versus six DSP48E1 cells.
+\textbf{RTL.} At 25 and 90 Hz the reference repeats after $N=100$ samples, so we can use the current phase to reconstruct outgoing I/Q products. Storing raw samples cuts history from 7,200 to 2,000 bits. Icarus matched 46,676 I/Q pairs. Artix-7 mapping used two versus six DSP48E1 cells.
 
 \newpage
 \section*{3. Suitability and estimation error}
 
-The lock-in translates the coherent probe and nearby EEG to baseband. Low-pass averaging retains the probe and attenuates components farther from it. EEG inside the translated passband still contributes to the recovered phasor.
+The lock-in moves the coherent probe to DC. An EEG component at $f_0+\Delta f$ appears at $\Delta f$ after mixing, so low-pass averaging attenuates components farther from the probe. EEG inside the translated passband still contributes to Eq.~\eqref{eq:lockin}.
 
 \textbf{Low SNR.} At small $A$ the fitted magnitude is positively biased, with $\operatorname{E}|\widehat V|^2=A^2+4\sigma^2/N$. At $A/s=2,3,5$ for coordinate SD $s$, Rician predictions gave biases of 13.62\%, 5.75\% and 2.02\%. Simulation gave 13.52\%, 5.76\% and 2.02\%.
 
@@ -179,11 +181,11 @@ With hypothetical slow-drifting 60 Hz hum at 10 mV input peak, prior-window fitt
 \section*{5. Going Beyond}
 
 \textbf{Principle.} Switch one front end between the electrode-path voltage and the voltage across a calibrated $200\,\kohm$ series current shunt. With a common excitation phasor $i_p$ and transfer $G$ in both slots,
-\[
+\begin{equation}
   V_x=G i_p Z_{\rm path},\qquad V_r=G i_p R_r,\qquad
-  \widehat Z_{\rm path}=R_r\,V_x/V_r .
-\]
-Common gain and phase cancel. A change in gain or current between slots biases the ratio. Ear-only inference still requires a known return.
+  \widehat Z_{\rm path}=R_r\,V_x/V_r .\label{eq:switched}
+\end{equation}
+Common gain and phase cancel in Eq.~\eqref{eq:switched}. Gain or current drift between slots biases the ratio. Ear-only inference requires a known return.
 
 \begin{center}
 \small
@@ -198,33 +200,35 @@ Actual cutoff & Nominal & Switched & Nominal & Switched \\
 105 Hz & 13.071\% & $<0.00003\%$ & 13.005\% & 0.173\% \\
 \bottomrule
 \end{tabular}\par
-{\footnotesize Simulated relative complex path error at a 75 Hz probe. ADC columns show a single undithered realization.}
+{\footnotesize Table 3. Simulated relative complex path error at a 75 Hz probe. ADC columns show a single undithered realization.}
 \end{center}
 
-The error is $100|\widehat Z_{\rm path}-Z_{\rm path}|/|Z_{\rm path}|$. Switching cancels the common cutoff error before quantization. At the design cutoff both analog errors are negligible. The ADC residuals depend on the waveform's alignment with the converter codes. The largest switched phase error in this run was $0.0714^\circ$.
+Table 3 reports $100|\widehat Z_{\rm path}-Z_{\rm path}|/|Z_{\rm path}|$. At 95 Hz cutoff, switching cuts pre-ADC error from 14.682\% to below 0.00003\%. Both analog errors are negligible at 100 Hz. The ADC residuals depend on code alignment, with up to $0.0714^\circ$ switched phase error in this run.
 
-\textbf{Which probe?} The worked benchmark is 25 Hz. On two Wake records, predicted path RMS error was lowest at 90 Hz with known calibration (1.203\%), at 15 Hz with uncertain cutoff and nominal correction (3.760\%), and at 75 Hz with switching and bounded slot mismatch (1.353\% versus 1.374\% at 80 Hz). Three paired 10 s blocks favored 80, 75 and 65 Hz. We propose testing 75 Hz against 80 Hz on the same hardware and recordings.
+\textbf{Which probe?} The worked benchmark is 25 Hz. On two Wake records, predicted path RMS error was lowest at 90 Hz with known calibration (1.203\%), at 15 Hz with uncertain cutoff and nominal correction (3.760\%), and at 75 Hz with switching and bounded slot mismatch (1.353\% versus 1.374\% at 80 Hz). Three paired 10 s blocks favored 80, 75 and 65 Hz.
 
 \textbf{Coverage and hardware cost.} The 0.5 dB screen used uninterrupted EEG. Every 2 s, one 200 ms reference slot and two 80 ms guards mask 360 ms of EEG (18\%). Refilling the path window extends the interval without a fresh estimate to 558 ms (27.9\%). EEG preservation with these gaps remains untested. The shunt adds thermal noise and needs 0.20 mV extra peak compliance at 1 nA. Bench tests should measure loading, charge injection and added power.
 
-\textbf{A 1 kHz precedent.} BRICD placed its driven-right-leg probe outside the 0.5--40 Hz EEG band and used analog I/Q to track relative impedance mismatch~\cite{biocas}. A related I/Q ASIC is listed as accepted at ICM~\cite{icm}. This example circuit gives $53.07\,\kohm$ at 1 kHz and $381.96\,\kohm$ at 25 Hz. The 500 sample/s benchmark would need a separate carrier path or faster sampling at 1 kHz.
+\textbf{A 1 kHz precedent.} BRICD's out-of-band driven-right-leg probe tracks relative impedance mismatch using analog I/Q~\cite{biocas}. A related ASIC targets I/Q extraction~\cite{icm}. The model ear impedance drops from $381.96\,\kohm$ at 25 Hz to $53.07\,\kohm$ at 1 kHz. A 500 sample/s system needs a separate carrier path or faster sampling for 1 kHz.
+
+\textbf{Next experiment.} Compare 75 and 80 Hz on the same hardware and input recordings. Measure path error against a known load and EEG loss across the switching gaps.
 
 \begingroup\footnotesize
 \setlength{\parskip}{0pt}
 \begin{thebibliography}{9}
 \setlength{\itemsep}{0pt}
-\bibitem{xu2023}
-Y.~Xu et al., ``In-ear integrated sensor array for the continuous monitoring of brain activity and of lactate in sweat,'' \emph{Nature Biomedical Engineering}, vol.~7, pp.~1307--1320, 2023. doi: 10.1038/s41551-023-01095-1. Extended Data Fig.~6.
+\bibitem{kappel} S.~L. Kappel and P.~Kidmose, Study of impedance spectra for dry and wet EarEEG electrodes, EMBC, 2015. doi: 10.1109/EMBC.2015.7319063.
 \bibitem{eesm19}
 K.~B.~Mikkelsen et al., ``Ear-EEG sleep monitoring data sets,'' \emph{Scientific Data}, vol.~12, art.~301, 2025. doi: 10.1038/s41597-025-04579-8. OpenNeuro release ds005185 v1.0.2.
-\bibitem{iec60601}
-IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, ed.~3.2, Table~3, clause~8.7.4.8 and Figure~19. See also IEC 80601-2-26:2019+AMD1:2024 for electroencephalographs.
-\bibitem{kappel} S.~L. Kappel and P.~Kidmose, Study of impedance spectra for dry and wet EarEEG electrodes, EMBC, 2015. doi: 10.1109/EMBC.2015.7319063.
-\bibitem{biocas} L.~Atapattu et al., A dry-contact ear-EEG system with continuous electrode-skin impedance mismatch monitoring for motion artifact cancellation using DRL stimulus, BioCAS, 2026. \href{https://arxiv.org/abs/2609.02777v1}{arXiv:2609.02777v1}.
-\bibitem{icm} I.~Nethmal et al., An open-source CMOS ASIC for I/Q based electrode-skin impedance mismatch extraction, ICM 2026, accepted (\href{https://www.thebricd.org/}{BRICD publications listing}).
 \bibitem{ti} Texas Instruments, \emph{ADS1299-x Low-Noise, 4-, 6-, 8-Channel, 24-Bit ADC}, SBAS499C, Table~4 and Eq.~7.
 \bibitem{xu2011} J.~Xu et al., A 160 $\mu$W 8-channel active electrode system for EEG monitoring, IEEE TBioCAS. doi: 10.1109/TBCAS.2011.2170985.
 \bibitem{epson} Seiko Epson, \emph{SG-210STF 48.000000 MHz Y crystal oscillator}, X1G0041710369.
+\bibitem{iec60601}
+IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, ed.~3.2, Table~3, clause~8.7.4.8 and Figure~19. See also IEC 80601-2-26:2019+AMD1:2024 for electroencephalographs.
+\bibitem{xu2023}
+Y.~Xu et al., ``In-ear integrated sensor array for the continuous monitoring of brain activity and of lactate in sweat,'' \emph{Nature Biomedical Engineering}, vol.~7, pp.~1307--1320, 2023. doi: 10.1038/s41551-023-01095-1. Extended Data Fig.~6.
+\bibitem{biocas} L.~Atapattu et al., A dry-contact ear-EEG system with continuous electrode-skin impedance mismatch monitoring for motion artifact cancellation using DRL stimulus, BioCAS, 2026. \href{https://arxiv.org/abs/2609.02777v1}{arXiv:2609.02777v1}.
+\bibitem{icm} I.~Nethmal et al., An open-source CMOS ASIC for I/Q based electrode-skin impedance mismatch extraction, ICM 2026, accepted (\href{https://www.thebricd.org/}{BRICD publications listing}).
 \end{thebibliography}
 \endgroup
 

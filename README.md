@@ -4,7 +4,7 @@ A coherent lock-in estimates the impedance seen between two ear-EEG measurement 
 
 **[Read the five-page Overleaf report](report/Kalash_Bheda_Submission.pdf)** · [Download the Overleaf project](report/BRICD_Overleaf_Draft.zip) · [Inspect the evidence behind each claim](docs/claims.md)
 
-The supplied Overleaf export passed the [five-page assignment and numerical audit](docs/stage10_export_review.md). Its source is preserved at [bricd-owner-review-v1](https://github.com/Kalash4152/bricd-ear-eeg/tree/bricd-owner-review-v1). The [corrected local proof](report/BRICD_Overleaf_Draft.pdf) and current project ZIP distinguish analog calibration from the single undithered ADC run on page 5. A fresh Overleaf export of that revision is pending.
+The final Overleaf export matches the current project source and passed the [five-page assignment and numerical audit](docs/stage10_export_review.md). Page 5 distinguishes analog calibration from the single undithered ADC run. The [local proof](report/BRICD_Overleaf_Draft.pdf) provides a separately reproducible build from the ZIP.
 
 | Evidence | What the study found |
 |---|---|

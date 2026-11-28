@@ -1,5 +1,29 @@
 # BRICD ear-EEG status
 
+## 28 November 2026, 22:35 IST | Stage 10.4 final GitHub package and learner’s guide
+
+Prepared the verified Overleaf PDF, corrected source ZIP, matching TeX and local proof, both READMEs, the page-by-page review and this checkpoint for publication using `.\update-github.cmd`. Before publishing, verified the PDF and ZIP hashes recorded below and checked that the ZIP's main.tex matches the live source. The submission artifact is the verified Overleaf download. Formal delivery remains with the owner.
+
+Rebuilt the private learner’s guide using bundled Python with `-X utf8 results/local/viva-guide/build_guide.py`. The plain-language walkthrough follows the five submission pages and includes the twelve Table 3 values and bounds, the ADC rounding explanation, the tracker decision, and the paired 75/80 Hz bench proposal. Rendered with Microsoft Word `ExportAsFixedFormat` and `pdftoppm -r 108 -png`. Checked all 22 pages, the five embedded illustrations, the report-page mapping, all calibration rows, both signed clean phases, and the frequency and timing figures. The guide and render audit are in the ignored local paths. Guide SHA-256 is `74e3878cd06fb9074d170f2e9932f7d8b03e4f07972dd3b7c5c6be871c2934db`.
+
+## 28 November 2026, 22:31 IST | Stage 10.4 final Overleaf export verified
+
+The owner supplied the updated Overleaf download, `BRICD_Overleaf_Draft (2).pdf`. `pdfinfo` reports Kalash Bheda, pdfTeX 1.40.29 and five A4 pages. Compared extracted text page by page with the final local proof. Visually checked the rendered layout and equation glyphs with `pdftoppm -r 124 -png` in `report/.preview/final-overleaf-export`. Verified the three equation references, four plots, nine citations, the two signed 25 Hz phases and the twelve calibration values and bounds from `results/stage9_calibration_switch.csv`.
+
+Copied the download to [Kalash_Bheda_Submission.pdf](report/Kalash_Bheda_Submission.pdf). `Get-FileHash` confirmed the copy matches the download byte for byte, SHA-256 `05ee9b132b1e3c7cc8466d94a989ef821af345d527762bf303cdd4688f77edb4`. The final source ZIP matches the LaTeX supplied by the owner. [Page-by-page review](docs/stage10_export_review.md). The checked PDF is ready for the owner's formal submission.
+
+## 28 November 2026, 22:28 IST | Stage 10.4 Overleaf source paste verified
+
+The owner supplied the LaTeX pasted into Overleaf. `Get-FileHash` gave the same SHA-256 for the attachment and `report/BRICD_Overleaf_Draft.tex`: `d18ac5b2c38685b6c3e1b75144390990576c3f488ba3c760b813c922f7e16516`. Python confirmed the 235-line texts match and `main.tex` inside the final ZIP is byte-identical. `pdfinfo report/BRICD_Overleaf_Draft.pdf` reports five A4 pages. No updated Overleaf PDF was supplied or found in Downloads under the expected names. Next step is the Overleaf PDF export check and intake as `Kalash_Bheda_Submission.pdf`.
+
+## 28 November 2026, 21:41 IST | Stage 10.4 final source package
+
+Reviewed the seven-page reference manuscript again for presentation features applicable to the five-page brief. Added a roadmap, numbered equations and tables, first-mention citation ordering, and the reason coherent phase permits a smaller FPGA history buffer. The design comparisons use matched conditions and state why each choice follows. Going Beyond closes with a bench comparison of the 75 and 80 Hz candidates, measuring path error against a known load and EEG loss during switching.
+
+Rebuilt with `python -c "from scripts.update_github import refresh_report; refresh_report()"`. Extracted `report/BRICD_Overleaf_Draft.zip` into `report/.preview/final-submission/delivery` using `Expand-Archive`. Ran `tectonic --only-cached --keep-logs main.tex`, `pdfinfo main.pdf`, and `pdftoppm -r 120 -png main.pdf page` from the extracted directory. Verified all five A4 page images, four plots, the circuit schematic, all three equation references, nine ordered citations, and the twelve calibration table cells against `results/stage9_calibration_switch.csv`. The local proof and clean build have matching extracted text. The ZIP contains the exact live source, four matching vector figures and their font notice. `python -m unittest discover -s tests` passed 27/27 and `python -m src.verify_results --check-archive` passed all ten archived result comparisons.
+
+The [final source ZIP](report/BRICD_Overleaf_Draft.zip) has SHA-256 `dbeef5c1e5c03031ba30a06a340e490452525926975d0ae34259f28a327a05f1`. The [matching local proof](report/BRICD_Overleaf_Draft.pdf) has SHA-256 `e5cdcdc70c02d18b5e1a0cbf4c0cdb1e9a59aa5c81b569c4289d4b5120a7c0c1`. Next step is compilation in Overleaf and verification of the updated download as `Kalash_Bheda_Submission.pdf`. The PDF currently at that path is the earlier verified Overleaf export.
+
 ## 28 November 2026, 21:31 IST | Stage 10.4 editorial follow-up
 
 Applied the owner's requested presentation approach across the five pages. The opening introduces the measurement problem. The schematic follows both sensed voltages. The held-out comparison gives the strongest competing tracker result and the cost that determined selection. Page 4 compares the two current ceilings directly. Page 5 proposes a paired 75/80 Hz experiment. The private comparison and page-specific rationale are in `docs/local/NICE_and_BRICD_paper_review.md`.
