@@ -1,5 +1,7 @@
 # Stage 9 release preparation
 
+The successor owner-review snapshot is tagged `bricd-owner-review-v1`. Its report source is `report/BRICD_Overleaf_Draft.tex`. The [current draft](../report/BRICD_Overleaf_Draft.pdf) and [private Overleaf import](../report/BRICD_Overleaf_Draft.zip) correspond to this successor. The original tag and archive described below document the earlier proof.
+
 The release candidate is a local source snapshot under tag `bricd-stage9-review`. The owner can inspect [the five-page report](../report/BRICD_Stage_9_Review.pdf), the [frozen evidence index](stage9_evidence.md), and the tagged source together. The tag covers the report TeX, graphics, code, HDL, settings, tests, generated results, and acquisition and reproduction instructions. The local [source snapshot ZIP](../results/local/stage9-release/BRICD_Source_Stage_9.zip) comes from `git archive --format=zip --output=results/local/stage9-release/BRICD_Source_Stage_9.zip bricd-stage9-review`. The separate [Overleaf ZIP](../report/BRICD_Overleaf_Source.zip) carries `main.tex`, four vector graphics and their font notice.
 
 ## Release contents and rights review

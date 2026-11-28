@@ -1,5 +1,7 @@
 # BRICD report audit and viva notes
 
+**Owner-review copy, 28 November.** Use the [completed five-page draft](../report/BRICD_Overleaf_Draft.pdf). Its sense schematic and RTL evidence are on page 2, the held-out beta failures are on page 3, and page 5 pairs the three cutoffs and states the switched EEG gaps. The audit below refers to the earlier frozen proof. [Detailed review and evidence](stage9_red_team_response.md)
+
 Reviewed on 27 November 2026 IST. The evidence map follows the revised `report/main.tex`, with checks on the added noise bound, tracker replay and hum comparison. The final local proof rebuilt from the extracted source ZIP has five A4 pages and SHA-256 `3be0c385d29d6b19cac9871ffdc0d61cc433d291dc5619d1fe7425f42e01a600`. Check the Overleaf export against this source and evidence revision. [Final local proof](../report/BRICD_Stage_9_Review.pdf) · [Build and export record](../report/README.md)
 
 ## 10.2 Assignment and evidence map

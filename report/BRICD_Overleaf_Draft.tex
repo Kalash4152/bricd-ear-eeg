@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=21mm]{geometry}
+\usepackage[hmargin=21mm,vmargin=18mm]{geometry}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -8,11 +8,11 @@
 \hypersetup{
   pdftitle={Tracking Ear Electrode Impedance with In-Phase and Quadrature Detection},
   pdfauthor={Kalash Bheda},
-  pdfsubject={BRICD review draft}
+  pdfsubject={Ear-EEG electrode impedance tracking}
 }
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.45em}
+\setlength{\parskip}{0.40em}
 \newcommand{\ueeg}{\ensuremath{\mu\mathrm{V}}}
 \newcommand{\kohm}{\ensuremath{\mathrm{k}\Omega}}
 \newcommand{\reportfigure}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
@@ -24,12 +24,12 @@
 \begin{center}
   {\LARGE\bfseries Tracking Ear Electrode Impedance with In-Phase and Quadrature Detection\par}
   \vspace{0.55em}
-  Kalash Bheda \quad {\small Review draft, 28 November 2026}
+  Kalash Bheda \quad {\small 28 November 2026}
 \end{center}
 
 \section*{1. Signal model}
 
-The probe voltage encodes the complex path impedance. For a contact that changes slowly over one probe cycle, the input voltage is
+The injected current and measured voltage identify the impedance of the complete ear--tissue--return path. Adding $20\,\kohm$ at the return produces the same terminal voltage change as adding $20\,\kohm$ at the ear. Assuming the contact changes slowly over one probe cycle, the input voltage is
 \begin{align*}
   i_p(t) &= I_p\cos(2\pi f_0t),\\
   x(t) &= I_p\operatorname{Re}\!\left\{Z_{\mathrm{path}}(f_0,t)e^{j2\pi f_0t}\right\}
@@ -57,7 +57,7 @@ Sampling rate and averaging window & $500\,\mathrm{Hz}$ and $100$ samples \\
 \end{tabular}
 \end{center}
 
-Any change in the return contributes the same complex error to the inferred ear contact. Kappel and Kidmose measured dry ear-canal group means of $1.2\,\mathrm{M}\Omega$ and $230\,\kohm$ at low and high frequencies, with SDs of $1.4\,\mathrm{M}\Omega$ and $220\,\kohm$~\cite{kappel}. The benchmark values are illustrative.
+Kappel and Kidmose measured dry ear-canal group means of $1.2\,\mathrm{M}\Omega$ and $230\,\kohm$ at low and high frequencies, with SDs of $1.4\,\mathrm{M}\Omega$ and $220\,\kohm$~\cite{kappel}. The benchmark values are illustrative.
 
 \textbf{Recorded-data intake.} Both EESM19 scorers marked the selected 30 s windows as Wake~\cite{eesm19}. The screen used linearly detrended, spatially average-referenced ELA samples from two development participants. Three others were held out. The native hardware filters are unspecified. High-frequency roll-off, if present, could favor higher probes in the ranking.
 
@@ -83,7 +83,7 @@ Low-pass averaging over an integer number of probe cycles removes the $2f_0$ ter
   \angle\widehat Z_{\mathrm{path}} &= \operatorname{atan2}(-Q,I).
 \end{align*}
 
-\textbf{Noise-free reference check.} The front end is bypassed and the 100-sample window spans five periods at 25 Hz. A separate least-squares fit of the voltage to $a\cos\theta+b\sin\theta+c$ obtains the phasor $a-jb$. Divide either voltage phasor by the peak current to obtain the path impedance. Subtract the return before computing ear magnitude and phase.
+\textbf{Noise-free check.} With the front end bypassed, 100 samples span five cycles at 25 Hz. An independent fit to $a\cos\theta+b\sin\theta+c$ gives the phasor $a-jb$. Divide by peak current for the path, then subtract the return before taking ear magnitude and phase.
 
 \begin{center}
 \small
@@ -99,16 +99,36 @@ Path phase (${}^\circ$) & $-26.795775$ & $-26.795775$ & $-26.795775$ \\
 \end{tabular}
 \end{center}
 
-Table values are rounded. Across both paths and estimators, the maximum absolute errors were $1.11\times10^{-14}\%$ for magnitude and $5.78\times10^{-14}$ degrees for wrapped phase, at numerical precision. The phase check catches a reversed quadrature sign, which leaves magnitude unchanged. The full-precision result is in \texttt{results/clean\_25hz.csv}.
+Both estimates agree with the circuit to the precision shown. A reversed quadrature sign would preserve magnitude and reverse phase.
+
+\begin{center}
+\normalsize
+\setlength{\unitlength}{1mm}
+\begin{picture}(149,30)
+  \put(2,23){\makebox(14,0){$\longrightarrow$}}\put(2,25){\makebox(12,4){$i_p$}}
+  \put(17,23){\makebox(0,0){$\bullet$}}\put(14,25){\makebox(6,4){A}}
+  \put(17,23){\line(1,0){7}}\put(24,19){\framebox(33,8){$R_r=200\,\kohm$}}
+  \put(57,23){\line(1,0){12}}\put(63,23){\makebox(0,0){$\bullet$}}\put(60,25){\makebox(6,4){B}}
+  \put(69,19){\framebox(24,8){Ear contact}}\put(93,23){\line(1,0){5}}
+  \put(98,19){\framebox(36,8){Tissue + return}}\put(134,23){\line(1,0){12}}
+  \put(141,23){\makebox(0,0){$\bullet$}}\put(138,25){\makebox(6,4){C}}
+  \put(17,15){\line(1,0){46}}\put(17,15){\line(0,1){2}}\put(63,15){\line(0,1){2}}
+  \put(63,15){\line(1,0){78}}\put(141,15){\line(0,1){2}}
+  \put(17,10){\makebox(46,4){Reference voltage $V_{AB}$}}
+  \put(63,10){\makebox(78,4){Path voltage $V_{BC}$}}
+  \put(24,0){\framebox(62,7){Switch selects $V_{AB}$ or $V_{BC}$}}
+  \put(86,3.5){\makebox(11,0){$\longrightarrow$}}\put(97,0){\framebox(37,7){Shared front end}}
+\end{picture}\par
+{\footnotesize Sense connections for the calibration on page 5. B and C span both contacts.}
+\end{center}
 
 \textbf{Front-end calibration.} At 25 Hz the modeled Butterworth gain is $0.9999924$ and its phase is $-37.7481^\circ$. The simulated path phase rotates to $-64.5439^\circ$. Divide by the complex gain before removing the return. All 84 I/Q and sine-fit magnitude and phase checks passed at 10 and 25 Hz, including cases near $\pm180^\circ$.
 
-\textbf{Best-case noise bound.} For independent Gaussian sample noise of variance $\sigma^2$, the coherent sine and cosine columns are orthogonal with squared norm $N/2$. Each fitted voltage coordinate has variance $2\sigma^2/N$ and the covariance is zero. For $A>0$, the local unbiased bounds are
-\[
-  \operatorname{var}(\widehat A)\ge\frac{2\sigma^2}{N},\qquad
-  \operatorname{var}(\widehat\phi)\ge\frac{2\sigma^2}{NA^2}.
-\]
-The polar estimate approaches these bounds at high SNR. At zero probe amplitude the phase is undefined.
+\textbf{Best-case noise bound.} For independent Gaussian noise of variance $\sigma^2$, the orthogonal sine and cosine columns have squared norm $N/2$. Each fitted voltage coordinate has variance $2\sigma^2/N$ and their covariance is zero. For an unbiased estimator,
+$\operatorname{var}(\widehat A)\ge 2\sigma^2/N$ and
+$\operatorname{var}(\widehat\phi)\ge 2\sigma^2/(NA^2)$ for $A>0$. The polar estimate approaches these bounds at high SNR. Phase is undefined at zero amplitude.
+
+\textbf{RTL.} At 25 and 90 Hz with $N=100$, the coherent buffer used 2,000 versus 7,200 history bits. Icarus matched 46,676 valid I/Q pairs across ten configurations. Artix-7 mapping used two versus six DSP48E1 cells.
 
 \newpage
 \section*{3. Suitability and estimation error}
@@ -132,7 +152,7 @@ where $H$ is the smoothing response. The $1975\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ 
 
 \reportfigure{tracking_tradeoff}{Figure 3. Simulated tracking trade-off at 90 Hz. No alternative met the joint accuracy and latency criterion. The Kalman bandwidth is narrower.}
 
-\textbf{Held-out tracker replay.} With synthetic probes on three held-out EEG recordings, Butterworth lowered steady path complex RMS from 2.569 to 1.969\% at 25 Hz and from 1.802 to 1.435\% at 90 Hz. At 90 Hz, trace-wide motion RMS fell from 1.885 to 1.556\% and steady EEG error from 1.962 to $1.707\,\ueeg$. Half-response rose from 104 to 108 ms and step-local RMSE from 5.579 to $5.611\,\kohm$. At 25 Hz the Butterworth replay failed the protected-band check.
+\textbf{Held-out tracker replay.} With simulated probes on three held-out EEG records, Butterworth reduced pooled steady path RMS from 2.569 to 1.969\% at 25 Hz and from 1.802 to 1.435\% at 90 Hz. At 90 Hz, motion-trace RMS fell from 1.885 to 1.556\% and steady EEG error from 1.962 to $1.707\,\ueeg$. Half-response rose from 104 to 108 ms and step-local RMSE from 5.579 to $5.611\,\kohm$. At 25 Hz, Butterworth failed the stationary protected-band check in two records. During the simulated contact change, the retained boxcar also exceeded the 0.5 dB beta-band limit in two of three records ($+3.35$, $+6.16$ dB).
 
 \newpage
 \section*{4. Practical drawbacks}
@@ -163,31 +183,31 @@ With hypothetical slow-drifting 60 Hz hum at 10 mV input peak, prior-window fitt
   V_x=G i_p Z_{\rm path},\qquad V_r=G i_p R_r,\qquad
   \widehat Z_{\rm path}=R_r\,V_x/V_r .
 \]
-A complex response common to both slots cancels. Differential responses or excitation changes multiply the estimate by their between-slot ratio. The ear inference still depends on the return.
+Common gain and phase cancel. A change in gain or current between slots biases the ratio. Ear-only inference still requires a known return.
 
-\textbf{Simulated calibration.} At 90 Hz, a $\pm5\%$ cutoff shift left 17.953--19.028\% complex bias with nominal correction. At 75 Hz, across 95, 100 and 105 Hz cutoffs, switching reduced worst complex error from 14.696 to 0.180\% after ideal 19-bit conversion. The worst ratio phase error was $0.0714^\circ$. A separate sine fit agreed with I/Q.
-
-\textbf{Development frequency choices.} Predicted complex RMS uses two Wake records and the 0.5 dB protected-band screen. The 75 Hz choice has development evidence only.
 \begin{center}
 \small
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}rrr@{}}
 \toprule
-Ranking criterion & Minimum at (Hz) & RMS (\%) \\
+Actual cutoff & Nominal correction & Switched reference \\
 \midrule
-Nominal calibration, random error & 90 & 1.203 \\
-Nominal correction, worst tested cutoff & 15 & 3.760 \\
-Switched ratio, worst tested cutoff and slot mismatch & 75 & 1.353 \\
+95 Hz  & 14.696\% & 0.039\% \\
+100 Hz &  0.039\% & 0.180\% \\
+105 Hz & 13.005\% & 0.173\% \\
 \bottomrule
-\end{tabular}
+\end{tabular}\par
+{\footnotesize Simulated relative complex path error at a 75 Hz probe with an ideal 19-bit ADC.}
 \end{center}
 
-\textbf{Trade-offs.} The shunt needs 0.20 mV peak of extra compliance at 1 nA and adds thermal noise. A 200 ms reference slot and two 80 ms guards every 2 s mask 18\% of EEG. Fresh estimates are unavailable for 27.9\% of the cycle. Measure loading, charge injection and added circuit power in hardware. A parallel channel can preserve coverage if its relative transfer is calibrated.
+The table gives $100|\widehat Z_{\rm path}-Z_{\rm path}|/|Z_{\rm path}|$. Switching reduced error at 95 and 105 Hz. Ordinary correction was more accurate at 100 Hz. The largest switched phase error magnitude was $0.0714^\circ$. At 90 Hz, the same cutoff tolerance gives 17.953--19.028\% nominal-correction bias before quantization.
 
-\textbf{Tracker choice.} The prespecified rule retained boxcar. Replacement required a faster step, lower event error, stationary RMSE within 110\% of boxcar and the white bandwidth cap. The coherent running sum nulls the image and distinct nominal 50/60 Hz lines.
+\textbf{Which probe?} The worked benchmark is 25 Hz. On two Wake records the predicted relative path RMS was lowest at 90 Hz with known calibration (1.203\%), at 15 Hz using nominal correction across uncertain cutoffs (3.760\%), and at 75 Hz with switching and bounded slot mismatch (1.353\% versus 1.374\% at 80 Hz). The switched winners across three paired 10 s blocks were 80, 75 and 65 Hz. We propose 75 Hz for the next experiment.
+
+\textbf{Coverage and hardware cost.} The 0.5 dB screen used uninterrupted EEG. Every 2 s, one 200 ms reference slot and two 80 ms guards mask 360 ms of EEG (18\%). Refilling the path window extends the interval without a fresh estimate to 558 ms (27.9\%). EEG preservation with these gaps remains untested. The shunt adds thermal noise and needs 0.20 mV extra peak compliance at 1 nA. Bench tests should measure loading, charge injection and added power.
+
+\textbf{Tracker choice.} Boxcar stayed under the prespecified rule. A replacement needed a faster step, lower event error, stationary RMSE at most 110\% of boxcar and compliance with the bandwidth cap.
 
 \textbf{A 1 kHz precedent.} BRICD placed its driven-right-leg probe outside the 0.5--40 Hz EEG band and used analog I/Q to track relative impedance mismatch~\cite{biocas}. A related I/Q ASIC is listed as accepted at ICM~\cite{icm}. This example circuit gives $53.07\,\kohm$ at 1 kHz and $381.96\,\kohm$ at 25 Hz. The 500 sample/s benchmark would need a separate carrier path or faster sampling at 1 kHz.
-
-\textbf{RTL.} At 25 and 90 Hz with $N=100$, the coherent buffer used 2,000 versus 7,200 history bits. Icarus matched 46,676 valid I/Q pairs across ten configurations. Artix-7 mapping used two versus six DSP48E1 cells.
 
 \begingroup\footnotesize
 \setlength{\parskip}{0pt}

@@ -2,14 +2,14 @@
 
 ## Overleaf review draft, 28 November 2026
 
-The separate [review draft PDF](BRICD_Overleaf_Draft.pdf) brings the three frequency selection criteria into one table and reports the held-out tracker results at the precision of the checked summary. The source is [BRICD_Overleaf_Draft.tex](BRICD_Overleaf_Draft.tex). [BRICD_Overleaf_Draft.zip](BRICD_Overleaf_Draft.zip) packages that source as `main.tex` with four vector figures and the embedded-font notice. Import the ZIP as a private project and select XeLaTeX. [Overleaf import guide](https://www.overleaf.com/learn/latex/Kb/Uploading_a_project)
+The [five-page review draft](BRICD_Overleaf_Draft.pdf) incorporates the independent red-team findings. Page 2 shows the sense terminals and shared front end. Page 3 reports the retained boxcar's adverse beta-band result. Page 5 compares each cutoff, distinguishes the development ranking from the waveform simulation, and gives the EEG cost per two-second cycle. [Editable source](BRICD_Overleaf_Draft.tex) · [Review decisions](../docs/stage9_red_team_response.md)
 
-The draft ZIP was extracted and compiled locally with `tectonic --only-cached --keep-logs --outdir .. main.tex`. The five A4 pages contain four figures and nine resolved citations. The exact values, layout checks and page renders are saved under [.preview/overleaf-draft](.preview/overleaf-draft/). Browser access stopped before a private Overleaf project could be opened. The frozen release candidate below provides the engineering evidence for the draft.
+Import [the revised draft ZIP](BRICD_Overleaf_Draft.zip) as a private Overleaf project, use XeLaTeX, and verify the downloaded PDF. Its six inputs include the complete schematic in main.tex and four vector plots. The local proof compiled from the extracted ZIP. All five A4 pages, all nine citations and the printed results passed the audit. [Local layout audit](.preview/owner-review/audit.txt)
 
-| Draft artifact | SHA-256 |
+| Revised draft artifact | SHA-256 |
 |---|---|
-| `BRICD_Overleaf_Draft.pdf` | `dfbf6efb56fc776a4ca0bbf8279abb66c52c5f38e2e6714d95e463bf720daa51` |
-| `BRICD_Overleaf_Draft.zip` | `3d7244199d4ce181286997b36f18a006ae5bbbc5d44d1e7bb7c68038739243b6` |
+| `BRICD_Overleaf_Draft.pdf` | `5d2583f503149e44f0ece4d68e192756d2ab4520583fbc6c9a92520c61187ede` |
+| `BRICD_Overleaf_Draft.zip` | `a574fc10c639af8ce864c4b53d04f929472f8d7c97ef66c79aa28fee25ac1ad1` |
 
 ## Frozen Stage 9 review
 
@@ -33,7 +33,7 @@ The checked 27 November local build also compiled directly from the extracted Ov
 
 The dashboard could not be reached from either browser connection on 27 November 2026. The checked proof was built locally from the ZIP. The Overleaf compile and export checks are pending.
 
-Import [BRICD_Overleaf_Source.zip](BRICD_Overleaf_Source.zip) using Overleaf's **New Project → Upload Project**. The ZIP contains `main.tex` at the root, four vector PDFs and the font notice under `figures/`. Set `main.tex` as the main file and choose XeLaTeX to match the local proof's compiler family. Recompile and inspect the five pages. The original brief requires the exported filename `Kalash_Bheda_Submission.pdf`. [Import guide](https://www.overleaf.com/learn/latex/Kb/Uploading_a_project) · [Export guide](https://docs.overleaf.com/managing-projects-and-files/downloading-a-project)
+For the revised submission draft, import [BRICD_Overleaf_Draft.zip](BRICD_Overleaf_Draft.zip) using Overleaf's **New Project → Upload Project**. The ZIP contains `main.tex` at the root, four vector PDFs and the font notice under `figures/`. Set `main.tex` as the main file and choose XeLaTeX to match the local proof's compiler family. Recompile and inspect the five pages. The original brief requires the exported filename `Kalash_Bheda_Submission.pdf`. [Import guide](https://www.overleaf.com/learn/latex/Kb/Uploading_a_project) · [Export guide](https://docs.overleaf.com/managing-projects-and-files/downloading-a-project)
 
 | Local artifact | SHA-256 |
 |---|---|

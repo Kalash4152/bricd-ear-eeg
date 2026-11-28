@@ -1,5 +1,24 @@
 # BRICD ear-EEG status
 
+## 28 November 2026, 11:46 IST | Stage 9 owner-review freeze and Stage 10 final local proof
+
+- Polished the title block, clarified the signal-model introduction and defined the calibration table metric. [Read the draft](report/BRICD_Overleaf_Draft.pdf). The scientific results are those traced in [the independent review response](docs/stage9_red_team_response.md). Local release tag for this version is `bricd-owner-review-v1`.
+- From the root, `python report/.preview/owner-review/package.py` packaged and unpacked the six Overleaf inputs. From its unpacked directory, `tectonic --only-cached --keep-logs --outdir .. main.tex` and `pdftoppm -r 115 -png ../main.pdf ../proof` built and rendered the proof. Bundled Python running `report/.preview/owner-review/check_pdf.py` verified all five A4 pages, citations, table values and input identity. Visually inspected the five pages. `python -X utf8 -m unittest discover -s tests -v` passed all 27 tests. Output is in `results/local/stage10/owner-review-unit.log`. [PDF and import hashes](report/README.md).
+- The current local proof is ready to read. Next operation is a private Overleaf compile and verification of the downloaded artifact. Submission and public release remain owner actions.
+
+## 28 November 2026, 11:40 IST | Stage 9 draft revised after independent review, Stage 10 local checks closed
+
+- Read the independent review against the frozen Stage 9 proof and checked the later editable draft separately. [Decisions on all nine findings, commands and logs](docs/stage9_red_team_response.md). The supplied archive and original correspondence notes are saved privately in docs/local/red-team. The earlier viva guide describes the pre-review draft preserved there.
+- Saved the [revised five-page PDF](report/BRICD_Overleaf_Draft.pdf) and [Overleaf import ZIP](report/BRICD_Overleaf_Draft.zip). Pages 1–3 clarify the measured path, shared sense circuit and adverse held-out result. Page 5 prints all three 75 Hz cutoff cases, the 1.353% versus 1.374% development comparison, the block variation, and the 360/558 ms gaps. The frozen tag identifies the prior proof.
+- Ran `python results/local/red-team/live_evidence.py`, `python -u -X utf8 -m src.verify_stage 8`, and the separate Icarus 75 Hz negative test. All 140 manifest entries, 166 archive members and six frozen import members checked out. Positive RTL verification matched 46,676 pairs across ten configurations. The negative test failed as intended with exit 1. Logs are under results/local/red-team.
+- Compiled the extracted revised ZIP with `tectonic --only-cached --keep-logs --outdir .. main.tex` and rendered with `pdftoppm -r 115 -png ../main.pdf ../proof`. Verified five A4 pages, four plots, one schematic and nine references. The final PDF and ZIP hashes are in [report/README.md](report/README.md). Next step is private Overleaf compilation of the revised ZIP and inspection of the actual downloaded PDF. Submission remains an owner action.
+
+## Plain-language viva guide saved — 28 November 2026, 02:14 IST
+
+- Saved the private [BRICD viva study guide](docs/local/BRICD_Viva_Study_Guide.docx). It explains the system from first principles, covers the decisions and reviews in Stages 1–10, walks through the exact five-page `report/BRICD_Overleaf_Draft.pdf`, and includes a one-minute explanation, viva questions and hand calculations. In the guide, the staged history starts on page 5, the draft walkthrough on page 14, and practice on page 20.
+- `python -X utf8 results/local/viva-guide/build_guide.py` with the bundled CPython produced the Word file. The bundled rendering script could not find LibreOffice on this Windows host. Microsoft Word 16 `ExportAsFixedFormat` and `pdftoppm -r 110 -png` produced and checked all 22 A4 pages. Layout audit and editable build inputs are under `results/local/viva-guide/`. The verified Word SHA-256 is `92ca67ab02915674d3250d08de92222f02d46e261c1744ab2026b094c324ecb4`.
+- The technical results and submission draft remain the references for study. Overleaf export and independent red-team findings remain pending. The next practice step is to read guide pages 1–4 and explain the signal chain aloud before opening the page-by-page walkthrough.
+
 ## Overleaf review draft prepared — 28 November 2026, 02:01 IST
 
 - Saved the separate [review draft PDF](report/BRICD_Overleaf_Draft.pdf), [Overleaf import ZIP](report/BRICD_Overleaf_Draft.zip), and editable `report/BRICD_Overleaf_Draft.tex`. The draft uses the frozen `bricd-stage9-review` evidence. It distinguishes nominal 90 Hz (1.203%), cutoff-aware nominal correction at 15 Hz (3.760%), and the switched-reference development result at 75 Hz (1.353%). The separate 75 Hz ideal-ADC waveform result reduces worst complex error from 14.696% to 0.180%. The draft retains the comparison against the held-out Butterworth results.
