@@ -4,13 +4,13 @@ A coherent lock-in estimates the impedance seen between two ear-EEG measurement 
 
 **[Read the five-page Overleaf report](report/Kalash_Bheda_Submission.pdf)** · [Download the Overleaf project](report/BRICD_Overleaf_Draft.zip) · [Inspect the evidence behind each claim](docs/claims.md)
 
-The supplied Overleaf export passed the [five-page assignment and numerical audit](docs/stage10_export_review.md). The exact editable report source is preserved at [bricd-owner-review-v1](https://github.com/Kalash4152/bricd-ear-eeg/tree/bricd-owner-review-v1).
+The supplied Overleaf export passed the [five-page assignment and numerical audit](docs/stage10_export_review.md). Its source is preserved at [bricd-owner-review-v1](https://github.com/Kalash4152/bricd-ear-eeg/tree/bricd-owner-review-v1). The [corrected local proof](report/BRICD_Overleaf_Draft.pdf) and current project ZIP distinguish analog calibration from the single undithered ADC run on page 5. A fresh Overleaf export of that revision is pending.
 
 | Evidence | What the study found |
 |---|---|
 | Noise-free 25 Hz simulation | I/Q and an independent sine fit both recover 381.957275 kΩ at −28.148387° for the ear and 399.703226 kΩ at −26.795775° for the complete path. |
 | Prediction using recorded EEG | Two Wake recordings favor 90 Hz with nominal calibration. With modeled cutoff uncertainty, fixed correction favors 15 Hz and switched calibration favors 75 Hz. The switched prediction at 75 Hz is 1.353% RMS versus 1.374% at 80 Hz. |
-| Switched-reference waveform simulation | At 75 Hz with an ideal 19-bit ADC, switching reduces relative complex path error from 14.696% to 0.039% for a 95 Hz front-end cutoff. At the design cutoff of 100 Hz, error rises from 0.039% to 0.180%. Switching masks 360 ms of EEG in each two-second cycle. |
+| Switched-reference waveform simulation | Before quantization, switching gives less than 0.00003% relative complex path error at all three cutoffs. At a 95 Hz cutoff and a 75 Hz probe, one undithered 19-bit ADC realization gives 14.696% nominal and 0.039% switched error. Its 100 Hz residuals depend on code alignment. Switching masks 360 ms of EEG in each two-second cycle. |
 | Digital verification | Icarus matched 46,676 valid I/Q outputs at 25 and 90 Hz across ten configurations. Three held-out EEG recordings were used for synthetic-probe replay. Hardware impedance accuracy and switched EEG preservation remain open experiments. |
 
 ## Quick start

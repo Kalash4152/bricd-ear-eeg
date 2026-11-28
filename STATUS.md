@@ -1,5 +1,35 @@
 # BRICD ear-EEG status
 
+## 28 November 2026, 21:31 IST | Stage 10.4 editorial follow-up
+
+Applied the owner's requested presentation approach across the five pages. The opening introduces the measurement problem. The schematic follows both sensed voltages. The held-out comparison gives the strongest competing tracker result and the cost that determined selection. Page 4 compares the two current ceilings directly. Page 5 proposes a paired 75/80 Hz experiment. The private comparison and page-specific rationale are in `docs/local/NICE_and_BRICD_paper_review.md`.
+
+Repeated the rebuild and 96 dpi render commands below after the prose edits. Checked all five final page images, Figure 2 and 3 legends, page-specific text, the calibration entries against `results/stage9_calibration_switch.csv`, and ZIP source equality. The corrected [local proof](report/BRICD_Overleaf_Draft.pdf) has SHA-256 `3a4c4bdc8e24cd80139e84e798a95722bfe4e061cccddbf4d72633c70145a301`. The import ZIP has SHA-256 `6e650f66fba0f3d2480c992e1393af5e708753372bf9ee6b52a4a0d3b1014fa5`. Opening the existing Overleaf project returned “Local browser access is unavailable for this chat.” Next step is to load the revised source in Overleaf, compile, download, and check the export before replacing the earlier submission PDF.
+
+## 28 November 2026, 21:30 IST | Stages 9.4 and 10.4, calibration correction and manuscript review
+
+The owner chose to keep the GitHub repository public. The GitHub API confirmed public visibility. The existing five-page submission PDF matches the owner-supplied Overleaf download byte for byte (SHA-256 `e7b2b3a407b9055c0c540179d19661a764d99ad4a0c7891b0367b7c7ca3b657b`, producer pdfTeX). The reviewer's xdvipdfmx metadata describes the separate local proof. The original export predates this correction.
+
+Page 5 of the [corrected proof](report/BRICD_Overleaf_Draft.pdf) pairs analog and single-undithered 19-bit ADC results at all three cutoffs. The 100 Hz ADC ordering is waveform-dependent. The Monte Carlo file stores complex RMS and a standardized power difference; it does not tabulate scalar error mean and SD. Page 1 now quantifies the 90 Hz cutoff bias beside the nominal screen, and Figure 3 gives the tracker selection rule. Updated the live TeX, import ZIP, report and project READMEs and claim ledger. The private [comparative writing review](docs/local/NICE_and_BRICD_paper_review.md) covers all seven pages of the supplied FPGA draft and recommends edits to each BRICD page. The peer manuscript and its extracts stay private.
+
+Checks from the project root:
+
+- `python -m unittest discover -s tests` passed 27/27. `python -m src.stage9_calibration --output-dir results/local/review-calibration` reproduced the 15 Hz nominal-uncertainty and 75 Hz switched minima. Compared all rows and columns of the four regenerated CSVs with their saved counterparts using exact labels and numerical tolerances of 1e-12 absolute and relative. Maximum absolute difference was 2.22e-16 in the Monte Carlo power diagnostic. The larger Stage 4–8 reproduction and RTL lint in the latest review were the reviewer's runs.
+- `python -c "from scripts.update_github import refresh_report; refresh_report()"` rebuilt the proof and ZIP. The first layout exceeded five pages. Moving the tracker rule to its figure caption brought the revision back to five A4 pages. `pdftoppm -r 96 -png report/BRICD_Overleaf_Draft.pdf report/.preview/review-comparison/bric` rendered all pages. Checked the page headings, the twelve entries including analog upper bounds, the Figure 2 and 3 labels, citations and ZIP main.tex. Page 3 legends are small but legible at 96 dpi.
+- `Remove-Item -LiteralPath '.\Claude outputs\qa2.tgz'` removed the requested 5,161,291-byte snapshot. `Test-Path` returned False.
+
+Next step is to compile the corrected main.tex in the existing Overleaf project, verify its download and replace the submission PDF. Until then, use the corrected local proof for editorial review. Formal delivery remains with Kalash.
+
+## This task is now complete.
+
+28 November 2026, 15:27 IST. Engineering, verification, the five-page Overleaf report, GitHub publication and the private viva guide are complete. The verified report and page-by-page audit are available in the repository. Formal delivery to BRICD remains with the owner.
+
+## 28 November 2026, 15:26 IST | Stage 10.3 private viva guide aligned with the verified Overleaf export
+
+Updated docs/local/BRICD_Viva_Study_Guide.docx against the published five-page PDF. Guide pages 2–6 map one-to-one to report pages 1–5, with the correct page 2 schematic and RTL paragraph, held-out page 3 beta failures, and page 5 three-cutoff table. Guide pages 7–10 contain rehearsal questions. Preserved the original fundamentals and ten-stage history as background and updated the handoff status. Personal guide and build inputs remain under ignored local paths.
+
+Bundled Python ran results/local/viva-guide/build_guide.py. The packaged renderer could not locate soffice.exe, so Microsoft Word ExportAsFixedFormat produced the 22-page proof. From the final render directory, pdftoppm -r 108 -png BRICD_Viva_Study_Guide.pdf final produced the checked page images. The three calibration rows, both clean phase signs, frequency and timing anchors, five embedded figures and all rendered pages were checked. Evidence and hashes are in results/local/viva-guide/render-final/audit.txt. Guide SHA-256 is 7c4f84257ea7ba1050a2ffde5bd9c64fb2314cf6b9c03ad5958d4b39fa4ec599. Next practice step is to read the two page 1 spoken answers, cover them, and explain the middle row of the report's calibration table aloud.
+
 ## 28 November 2026, 15:23 IST | Stage 10.4 GitHub release of the verified export
 
 This revision includes the [verified PDF](report/Kalash_Bheda_Submission.pdf), [page-by-page review](docs/stage10_export_review.md), and updated project and report READMEs. Get-FileHash confirmed the PDF matches the verified download recorded below. Publication command from the live folder is .\update-github.cmd. The owner's next step is to review the verified copy before formal submission.

@@ -29,7 +29,7 @@
 
 \section*{1. Signal model}
 
-The injected current and measured voltage identify the impedance of the complete ear--tissue--return path. Adding $20\,\kohm$ at the return produces the same terminal voltage change as adding $20\,\kohm$ at the ear. Assuming the contact changes slowly over one probe cycle, the input voltage is
+Can a small injected current track contact changes while the same electrodes record EEG? The measured voltage identifies the impedance of the complete ear--tissue--return path. Adding $20\,\kohm$ at the return produces the same voltage change as adding $20\,\kohm$ at the ear. If the contact changes slowly over one probe cycle, the input voltage is
 \begin{align*}
   i_p(t) &= I_p\cos(2\pi f_0t),\\
   x(t) &= I_p\operatorname{Re}\!\left\{Z_{\mathrm{path}}(f_0,t)e^{j2\pi f_0t}\right\}
@@ -61,9 +61,9 @@ Kappel and Kidmose measured dry ear-canal group means of $1.2\,\mathrm{M}\Omega$
 
 \textbf{Recorded-data intake.} Both EESM19 scorers marked the selected 30 s windows as Wake~\cite{eesm19}. The screen used linearly detrended, spatially average-referenced ELA samples from two development participants. Three others were held out. The native hardware filters are unspecified. High-frequency roll-off, if present, could favor higher probes in the ranking.
 
-\textbf{Nominal ranking.} The 75--95 Hz candidates give a 1.203--1.266\% predicted RMS plateau. The pooled minimum is 90 Hz. The two participants' minima are 90 and 85 Hz.
+\textbf{Nominal ranking.} The 75--95 Hz candidates give a 1.203--1.266\% predicted RMS plateau. The pooled minimum is 90 Hz. The two participants' minima are 90 and 85 Hz. At 90 Hz, a $\pm5\%$ cutoff tolerance leaves 17.953--19.028\% bias with nominal correction.
 
-\reportfigure{frequency_scan}{Figure 1. Development screen at nominal calibration. Page 5 includes cutoff uncertainty.}
+\reportfigure{frequency_scan}{Figure 1. With nominal calibration, the two Wake records give a shallow minimum across 75--95 Hz.}
 
 \newpage
 \section*{2. I/Q demodulation}
@@ -119,7 +119,7 @@ Both estimates agree with the circuit to the precision shown. A reversed quadrat
   \put(24,0){\framebox(62,7){Switch selects $V_{AB}$ or $V_{BC}$}}
   \put(86,3.5){\makebox(11,0){$\longrightarrow$}}\put(97,0){\framebox(37,7){Shared front end}}
 \end{picture}\par
-{\footnotesize Sense connections for the calibration on page 5. B and C span both contacts.}
+{\footnotesize B--C spans both contacts. A--B measures the shunt voltage. The switch sends each voltage through the same front end.}
 \end{center}
 
 \textbf{Front-end calibration.} At 25 Hz the modeled Butterworth gain is $0.9999924$ and its phase is $-37.7481^\circ$. The simulated path phase rotates to $-64.5439^\circ$. Divide by the complex gain before removing the return. All 84 I/Q and sine-fit magnitude and phase checks passed at 10 and 25 Hz, including cases near $\pm180^\circ$.
@@ -148,11 +148,11 @@ where $H$ is the smoothing response. The $1975\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ 
 
 \textbf{Error attribution.} At 25 Hz, the stress simulation gave $6.19\,\ueeg$ amplifier, $4.49\,\ueeg$ synthetic EEG and $0.85\,\ueeg$ hum in isolation. Combined error after conversion was $7.62\,\ueeg$. White-equivalent electronics benchmarks of 17 and $80\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ put synthetic EEG first at 25 and 90 Hz~\cite{ti,xu2011}. Adding either benchmark to the recorded background keeps 90 Hz first under nominal calibration. Adding the stress moves that minimum to 40 Hz.
 
-\reportfigure{noise_window}{Figure 2. Theory and simulation versus coherent window length.}
+\reportfigure{noise_window}{Figure 2. A longer 25 Hz averaging window reduces complex error. Markers show simulations for each noise model.}
 
-\reportfigure{tracking_tradeoff}{Figure 3. Simulated tracking trade-off at 90 Hz. No alternative met the joint accuracy and latency criterion. The Kalman bandwidth is narrower.}
+\reportfigure{tracking_tradeoff}{Figure 3. Simulated tracking at 90 Hz. A replacement needed a faster step, lower event error, steady RMSE within 110\% of boxcar and compliance with the bandwidth cap. None qualified. Kalman had narrower bandwidth.}
 
-\textbf{Held-out tracker replay.} With simulated probes on three held-out EEG records, Butterworth reduced pooled steady path RMS from 2.569 to 1.969\% at 25 Hz and from 1.802 to 1.435\% at 90 Hz. At 90 Hz, motion-trace RMS fell from 1.885 to 1.556\% and steady EEG error from 1.962 to $1.707\,\ueeg$. Half-response rose from 104 to 108 ms and step-local RMSE from 5.579 to $5.611\,\kohm$. At 25 Hz, Butterworth failed the stationary protected-band check in two records. During the simulated contact change, the retained boxcar also exceeded the 0.5 dB beta-band limit in two of three records ($+3.35$, $+6.16$ dB).
+\textbf{Held-out tracker replay.} At 90 Hz on three held-out EEG records with simulated probes, Butterworth reduced steady path RMS error from 1.802 to 1.435\% relative to boxcar. Its half-response took 108 versus 104 ms and step-local RMSE rose from 5.579 to $5.611\,\kohm$, so we retained boxcar under the Figure 3 rule. Butterworth reduced motion-trace RMS from 1.885 to 1.556\% and steady EEG error from 1.962 to $1.707\,\ueeg$. At 25 Hz it reduced steady path RMS from 2.569 to 1.969\% but failed the stationary protected-band check in two records. During contact change, boxcar also exceeded the 0.5 dB beta-band limit in two of three records ($+3.35$, $+6.16$ dB).
 
 \newpage
 \section*{4. Practical drawbacks}
@@ -169,7 +169,7 @@ With hypothetical slow-drifting 60 Hz hum at 10 mV input peak, prior-window fitt
 
 \textbf{Current limits.} IEC Table 3 lists BF normal and single-fault AC patient auxiliary limits of 100 and 500 $\mu$A RMS, and CF limits of 10 and 50 $\mu$A RMS~\cite{iec60601}. Driving 100 $\mu$A RMS across $400\,\kohm$ would need 40 V RMS. An illustrative budget of 10\% of a $50\,\ueeg$ RMS EEG signal allows $5\,\ueeg$ RMS of residual probe. The synthetic motion-step event leaves 15.48 and $2.56\,\ueeg$ RMS after causal subtraction at 25 and 90 Hz with 1 nA peak. Linear scaling gives case-specific ceilings of 0.32 and 1.95 nA.
 
-\textbf{Converter.} The two EESM19 windows had means of 40.35 and 106.15 mV. Using the worst recorded extremum and a 5 mV reserve, the modeled $\pm0.20$ V ADC gives a 25 Hz headroom ceiling of 222 nA peak. The illustrative EEG residual binds much earlier. Ideal 19-bit sine SQNR is 62.17 dB. In the +199.9 mV stress simulation, 40\% of samples clip and EEG AC error reaches $59.24\,\ueeg$ RMS.
+\textbf{Converter.} The two EESM19 windows had means of 40.35 and 106.15 mV. Using the worst recorded extremum and a 5 mV reserve, the modeled $\pm0.20$ V ADC permits 222 nA peak at 25 Hz. The EEG residual budget limits the same design to 0.32 nA peak during the simulated step. Ideal 19-bit sine SQNR is 62.17 dB. In the +199.9 mV stress simulation, 40\% of samples clip and EEG AC error reaches $59.24\,\ueeg$ RMS.
 
 \textbf{Coincident EEG loss.} Xu et al. demonstrated a 40 Hz response alongside 10 Hz impedance measurement~\cite{xu2023}. In our synthetic case subtraction preserved a separate 40 Hz rhythm and destroyed genuine 10 Hz EEG at all tested phases. The coincident $20\,\ueeg$ peak component added $20\,\kohm$ of complex path error ($4.385\%$).
 
@@ -187,25 +187,25 @@ Common gain and phase cancel. A change in gain or current between slots biases t
 
 \begin{center}
 \small
-\begin{tabular}{@{}rrr@{}}
+\begin{tabular}{@{}rrrrr@{}}
 \toprule
-Actual cutoff & Nominal correction & Switched reference \\
+ & \multicolumn{2}{c}{Before quantization} & \multicolumn{2}{c}{Ideal 19-bit ADC} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Actual cutoff & Nominal & Switched & Nominal & Switched \\
 \midrule
-95 Hz  & 14.696\% & 0.039\% \\
-100 Hz &  0.039\% & 0.180\% \\
-105 Hz & 13.005\% & 0.173\% \\
+95 Hz  & 14.682\% & $<0.00003\%$ & 14.696\% & 0.039\% \\
+100 Hz & $<0.00001\%$ & $<0.00003\%$ & 0.039\% & 0.180\% \\
+105 Hz & 13.071\% & $<0.00003\%$ & 13.005\% & 0.173\% \\
 \bottomrule
 \end{tabular}\par
-{\footnotesize Simulated relative complex path error at a 75 Hz probe with an ideal 19-bit ADC.}
+{\footnotesize Simulated relative complex path error at a 75 Hz probe. ADC columns show a single undithered realization.}
 \end{center}
 
-The table gives $100|\widehat Z_{\rm path}-Z_{\rm path}|/|Z_{\rm path}|$. Switching reduced error at 95 and 105 Hz. Ordinary correction was more accurate at 100 Hz. The largest switched phase error magnitude was $0.0714^\circ$. At 90 Hz, the same cutoff tolerance gives 17.953--19.028\% nominal-correction bias before quantization.
+The error is $100|\widehat Z_{\rm path}-Z_{\rm path}|/|Z_{\rm path}|$. Switching cancels the common cutoff error before quantization. At the design cutoff both analog errors are negligible. The ADC residuals depend on the waveform's alignment with the converter codes. The largest switched phase error in this run was $0.0714^\circ$.
 
-\textbf{Which probe?} The worked benchmark is 25 Hz. On two Wake records the predicted relative path RMS was lowest at 90 Hz with known calibration (1.203\%), at 15 Hz using nominal correction across uncertain cutoffs (3.760\%), and at 75 Hz with switching and bounded slot mismatch (1.353\% versus 1.374\% at 80 Hz). The switched winners across three paired 10 s blocks were 80, 75 and 65 Hz. We propose 75 Hz for the next experiment.
+\textbf{Which probe?} The worked benchmark is 25 Hz. On two Wake records, predicted path RMS error was lowest at 90 Hz with known calibration (1.203\%), at 15 Hz with uncertain cutoff and nominal correction (3.760\%), and at 75 Hz with switching and bounded slot mismatch (1.353\% versus 1.374\% at 80 Hz). Three paired 10 s blocks favored 80, 75 and 65 Hz. We propose testing 75 Hz against 80 Hz on the same hardware and recordings.
 
 \textbf{Coverage and hardware cost.} The 0.5 dB screen used uninterrupted EEG. Every 2 s, one 200 ms reference slot and two 80 ms guards mask 360 ms of EEG (18\%). Refilling the path window extends the interval without a fresh estimate to 558 ms (27.9\%). EEG preservation with these gaps remains untested. The shunt adds thermal noise and needs 0.20 mV extra peak compliance at 1 nA. Bench tests should measure loading, charge injection and added power.
-
-\textbf{Tracker choice.} Boxcar stayed under the prespecified rule. A replacement needed a faster step, lower event error, stationary RMSE at most 110\% of boxcar and compliance with the bandwidth cap.
 
 \textbf{A 1 kHz precedent.} BRICD placed its driven-right-leg probe outside the 0.5--40 Hz EEG band and used analog I/Q to track relative impedance mismatch~\cite{biocas}. A related I/Q ASIC is listed as accepted at ICM~\cite{icm}. This example circuit gives $53.07\,\kohm$ at 1 kHz and $381.96\,\kohm$ at 25 Hz. The 500 sample/s benchmark would need a separate carrier path or faster sampling at 1 kHz.
 

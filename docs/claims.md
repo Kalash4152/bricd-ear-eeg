@@ -34,7 +34,7 @@
 
 ## Stage 9 red-team qualifications, 28 November 2026
 
-At the nominal cutoff, the 75 Hz ideal-ADC waveform error rose from 0.039% to 0.180% with switching. The switch improved both off-design cases. The predicted 75/80 Hz development scores differ by only 0.02055 percentage points. The 0.5 dB screen evaluated uninterrupted EEG. During a 25 Hz simulated contact change on held-out recordings the selected boxcar exceeded the beta limit twice. [Inputs, per-cutoff comparison and review decisions](stage9_red_team_response.md)
+At the nominal cutoff, one undithered 75 Hz waveform gave 0.039% and 0.180% error with nominal and switched correction, respectively. These are deterministic converter residuals for that waveform. Before quantization, both errors were below 0.00003% at the nominal cutoff. Switching also kept the pre-ADC error below 0.00003% at 95 and 105 Hz. The predicted 75/80 Hz development scores differ by only 0.02055 percentage points. The 0.5 dB screen evaluated uninterrupted EEG. During a 25 Hz simulated contact change on held-out recordings the selected boxcar exceeded the beta limit twice. [Inputs, per-cutoff comparison and review decisions](stage9_red_team_response.md)
 
 ## Course concepts used
 

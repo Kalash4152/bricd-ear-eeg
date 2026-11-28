@@ -4,6 +4,8 @@
 
 [Read the five-page report](Kalash_Bheda_Submission.pdf). The downloaded PDF passed its content, results and layout checks. [Page-by-page review](../docs/stage10_export_review.md)
 
+This export predates the calibration-table correction. The current proof and ZIP below contain the revision. Page 5 separates pre-ADC and post-ADC errors and identifies the latter as a single undithered realization. The revised proof passed the five-page check. A fresh Overleaf export is pending.
+
 ## Overleaf review draft, 28 November 2026
 
 The [five-page review draft](BRICD_Overleaf_Draft.pdf) incorporates the independent red-team findings. Page 2 shows the sense terminals and shared front end. Page 3 reports the retained boxcar's adverse beta-band result. Page 5 compares each cutoff, distinguishes the development ranking from the waveform simulation, and gives the EEG cost per two-second cycle. [Editable source](BRICD_Overleaf_Draft.tex) · [Review decisions](../docs/stage9_red_team_response.md)
@@ -12,8 +14,8 @@ Import [the revised draft ZIP](BRICD_Overleaf_Draft.zip) as a private Overleaf p
 
 | Revised draft artifact | SHA-256 |
 |---|---|
-| `BRICD_Overleaf_Draft.pdf` | `5d2583f503149e44f0ece4d68e192756d2ab4520583fbc6c9a92520c61187ede` |
-| `BRICD_Overleaf_Draft.zip` | `a574fc10c639af8ce864c4b53d04f929472f8d7c97ef66c79aa28fee25ac1ad1` |
+| `BRICD_Overleaf_Draft.pdf` | `3a4c4bdc8e24cd80139e84e798a95722bfe4e061cccddbf4d72633c70145a301` |
+| `BRICD_Overleaf_Draft.zip` | `6e650f66fba0f3d2480c992e1393af5e708753372bf9ee6b52a4a0d3b1014fa5` |
 
 ## Frozen Stage 9 review
 
