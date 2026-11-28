@@ -2,9 +2,9 @@
 
 A coherent lock-in estimates the impedance seen between two ear-EEG measurement terminals while EEG is recorded. This repository contains the circuit model, Python simulations, recorded-background replays, fixed-point RTL and the complete result tables for the five-page report. Inferring the ear contact alone requires a known return impedance.
 
-**[Read the five-page report](report/BRICD_Overleaf_Draft.pdf)** · [Download the Overleaf project](report/BRICD_Overleaf_Draft.zip) · [Inspect the evidence behind each claim](docs/claims.md)
+**[Read the five-page Overleaf report](report/Kalash_Bheda_Submission.pdf)** · [Download the Overleaf project](report/BRICD_Overleaf_Draft.zip) · [Inspect the evidence behind each claim](docs/claims.md)
 
-The published PDF is the locally verified owner-review draft. Verification of the final Overleaf export is pending. The exact editable report source is preserved at [bricd-owner-review-v1](https://github.com/Kalash4152/bricd-ear-eeg/tree/bricd-owner-review-v1).
+The supplied Overleaf export passed the [five-page assignment and numerical audit](docs/stage10_export_review.md). The exact editable report source is preserved at [bricd-owner-review-v1](https://github.com/Kalash4152/bricd-ear-eeg/tree/bricd-owner-review-v1).
 
 | Evidence | What the study found |
 |---|---|

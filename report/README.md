@@ -1,5 +1,9 @@
 # BRICD review report
 
+## Verified Overleaf export
+
+[Read the five-page report](Kalash_Bheda_Submission.pdf). The downloaded PDF passed its content, results and layout checks. [Page-by-page review](../docs/stage10_export_review.md)
+
 ## Overleaf review draft, 28 November 2026
 
 The [five-page review draft](BRICD_Overleaf_Draft.pdf) incorporates the independent red-team findings. Page 2 shows the sense terminals and shared front end. Page 3 reports the retained boxcar's adverse beta-band result. Page 5 compares each cutoff, distinguishes the development ranking from the waveform simulation, and gives the EEG cost per two-second cycle. [Editable source](BRICD_Overleaf_Draft.tex) · [Review decisions](../docs/stage9_red_team_response.md)
@@ -31,7 +35,7 @@ The checked 27 November local build also compiled directly from the extracted Ov
 
 ## Private Overleaf build
 
-The dashboard could not be reached from either browser connection on 27 November 2026. The checked proof was built locally from the ZIP. The Overleaf compile and export checks are pending.
+The dashboard could not be reached from either browser connection on 27 November 2026. The checked proof was built locally from the ZIP. The later owner-supplied export passed the checks documented above.
 
 For the revised submission draft, import [BRICD_Overleaf_Draft.zip](BRICD_Overleaf_Draft.zip) using Overleaf's **New Project → Upload Project**. The ZIP contains `main.tex` at the root, four vector PDFs and the font notice under `figures/`. Set `main.tex` as the main file and choose XeLaTeX to match the local proof's compiler family. Recompile and inspect the five pages. The original brief requires the exported filename `Kalash_Bheda_Submission.pdf`. [Import guide](https://www.overleaf.com/learn/latex/Kb/Uploading_a_project) · [Export guide](https://docs.overleaf.com/managing-projects-and-files/downloading-a-project)
 

@@ -1,5 +1,13 @@
 # BRICD ear-EEG status
 
+## 28 November 2026, 15:23 IST | Stage 10.4 GitHub release of the verified export
+
+This revision includes the [verified PDF](report/Kalash_Bheda_Submission.pdf), [page-by-page review](docs/stage10_export_review.md), and updated project and report READMEs. Get-FileHash confirmed the PDF matches the verified download recorded below. Publication command from the live folder is .\update-github.cmd. The owner's next step is to review the verified copy before formal submission.
+
+## 28 November 2026, 15:22 IST | Stage 10.4 Overleaf export verified for owner review
+
+Saved the user-supplied download byte for byte as [Kalash_Bheda_Submission.pdf](report/Kalash_Bheda_Submission.pdf), SHA-256 `e7b2b3a407b9055c0c540179d19661a764d99ad4a0c7891b0367b7c7ca3b657b`. Checked the original assignment, four questions, Going Beyond, units, phase signs, report language, nine references and all five A4 pages. [Page-by-page audit](docs/stage10_export_review.md). From the root, `pdftoppm -r 135 -png "C:/Users/kalas/Downloads/BRICD_Overleaf_Draft (1).pdf" report/.preview/overleaf-intake/export` rendered the download. Bundled Python running `report/.preview/overleaf-intake/check_export.py` passed the CSV-to-PDF comparisons. The local export and audit are ready for the owner to read. Next step is owner review before submission.
+
 ## 28 November 2026, 12:29 IST | Stage 9.5 public repository and Windows update command
 
 The owner authorized public release. Created [Kalash4152/bricd-ear-eeg](https://github.com/Kalash4152/bricd-ear-eeg) through the GitHub API with public visibility. The repository includes the engineering history and tags, source, HDL, configurations, tables, four review PDFs, two Overleaf source packages, verification logs and review decisions. The final Overleaf PDF still requires intake and page verification. The existing private folders and course archive stay local.
