@@ -1,3 +1,6 @@
 # Preserve the archival bytes of saved evidence on every checkout.
 /results/*.csv -text
 /results/*.gz -text
+
+# CSV writers emit CRLF. Preserve those bytes and allow them in diff checks.
+/results/switched_*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

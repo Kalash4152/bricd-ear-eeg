@@ -101,6 +101,14 @@ def evaluation_recordings(sample_hz):
 
 def contact_trace(baseline, settings, frequency, count, scenario):
     """Simulate a known probe using an exact within-step parallel RC update."""
+    wave, truth = contact_waveform(baseline, settings, frequency, count, scenario)
+    filtered = adc_samples(wave, baseline["oversample_hz"], baseline["sample_hz"],
+                           baseline["front_end_cutoff_hz"])
+    return filtered, truth
+
+
+def contact_waveform(baseline, settings, frequency, count, scenario):
+    """Return the oversampled input voltage and ADC-rate quasi-static phasor."""
     rate, grid = baseline["sample_hz"], baseline["oversample_hz"]
     stride = grid // rate
     if grid != stride * rate:
@@ -136,8 +144,7 @@ def contact_trace(baseline, settings, frequency, count, scenario):
         if i % stride == 0:
             truth.append(phasor + current * series)
         capacitor = decay * (capacitor - (phasor * phase).real) + (phasor * phase * phase_step).real
-    filtered = adc_samples(wave, grid, rate, baseline["front_end_cutoff_hz"])
-    return filtered, truth
+    return wave, truth
 
 
 def evaluate(background, injected, truth, baseline, settings, frequency, tracker, window, ratio, moving):

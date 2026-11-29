@@ -4,9 +4,9 @@
 
 [Read the five-page report](Kalash_Bheda_Submission.pdf). The downloaded PDF passed its content, results and layout checks. [Page-by-page review](../docs/stage10_export_review.md)
 
-The final Overleaf download matches the source package below. Page 5 separates pre-ADC and post-ADC errors and identifies the latter as a single undithered realization. The submission PDF is the original download, with SHA-256 `05ee9b132b1e3c7cc8466d94a989ef821af345d527762bf303cdd4688f77edb4`.
+The final Overleaf export has a title-page date of 30 November 2026 and includes the switched replay, late-refill check and phase sweep. Its SHA-256 is `85d44ad8a0324b21eac99955fc0dc53fefe6aae8dddaacdba0076568feb45885`.
 
-## Final Overleaf source package, 28 November 2026
+## Final Overleaf source package
 
 The [five-page review draft](BRICD_Overleaf_Draft.pdf) incorporates the independent red-team findings. Page 2 shows the sense terminals and shared front end. Page 3 reports the retained boxcar's adverse beta-band result. Page 5 compares each cutoff, distinguishes the development ranking from the waveform simulation, and gives the EEG cost per two-second cycle. [Editable source](BRICD_Overleaf_Draft.tex) · [Review decisions](../docs/stage9_red_team_response.md)
 
@@ -14,8 +14,8 @@ Import [the final source ZIP](BRICD_Overleaf_Draft.zip) as a private Overleaf pr
 
 | Revised draft artifact | SHA-256 |
 |---|---|
-| `BRICD_Overleaf_Draft.pdf` | `e5cdcdc70c02d18b5e1a0cbf4c0cdb1e9a59aa5c81b569c4289d4b5120a7c0c1` |
-| `BRICD_Overleaf_Draft.zip` | `dbeef5c1e5c03031ba30a06a340e490452525926975d0ae34259f28a327a05f1` |
+| `BRICD_Overleaf_Draft.pdf` | `78be0ea1ca8ba223092935c66112b768d307b15ca216a30379af57040515d7eb` |
+| `BRICD_Overleaf_Draft.zip` | `248e63808b8ec96a25f0b7c692d6219b07eb00d0e91ce6a973914f138738043d` |
 
 ## Frozen Stage 9 review
 
